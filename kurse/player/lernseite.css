@@ -33,6 +33,14 @@
   --earth-hell:    color-mix(in oklch, var(--earth) 60%, var(--white));
   --earth-dk:      color-mix(in oklch, var(--earth) 72%, var(--text));
 
+  /* Echte Ampelfarben, nur für die Trainingsampel (Adventure Fit): die einzige
+     bewusste Ausnahme von der Website-Palette, entschieden am 15.12.2026. Die
+     Helligkeit liegt bei Grün und Rot wie bei --accent-btn, damit weiße Schrift
+     auf den Chips genauso lesbar bleibt. */
+  --ampel-gruen: oklch(56% 0.14 150);
+  --ampel-gelb:  oklch(80% 0.15 85);
+  --ampel-rot:   oklch(55% 0.18 27);
+
   --s: min(1vw, 1.45vh);
 }
 
@@ -185,6 +193,14 @@ button { cursor: pointer; }
 }
 .titel-fakten li { display: inline-flex; align-items: center; gap: 8px; }
 .titel-fakten .symbol { width: 18px; height: 18px; color: var(--accent-dk); }
+/* Lernziel der Woche (Adventure Fit): ein Satz mit Ziel-Symbol unter dem Vorspann */
+.titel-ziel {
+  display: flex; align-items: flex-start; gap: 10px;
+  margin: 0; max-width: 56ch;
+  font-size: 16px; line-height: 1.45; color: var(--text); text-wrap: pretty;
+}
+.titel-ziel .symbol { flex: none; width: 20px; height: 20px; margin-top: 1px; color: var(--accent-dk); }
+.titel-ziel strong { font-weight: 600; color: var(--blue); }
 .titel-knoepfe { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 6px; }
 .titel-hinweis { margin: 0; max-width: 52ch; font-size: 14px; color: var(--text-lt); }
 .titel-foto {
@@ -761,6 +777,91 @@ button { cursor: pointer; }
 .glied.falsch { border-color: var(--earth); background: var(--nein-flaeche); }
 .glied.falsch .glied-nr { border: 0; background: var(--earth); color: var(--white); }
 
+/* ── Baustein: Trainingskarte (Übungen mit Ziel, Check, Stufen) ───────── */
+/* Kopf einer Übung: Ziel und Material als Felder nebeneinander (dl mit div je Paar) */
+.tk-fakten {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: clamp(10px, 1.4vw, 18px); width: 100%; margin: 0;
+}
+.tk-fakt {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 12px 16px; border: 2px solid var(--blue-lt); border-radius: var(--r-lg); background: var(--white);
+}
+.tk-fakt > .symbol { width: 22px; height: 22px; margin-top: 2px; color: var(--accent-dk); }
+.tk-fakt dt {
+  font-size: 12px; font-weight: 600; line-height: 1.3; letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--accent-dk);
+}
+.tk-fakt dd { margin: 2px 0 0; font-size: clamp(15px, calc(var(--s) * 1.3), 21px); line-height: 1.4; }
+/* Anleitung in kurzen Schritten neben dem Video-Platzhalter */
+.tk-schritte { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; counter-reset: tk; }
+.tk-schritte li {
+  display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 12px; align-items: start;
+  font-size: clamp(15px, calc(var(--s) * 1.3), 21px); line-height: 1.4; counter-increment: tk;
+}
+.tk-schritte li::before {
+  content: counter(tk); display: grid; place-items: center; width: 28px; height: 28px; margin-top: 1px;
+  border-radius: 50%; background: var(--blue); color: var(--white); font-size: 14px; font-weight: 600;
+}
+/* Video-Platzhalter: Hier kommt später die Vorführung hin (16 : 9, niedrig genug für den Laptop) */
+.platzhalter-foto.video { aspect-ratio: 16 / 9; width: 100%; max-height: calc(100dvh - 400px); padding: 16px; }
+.platzhalter-foto.video p { margin: 0; max-width: 30ch; font-size: clamp(14px, calc(var(--s) * 1.2), 19px); line-height: 1.35; }
+/* Am Handy nur eine schmale Zeile, sonst läuft der Hörschritt unter die Leiste */
+@media (max-width: 720px) {
+  .platzhalter-foto.video {
+    aspect-ratio: auto; grid-auto-flow: column; justify-content: start; gap: 12px;
+    padding: 10px 14px; border-width: 2px; border-radius: var(--r-lg); text-align: left;
+  }
+  .platzhalter-foto.video .symbol { width: 26px; height: 26px; }
+}
+/* Qualitätscheck: Kreuz für das, was nicht passieren soll, Haken für das Ziel */
+.check-liste {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 10px; width: 100%; margin: 0; padding: 0; list-style: none;
+}
+.check-liste li {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 12px 16px; border: 2px solid var(--blue-lt); border-radius: var(--r-lg); background: var(--white);
+  font-size: clamp(15px, calc(var(--s) * 1.35), 22px); line-height: 1.4; text-wrap: pretty;
+}
+.check-liste .symbol { width: 22px; height: 22px; margin-top: 2px; }
+.check-liste .nicht { border-color: var(--earth-hell); background: var(--nein-flaeche); }
+.check-liste .nicht .symbol { color: var(--earth); }
+.check-liste .ja { border-color: var(--accent); background: var(--ja-flaeche); }
+.check-liste .ja .symbol { color: var(--accent-dk); }
+
+/* ── Baustein: Trainingsampel ─────────────────────────────────────────── */
+/* Grün, Gelb, Rot in echten Ampelfarben (--ampel-*, siehe :root). Bis 15.12.2026
+   waren es Türkis und zwei Erdtöne; das Wort trägt die Bedeutung weiter mit –
+   an der Farbe allein hängt nichts. */
+.ampel { display: flex; flex-direction: column; gap: 10px; width: 100%; margin: 0; padding: 0; list-style: none; }
+.ampel-zeile {
+  display: grid; grid-template-columns: 9.5em minmax(0, 1.15fr) minmax(0, 1fr); gap: 6px 20px; align-items: center;
+  padding: 12px 18px; border: 2px solid var(--blue-lt); border-left-width: 10px; border-radius: var(--r-lg);
+  background: var(--white);
+}
+.ampel-zeile.gruen { border-left-color: var(--ampel-gruen); }
+.ampel-zeile.gelb { border-left-color: var(--ampel-gelb); }
+.ampel-zeile.rot { border-left-color: var(--ampel-rot); }
+.ampel-signal {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--blue);
+}
+.ampel-punkt { flex: none; width: 20px; height: 20px; border-radius: 50%; }
+.gruen .ampel-punkt { background: var(--ampel-gruen); }
+.gelb .ampel-punkt { background: var(--ampel-gelb); }
+.rot .ampel-punkt { background: var(--ampel-rot); }
+.ampel-beobachtung, .ampel-entscheidung { font-size: clamp(15px, calc(var(--s) * 1.3), 21px); line-height: 1.4; text-wrap: pretty; }
+.ampel-entscheidung { font-weight: 600; color: var(--blue); }
+/* Kurzfassung als Erinnerung in den Übungslektionen: drei Signale in einer Reihe */
+.ampel.kurz { flex-direction: row; flex-wrap: wrap; }
+.ampel.kurz .ampel-zeile { flex: 1 1 220px; grid-template-columns: 1fr; gap: 4px; }
+@media (max-width: 760px) {
+  .ampel { gap: 8px; }
+  .ampel-zeile { grid-template-columns: 1fr; gap: 2px; padding: 8px 12px; }
+  .ampel-beobachtung, .ampel-entscheidung { font-size: 14px; line-height: 1.35; }
+}
+
 /* ── Laden und Fehler (Lektionsseite) ─────────────────────────────────── */
 body[data-art="laden"] .dock, body[data-art="fehler"] .dock { display: none; }
 .laden, .fehler {
@@ -853,9 +954,11 @@ a.lektion-titel:focus-visible::after { outline: 3px solid var(--accent); outline
 
 /* ── Kursliste (kurse/index.html): je Kurs eine Kachel ────────────────── */
 /* auto-fit statt auto-fill: Die Kacheln teilen sich die ganze Breite. Mit
-   auto-fill blieben bei 2560 px neben zwei Kacheln drei leere Spalten stehen. */
+   auto-fill blieben bei 2560 px neben zwei Kacheln drei leere Spalten stehen.
+   340 px Mindestbreite: Ab gut 1250 px stehen drei Kacheln in einer Reihe, auch
+   bei 1280 und 1366. Mit 420 stand die dritte dort allein in der zweiten Reihe. */
 .kurs-liste {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
   gap: clamp(16px, 2vw, 28px); margin: 0; padding: 0; list-style: none;
 }
 .kurs-kachel {
@@ -919,6 +1022,12 @@ body[data-art="titel"] .dock { display: none; }
   text-wrap: balance;
 }
 .untertitel:empty, body.ohne-text .untertitel { display: none; }
+/* Sprechen in einem Kurs mehrere (data-sprecher), steht der Name vor dem Untertitel */
+.sprecher-name {
+  display: inline-block; margin-right: 6px; padding: 1px 9px; border-radius: 999px; vertical-align: 0.12em;
+  font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--accent-dk); background: var(--ja-flaeche);
+}
 /* Bei Übungen ist der Untertitel nach dem Ton nur noch im Weg – vor allem am
    Handy, wo er sonst ein Viertel der Höhe belegt, während man tippt. */
 body[data-art="uebung"].ton-fertig .untertitel { display: none; }
@@ -1068,6 +1177,11 @@ body[data-art="uebung"].ton-fertig .untertitel { display: none; }
   .platzhalter-liste { gap: 8px; }
   .platzhalter-liste li { padding: 9px 14px; font-size: 15px; }
   .beispiel { gap: 16px; }
+  /* Qualitätscheck enger: Mit drei Punkten und drei Karten darunter („Check und
+     Stufen“) lief der Schritt bei 390 × 844 sonst unter die Leiste */
+  .check-liste { gap: 8px; }
+  .check-liste li { gap: 10px; padding: 9px 14px; }
+  .check-liste .symbol { width: 20px; height: 20px; }
   /* Abschluss am Handy kompakt: Mit langem Titel der nächsten Lektion und
      drei Knöpfen lief er sonst knapp unter die Leiste. */
   .abschluss { gap: 12px; }
@@ -1103,6 +1217,8 @@ body[data-art="uebung"].ton-fertig .untertitel { display: none; }
 .db-marke { margin: 0; font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--earth); }
 .db-kopf h1 { margin: 0; font-family: 'Playfair Display', Georgia, serif; font-size: 30px; font-weight: 700; line-height: 1.12; color: var(--blue); }
 .db-regel { width: 56px; height: 3px; margin-top: 2px; border-radius: 2px; background: var(--accent); }
+.db-ziel { margin: 2px 0 0; font-size: 14px; line-height: 1.45; }
+.db-ziel strong { font-weight: 600; color: var(--blue); }
 .db-abschnitt { display: flex; flex-direction: column; gap: 8px; margin-top: 20px; break-inside: avoid; }
 .db-abschnitt h2 {
   display: flex; align-items: baseline; gap: 10px; margin: 0;
@@ -1126,6 +1242,11 @@ body[data-art="uebung"].ton-fertig .untertitel { display: none; }
 }
 .db-wahl span.gewaehlt::before { background: var(--blue); box-shadow: inset 0 0 0 2px var(--white); }
 .db-zwei { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+/* Trainingskarte auf Papier: Stichwort links, Inhalt rechts */
+.tk-druck { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 3px 14px; margin: 0; font-size: 13px; line-height: 1.4; }
+.tk-druck dt { font-weight: 600; color: var(--blue); }
+.tk-druck dd { margin: 0; }
+.db-karte-titel { margin: 0; font-family: 'Playfair Display', Georgia, serif; font-size: 16px; font-weight: 700; color: var(--blue); }
 .db-merksatz {
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px;
   margin-top: 22px; padding: 18px 24px 20px; border-radius: 14px; background: var(--blue);

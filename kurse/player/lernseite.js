@@ -12,6 +12,8 @@
      abschluss  letzter Schritt
    data-ton nennt die Aufnahme, <p class="sprechtext"> den Text dazu. Derselbe
    Text läuft als Untertitel mit; die Platzhalterstimme liest ihn ebenfalls.
+   Sprechen in einem Kurs mehrere, nennt data-sprecher="Lena" am Sprechtext,
+   wer spricht: Der Name steht dann vor dem Untertitel.
 
    Übungen: data-uebung="foto" (Stellen im Foto antippen), "faelle" (Fälle
    einschätzen), "plan" (Felder und Druckblatt); dazu die Bausteine
@@ -261,6 +263,13 @@
 
       const sprech = neu.querySelector('.sprechtext');
       untertitel.textContent = sprech ? sprech.textContent.replace(/\s+/g, ' ').trim() : '';
+      // Sprechen in einem Kurs mehrere (data-sprecher am Sprechtext), steht der Name davor
+      if (sprech && sprech.dataset.sprecher && untertitel.textContent) {
+        const name = doc.createElement('span');
+        name.className = 'sprecher-name';
+        name.textContent = sprech.dataset.sprecher;
+        untertitel.prepend(name, ' ');
+      }
       untertitel.scrollTop = 0;
       if (sprech && sprech.dataset.herkunft) untertitel.dataset.herkunft = sprech.dataset.herkunft;
       else delete untertitel.dataset.herkunft;
@@ -647,6 +656,13 @@
 
     felder.forEach(function (f) {
       const name = f.dataset.feld;
+      if (!(name in werte)) werte[name] = feldLesen(name);
+    });
+    /* Ein Druckblatt darf kursweite Werte zeigen, die eine andere Lektion
+       schreibt – etwa den freiwilligen zweiten Check aus Woche 8 neben dem Start-Check.
+       Das Arbeitsheft liest sie ohnehin direkt aus dem Speicher. */
+    doc.querySelectorAll('[data-druck], [data-druck-wahl]').forEach(function (d) {
+      const name = d.dataset.druck || d.dataset.druckWahl;
       if (!(name in werte)) werte[name] = feldLesen(name);
     });
     Object.keys(werte).forEach(fuelle);

@@ -82,7 +82,8 @@
     kurs.module.forEach(function (modul) {
       const abschnitt = element('section', 'modul');
       const kopf = element('div', 'modul-kopf');
-      kopf.appendChild(element('p', 'schritt-marke', modul.nummer === '0' ? 'Zum Einstieg' : 'Modul ' + modul.nummer));
+      // Eine eigene Marke (etwa „Woche 3“) ersetzt „Modul …“, wo ein Kurs anders gliedert
+      kopf.appendChild(element('p', 'schritt-marke', modul.marke || (modul.nummer === '0' ? 'Zum Einstieg' : 'Modul ' + modul.nummer)));
       kopf.appendChild(element('h2', 'modul-titel', modul.titel));
       abschnitt.appendChild(kopf);
       const liste = element('ol', 'lektionen');
