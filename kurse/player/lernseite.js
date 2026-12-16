@@ -143,7 +143,8 @@
       ton.defaultPlaybackRate = tempo;
       ton.playbackRate = tempo;
       zeigeZeit();
-      if (wiedergabe) spiele();
+      // Im Aufnahmemodus spielt eine Folie nur auf Knopfdruck: Gleich wird hier eingesprochen
+      if (wiedergabe && !Kurs.aufnahme) spiele();
     }
 
     ton.addEventListener('play', function () { setzeSpielt(true); body.classList.remove('ton-fertig'); });
@@ -155,7 +156,7 @@
       setzeSpielt(false);
       body.classList.add('ton-fertig');
       const s = schritte[aktuell];
-      if (automatisch && s && s.dataset.art === 'hoeren' && aktuell < letzter) {
+      if (automatisch && !Kurs.aufnahme && s && s.dataset.art === 'hoeren' && aktuell < letzter) {
         weiterTimer = setTimeout(function () { zeige(aktuell + 1); }, 1200);
       }
     });
@@ -287,6 +288,7 @@
         if (kopf) { kopf.tabIndex = -1; kopf.focus({ preventScroll: true }); }
       }
       ansage.textContent = n ? 'Schritt ' + n + ' von ' + letzter + ': ' + (neu.dataset.titel || '') : '';
+      doc.dispatchEvent(new CustomEvent('lernseite:schritt', { detail: { nummer: n, schritt: neu } }));
     }
 
     knopfWeiter.addEventListener('click', function () { zeige(aktuell + 1); });
@@ -734,6 +736,17 @@
       const nrFeld = fortsetzen.querySelector('[data-nr]');
       if (nrFeld) nrFeld.textContent = String(gemerkt);
     }
+    /* Für den Aufnahmemodus (aufnahme.js): Wiedergabe anhalten, Folie wechseln
+       und den Ton einer Folie neu laden, nachdem er ausgetauscht wurde. Jeder
+       Folienwechsel meldet sich außerdem als Ereignis lernseite:schritt. */
+    window.Lernseite.steuerung = {
+      schritte: schritte,
+      aktuell: function () { return aktuell; },
+      zeige: zeige,
+      anhalten: function () { wiedergabe = false; clearTimeout(weiterTimer); ton.pause(); },
+      tonNeu: function (schritt) { if (schritte[aktuell] === schritt) ladeTon(schritt); }
+    };
+
     const sprung = /^#schritt-(\d+)$/.exec(location.hash);
     zeige(sprung ? Number(sprung[1]) : 0);
   }

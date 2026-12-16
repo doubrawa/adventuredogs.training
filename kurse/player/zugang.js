@@ -99,6 +99,11 @@
     $('uebersicht-stand').textContent = fertig + ' von ' + offen + ' Lektionen abgeschlossen';
     Kurs.verlinke(document);
     zeige('uebersicht');
+    if (Kurs.aufnahme) {
+      Kurs.ladeAufnahme()
+        .then(function (Aufnahme) { return Aufnahme.uebersicht(kurs); })
+        .catch(function (e) { console.error('Aufnahmemodus:', e); });
+    }
   }
 
   /* replace statt href: Die Zugangsseite bleibt nicht als Zwischenschritt im

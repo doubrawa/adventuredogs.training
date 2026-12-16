@@ -23,7 +23,11 @@
    Klartext-Modus: Auf localhost mit ?klartext lädt die Seite die Quellen
    direkt aus /onlinekurs/<kurs>/, dem Kursordner im lokal geklonten privaten
    Repo – zum Ansehen und Prüfen, bevor etwas verschlüsselt wird. Online gibt es
-   diesen Ordner nicht. */
+   diesen Ordner nicht.
+
+   Aufnahmemodus: Mit ?aufnahme (online wie lokal) lädt die Seite zusätzlich
+   aufnahme.js, damit Julia und Lena die Sprechtexte direkt im Kurs einsprechen.
+   Ohne den Schalter lädt nichts davon. */
 (function () {
   'use strict';
 
@@ -34,8 +38,15 @@
   const kodierer = new TextEncoder();
 
   const lokal = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
-  const klartext = lokal && new URLSearchParams(location.search).has('klartext');
+  const schalterImLink = new URLSearchParams(location.search);
+  const klartext = lokal && schalterImLink.has('klartext');
   const QUELLE = new URL('/onlinekurs/' + KURS + '/', location.origin);
+  /* Der Wert von ?aufnahme=… zählt nur lokal: Er zeigt den Aufnahmemodus beim
+     Testen auf einen Ersatzserver statt auf GitHub (siehe aufnahme.js). */
+  const aufnahme = schalterImLink.has('aufnahme');
+  const aufnahmeWert = schalterImLink.get('aufnahme') || '';
+  /* Ordner des Abspielers: für Dateien, die eine Seite erst bei Bedarf nachlädt */
+  const ABSPIELER = new URL('./', document.currentScript.src);
 
   /* ── Codes ─────────────────────────────────────────────────────────────── */
   function normalisiere(eingabe) {
@@ -318,6 +329,9 @@
   }
   function setzeVerweise(wurzel, aufloesen) {
     jederVerweis(wurzel, function (el, attr, wert) {
+      /* Der Aufnahmemodus ordnet eine Aufnahme ihrem Schritt über den Dateinamen zu
+         (ton/07.mp3) – der steht nach dem Umschreiben nicht mehr in data-ton */
+      if (attr === 'data-ton') el.setAttribute('data-ton-datei', wert);
       const adresse = aufloesen(wert);
       if (adresse) el.setAttribute(attr, adresse);
       else console.warn('Datei gehört nicht zur Lektion:', wert);
@@ -394,22 +408,50 @@
   }
 
   /* ── Links ─────────────────────────────────────────────────────────────── */
-  function lektionsLink(id) {
-    return new URL('lektion/?id=' + encodeURIComponent(id) + (klartext ? '&klartext' : ''), basis).href;
-  }
-  function arbeitsheftLink() {
-    return new URL('arbeitsheft/' + (klartext ? '?klartext' : ''), basis).href;
-  }
-  function uebersichtsLink(ziel) {
+  /* Klartext- und Aufnahmemodus gehen von Seite zu Seite mit */
+  function modusTeile() {
     const teile = [];
     if (klartext) teile.push('klartext');
+    if (aufnahme) teile.push(aufnahmeWert ? 'aufnahme=' + encodeURIComponent(aufnahmeWert) : 'aufnahme');
+    return teile;
+  }
+  function mitTeilen(pfad, teile) { return new URL(teile.length ? pfad + '?' + teile.join('&') : pfad, basis).href; }
+  function lektionsLink(id) {
+    return mitTeilen('lektion/', ['id=' + encodeURIComponent(id)].concat(modusTeile()));
+  }
+  function arbeitsheftLink() {
+    return mitTeilen('arbeitsheft/', modusTeile());
+  }
+  function uebersichtsLink(ziel) {
+    const teile = modusTeile();
     if (ziel) teile.push('ziel=' + encodeURIComponent(ziel));
-    return new URL(teile.length ? './?' + teile.join('&') : './', basis).href;
+    return mitTeilen('./', teile);
+  }
+
+  /* ── Aufnahmemodus ─────────────────────────────────────────────────────── */
+  /* Lädt aufnahme.js (einmal) und liefert window.Aufnahme */
+  let aufnahmeLaden = null;
+  function ladeAufnahme() {
+    if (!aufnahmeLaden) {
+      aufnahmeLaden = new Promise(function (ok, fehler) {
+        const skript = document.createElement('script');
+        skript.src = new URL('aufnahme.js', ABSPIELER).href;
+        skript.onload = function () { ok(window.Aufnahme); };
+        skript.onerror = function () { fehler(new Error('aufnahme.js ließ sich nicht laden')); };
+        document.head.appendChild(skript);
+      });
+    }
+    return aufnahmeLaden;
   }
 
   window.Kurs = {
     KURS: KURS,
     klartext: klartext,
+    lokal: lokal,
+    aufnahme: aufnahme,
+    aufnahmeWert: aufnahmeWert,
+    ABSPIELER: ABSPIELER.href,
+    ladeAufnahme: ladeAufnahme,
     PRAEFIX: PRAEFIX,
     verfuegbar: verfuegbar,
     normalisiere: normalisiere,

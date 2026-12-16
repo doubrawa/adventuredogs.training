@@ -111,6 +111,12 @@
     } catch (e) {
       console.error(e);
       fehler('Die Lektion ließ sich nicht starten', 'Lade die Seite bitte neu. Bleibt es dabei, schreib Julia kurz, welche Lektion es war.');
+      return;
+    }
+    if (Kurs.aufnahme) {
+      Kurs.ladeAufnahme()
+        .then(function (Aufnahme) { return Aufnahme.lektion(lektion.id); })
+        .catch(function (e) { console.error('Aufnahmemodus:', e); });
     }
   }
 

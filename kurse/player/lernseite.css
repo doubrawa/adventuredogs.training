@@ -36,7 +36,8 @@
   /* Echte Ampelfarben, nur für die Trainingsampel (Adventure Fit): die einzige
      bewusste Ausnahme von der Website-Palette, entschieden am 15.12.2026. Die
      Helligkeit liegt bei Grün und Rot wie bei --accent-btn, damit weiße Schrift
-     auf den Chips genauso lesbar bleibt. */
+     auf den Chips genauso lesbar bleibt. Das Rot markiert außerdem die laufende
+     Aufnahme im Aufnahmemodus (aufnahme.css), den nur Julia und Lena sehen. */
   --ampel-gruen: oklch(56% 0.14 150);
   --ampel-gelb:  oklch(80% 0.15 85);
   --ampel-rot:   oklch(55% 0.18 27);
