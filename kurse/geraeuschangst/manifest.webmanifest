@@ -1,0 +1,15 @@
+{
+  "name": "Wenn Geräusche Angst machen",
+  "short_name": "Geräuschangst",
+  "description": "Onlinekurs der Hundeschule Adventure Dogs",
+  "lang": "de",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f9f4ee",
+  "theme_color": "#f9f4ee",
+  "icons": [
+    { "src": "../../assets/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}

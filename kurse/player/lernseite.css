@@ -528,8 +528,33 @@ button { cursor: pointer; }
 }
 .wahl input:checked + span { background: var(--blue); border-color: var(--blue); color: var(--white); }
 .wahl input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px; }
-.lokal-hinweis { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 14px; color: var(--text-lt); }
-.lokal-hinweis .symbol { width: 16px; height: 16px; color: var(--accent-dk); }
+.lokal-hinweis { display: flex; align-items: flex-start; gap: 8px; margin: 0; font-size: 14px; color: var(--text-lt); }
+.lokal-hinweis .symbol { width: 16px; height: 16px; margin-top: 2px; color: var(--accent-dk); }
+
+/* Tipp für iPhone und iPad (zugang.js): den Kurs als App auf den
+   Home-Bildschirm legen. Die ganze obere Zeile ist die Zusammenfassung,
+   damit sie sich gut antippen lässt; aufgeklappt folgen drei Schritte. */
+.app-tipp {
+  align-self: stretch; max-width: 580px;
+  border: 1px solid var(--blue-lt); border-radius: var(--r);
+  background: var(--blau-flaeche); font-size: 15px; line-height: 1.5;
+}
+.app-tipp summary {
+  display: flex; align-items: center; gap: 10px; padding: 12px 16px;
+  font-weight: 600; color: var(--blue); cursor: pointer; list-style: none;
+}
+.app-tipp summary::-webkit-details-marker { display: none; }
+.app-tipp summary::after {
+  content: ''; flex: none; width: 8px; height: 8px; margin: -4px 4px 0 auto;
+  border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+}
+.app-tipp[open] summary::after { margin-top: 4px; transform: rotate(-135deg); }
+.app-tipp summary .symbol { width: 22px; height: 22px; color: var(--accent-dk); }
+.app-tipp p { margin: 0; padding: 0 16px; }
+.app-tipp ol { margin: 10px 0 0; padding: 0 16px 14px calc(16px + 1.3em); }
+.app-tipp li + li { margin-top: 6px; }
+.app-tipp li .symbol { width: 1.15em; height: 1.15em; vertical-align: -0.2em; color: var(--blue); }
 
 .innehalten-symbol {
   display: grid; place-items: center; width: 64px; height: 64px;

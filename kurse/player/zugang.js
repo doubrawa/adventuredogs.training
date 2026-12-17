@@ -215,6 +215,45 @@
     if (Kurs.hinweisAbholen() === 'abgelaufen') meldung('Dein Zugang gilt nicht mehr: Die Zugangszeit ist vorbei, oder der Code wurde gesperrt. Wenn das nicht stimmen kann, schreib Julia.');
   }
 
+  /* ── Tipp für iPhone und iPad: der Kurs als App ───────────────────────── */
+  /* Auf iPhone und iPad laufen alle Browser auf WebKit, und WebKit löscht,
+     was eine Seite ablegt, nach sieben Tagen Nutzung ohne Besuch – samt
+     Fortschritt, Einträgen und gemerktem Code. Web-Apps auf dem
+     Home-Bildschirm sind davon ausgenommen; manifest.webmanifest im
+     Kursordner macht den Kurs zu einer. Die App hat aber ihren eigenen
+     Speicher, getrennt vom Browser. Deshalb steht der Tipp schon über der
+     Codeeingabe und ist dort aufgeklappt; in der Übersicht ist er
+     zugeklappt, in der App fehlt er. */
+  function imBrowserAufIOS() {
+    const ua = navigator.userAgent;
+    // iPadOS meldet sich wie ein Mac, hat aber einen Touchscreen
+    const ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    const alsApp = navigator.standalone === true
+      || !!(window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+    return ios && !alsApp;
+  }
+  function appTipp(offen) {
+    const tipp = element('details', 'app-tipp');
+    tipp.open = offen;
+    const kopf = element('summary');
+    kopf.append(Kurs.symbol('i-handy'), element('span', '', 'Am iPhone oder iPad: Leg den Kurs als App auf den Home-Bildschirm'));
+    const teilen = element('li');
+    teilen.append('Tippe auf das Teilen-Symbol ', Kurs.symbol('i-teilen'), '. In Safari steckt es je nach Ansicht hinter „•••“.');
+    const schritte = element('ol');
+    schritte.append(
+      teilen,
+      element('li', '', 'Wähle „Zum Home-Bildschirm“ (eventuell etwas nach unten wischen) und tippe auf „Hinzufügen“.'),
+      element('li', '', 'Öffne den Kurs über das neue Symbol und gib dort deinen Code ein. Die App hat ihren eigenen Speicher: Was du schon im Browser eingetragen hast, bleibt dort.'));
+    tipp.append(kopf,
+      element('p', '', 'Im Browser verschwinden Fortschritt und Einträge, wenn du den Kurs sieben Tage lang nicht öffnest. Als App bleiben sie erhalten.'),
+      schritte);
+    return tipp;
+  }
+  if (imBrowserAufIOS()) {
+    $('zugang').querySelector('.lead').after(appTipp(true));
+    $('uebersicht').querySelector('.lokal-hinweis').after(appTipp(false));
+  }
+
   /* Zurück aus einer Lektion: Fortschritt und Anmeldung frisch zeigen */
   Kurs.beiRueckkehr(function () { location.reload(); });
 
