@@ -15,6 +15,19 @@
   .nav-hamburger { display: flex; }
 }
 
+/* ── KOPFTEXT AUF DEM FOTO ──
+   Der weiche Schatten der Startseite, jetzt überall. Ohne ihn fiel die Überschrift
+   auf hellen Stellen (Wolken, Fenster, Schnee) stellenweise auf 2 : 1. Am Handy
+   steht der Text auf Navy und braucht ihn nicht. */
+@media (min-width: 601px) and (orientation: landscape), (min-width: 861px) {
+  .hero h1, .page-hero h1 { text-shadow: 0 1px 4px oklch(0% 0 0 / 0.45), 0 2px 24px oklch(0% 0 0 / 0.55); }
+  .hero-sub, .hero-lede, .hero-meta, .page-hero-content > p:last-child { text-shadow: 0 1px 3px oklch(0% 0 0 / 0.65), 0 1px 16px oklch(0% 0 0 / 0.55); }
+  .hero-eyebrow, .page-hero-eyebrow, .breadcrumb {
+    color: var(--white);
+    text-shadow: 0 0 2px oklch(0% 0 0 / 0.9), 0 0 5px oklch(0% 0 0 / 0.8), 0 0 12px oklch(0% 0 0 / 0.75), 0 0 26px oklch(0% 0 0 / 0.6);
+  }
+}
+
 /* ── KOPFBILD AM HANDY ──
    Am Handy und auf hochkant gehaltenen Tablets steht das Foto über dem Text statt
    dahinter. Quer ist genug Platz neben dem Motiv, dort bleibt die breite Fassung.
