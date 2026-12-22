@@ -244,10 +244,10 @@ button { cursor: pointer; }
    Möglichkeiten“ sollen nicht erst drei stehen (Antwort vom 21.11.2026). Die gerade
    besprochene ist hervorgehoben, die übrigen blass. Aufdeckungen wie Fazit, Urteil oder
    der Stress-Tank bauen sich weiter Stück für Stück auf. */
-.schritt:has([data-stufe].neu) :is(.raster-karte, .ablauf-schritt, .baum-start, .baum-frage, .baum-karte, .baum-pfeil, .gabel-links, .gabel-rechts, .gabel-stamm)[data-stufe] {
+.schritt:has([data-stufe].neu) :is(.raster-karte, .ablauf-schritt, .aufbau li, .liste li, .baum-start, .baum-frage, .baum-karte, .baum-pfeil, .gabel-links, .gabel-rechts, .gabel-stamm)[data-stufe] {
   visibility: visible; animation: none; transition: opacity 0.3s, border-color 0.3s;
 }
-.schritt:has([data-stufe].neu) :is(.raster-karte, .ablauf-schritt, .baum-start, .baum-frage, .baum-karte, .baum-pfeil, .gabel-links, .gabel-rechts, .gabel-stamm)[data-stufe]:not(.neu) { opacity: 0.5; }
+.schritt:has([data-stufe].neu) :is(.raster-karte, .ablauf-schritt, .aufbau li, .liste li, .baum-start, .baum-frage, .baum-karte, .baum-pfeil, .gabel-links, .gabel-rechts, .gabel-stamm)[data-stufe]:not(.neu) { opacity: 0.5; }
 .raster-karte.neu:not([class*="ton-"]), .ablauf-schritt.neu { border-color: var(--accent); }
 @keyframes aufbau { from { opacity: 0; transform: translateY(12px) scale(0.98); } }
 

@@ -5,16 +5,22 @@
    Zwischentöne sind Mischungen daraus. */
 
 /* ── Hund ─────────────────────────────────────────────────────────────── */
-.kh-fell { fill: var(--earth); }
-.kh-fern { fill: color-mix(in oklch, var(--earth) 74%, var(--text)); }
+/* Ein anderer Hund ist derselbe mit anderem Fell und Halsband */
+.kh { --fell: var(--earth); --behang: var(--text); --halsband: var(--accent-btn); }
+.kh.hell { --fell: color-mix(in oklch, var(--earth) 48%, var(--cream)); --behang: var(--earth); --halsband: var(--blue-mid); }
+.kh.grau { --fell: color-mix(in oklab, var(--text) 62%, var(--blue-lt)); --behang: var(--text); --halsband: var(--earth-hell); }
+.kh-fell { fill: var(--fell); }
+.kh-fern { fill: color-mix(in oklch, var(--fell) 74%, var(--text)); }
 .kh-weiss { fill: var(--white); }
-.kh-weiss-fern { fill: color-mix(in oklch, var(--white) 80%, var(--earth)); }
+.kh-weiss-fern { fill: color-mix(in oklch, var(--white) 80%, var(--fell)); }
 .kh-dunkel { fill: var(--text); }
-.kh-band { fill: var(--accent-btn); }
+.kh-ohr { fill: var(--behang); }
+.kh-band { fill: var(--halsband); }
+.kh-rachen { fill: color-mix(in oklab, var(--ampel-rot) 58%, var(--text)); }
 .kh-zunge { fill: color-mix(in oklch, var(--ampel-rot) 52%, var(--white)); }
-.kh-schwanz { fill: none; stroke: var(--earth); stroke-width: 6.6; stroke-linecap: round; }
+.kh-schwanz { fill: none; stroke: var(--fell); stroke-width: 6.6; stroke-linecap: round; }
 .kh-falte { fill: none; stroke: var(--text); stroke-opacity: 0.2; stroke-width: 1.5; stroke-linecap: round; }
-.kh-rand { stroke: var(--earth); stroke-width: 0.9; }
+.kh-rand { stroke: var(--fell); stroke-width: 0.9; }
 .kh-schatten { fill: var(--blue); opacity: 0.13; }
 /* Weicher Schein statt harter Fläche: Hier arbeitet gerade etwas */
 .kh-muskel { fill: var(--accent-lt); opacity: 0; filter: blur(2.6px); }
@@ -28,19 +34,26 @@
 .zeigt-ruecken.ruecken-haengt .kh-linie { stroke: var(--ampel-rot); }
 
 /* ── Mensch und Hände ─────────────────────────────────────────────────── */
+/* zwei = eine andere Person, praxis = in der Tierarztpraxis */
+.me { --haut: var(--blue); --haut-fern: var(--blue-mid); --hemd: var(--accent-btn); --haar: color-mix(in oklch, var(--earth) 82%, var(--text)); --stirnband: var(--accent-lt); }
+.me.zwei { --hemd: color-mix(in oklch, var(--blue-mid) 72%, var(--blue-lt)); --haar: color-mix(in oklch, var(--earth) 48%, var(--cream)); --stirnband: transparent; }
+.me.praxis { --hemd: var(--white); --haar: var(--text); --stirnband: transparent; }
+.me.zwei .me-zopf, .me.praxis .me-zopf { display: none; }
 .me-vorn, .me-hinten, .me-aermel, .me-band { fill: none; stroke-linecap: round; stroke-linejoin: round; }
-.me-vorn { stroke: var(--blue); }
-.me-hinten { stroke: var(--blue-mid); }
-.me-hinten-flaeche { fill: var(--blue-mid); }
-.me-aermel { stroke: var(--accent-btn); }
-.me-hemd { fill: var(--accent-btn); }
-.me-flaeche { fill: var(--blue); }
-.me-haar { fill: color-mix(in oklch, var(--earth) 82%, var(--text)); }
-.me-band { stroke: var(--accent-lt); stroke-width: 3; }
+.me-vorn { stroke: var(--haut); }
+.me-hinten { stroke: var(--haut-fern); }
+.me-hinten-flaeche { fill: var(--haut-fern); }
+.me-aermel { stroke: var(--hemd); }
+.me-hemd { fill: var(--hemd); }
+.me-flaeche { fill: var(--haut); }
+.me-haar { fill: var(--haar); }
+.me-band { stroke: var(--stirnband); stroke-width: 3; }
 .ha-haut { fill: var(--blue); }
 .ha-aermel { fill: var(--accent-btn); }
 .ha-keks { fill: color-mix(in oklch, var(--earth) 80%, var(--cream)); }
 .leine { fill: none; stroke: var(--blue); stroke-linecap: round; }
+.ba { fill: var(--accent-btn); }
+.ba-naht { fill: none; stroke: var(--white); stroke-width: 1.4; stroke-linecap: round; }
 .leine.straff { stroke: var(--ampel-rot); stroke-width: 2; }
 
 /* ── Draußen ──────────────────────────────────────────────────────────── */
@@ -56,6 +69,139 @@
 .la-gras { fill: none; stroke: var(--accent-dk); stroke-width: 2.4; stroke-linecap: round; }
 .la-bluete { fill: var(--white); }
 .la-mitte { fill: var(--earth); }
+
+/* Abend und Nacht: dieselben Kulissen in anderem Licht. fenster-licht ist der warme
+   Schein hinter Scheiben und unter Laternen. Im Dunkeln (Klasse bei-nacht an der
+   Spielfläche) sind Menschen und Leinen heller, sonst verschwänden sie vor dem Himmel. */
+[data-figur] { --fenster-licht: color-mix(in oklch, var(--earth) 26%, var(--cream)); }
+.bei-nacht .me { --haut: color-mix(in oklch, var(--blue-mid) 52%, var(--blue-lt)); --haut-fern: color-mix(in oklch, var(--blue-mid) 74%, var(--blue-lt)); }
+.bei-nacht .leine { stroke: var(--blue-lt); }
+.abend .la-himmel { fill: color-mix(in oklch, var(--blue-mid) 34%, var(--blue-lt)); }
+.abend .la-sonne { fill: color-mix(in oklch, var(--earth) 20%, var(--cream)); }
+.abend .la-hof { fill: color-mix(in oklch, var(--earth) 30%, var(--cream)); opacity: 0.4; }
+.abend .la-berg { fill: color-mix(in oklch, var(--blue-mid) 62%, var(--blue-lt)); }
+.abend .la-schnee { fill: color-mix(in oklch, var(--earth) 26%, var(--cream)); opacity: 0.6; }
+.abend .la-huegel { fill: color-mix(in oklch, var(--blue-mid) 84%, var(--blue-lt)); }
+.abend .la-tanne { fill: color-mix(in oklch, var(--blue-mid) 70%, var(--blue)); }
+.abend .la-wiese { fill: color-mix(in oklch, var(--accent) 72%, var(--blue-mid)); }
+.abend .la-weg { fill: color-mix(in oklab, var(--blue-lt) 62%, var(--cream2)); }
+.nacht .la-himmel { fill: var(--blue); }
+.nacht .la-hof { opacity: 0.1; }
+.nacht .la-sonne { fill: color-mix(in oklch, var(--white) 86%, var(--blue-lt)); }
+.nacht .la-berg { fill: color-mix(in oklch, var(--blue) 68%, var(--blue-mid)); }
+.nacht .la-schnee { opacity: 0.2; }
+.nacht .la-huegel { fill: color-mix(in oklch, var(--blue) 44%, var(--blue-mid)); }
+.nacht .la-tanne { fill: color-mix(in oklab, var(--accent-dk) 38%, var(--blue)); }
+.nacht .la-wiese { fill: color-mix(in oklab, var(--accent-dk) 62%, var(--blue)); }
+.nacht .la-weg { fill: color-mix(in oklch, var(--blue-mid) 66%, var(--blue-lt)); }
+.nacht .la-gras { stroke: color-mix(in oklab, var(--accent-dk) 40%, var(--blue)); }
+.nacht .la-bluete { opacity: 0.45; }
+
+/* ── Dorfstraße ───────────────────────────────────────────────────────── */
+.do-wand-a { fill: color-mix(in oklch, var(--earth) 16%, var(--cream)); }
+.do-wand-b { fill: color-mix(in oklch, var(--blue-lt) 80%, var(--blue-mid)); }
+.do-wand-c { fill: var(--white); }
+.do-dach { fill: color-mix(in oklch, var(--earth) 74%, var(--cream2)); }
+.do-fenster { fill: color-mix(in oklch, var(--blue-mid) 46%, var(--blue-lt)); }
+.do-tuer { fill: color-mix(in oklch, var(--blue-mid) 74%, var(--blue-lt)); }
+.do-gehweg { fill: var(--cream2); }
+.do-kante { fill: color-mix(in oklch, var(--text-lt) 30%, var(--cream2)); }
+.do-strasse { fill: color-mix(in oklab, var(--blue-mid) 26%, var(--cream2)); }
+.do-mast { fill: none; stroke: var(--blue); stroke-width: 6; stroke-linecap: round; }
+.do-lampe { fill: var(--white); }
+.do-haube { fill: var(--blue); }
+.do-schein { fill: var(--fenster-licht); opacity: 0; }
+.abend :is(.do-wand-a, .do-wand-c) { fill: color-mix(in oklch, var(--blue-mid) 52%, var(--blue-lt)); }
+.abend .do-wand-b { fill: color-mix(in oklch, var(--blue-mid) 72%, var(--blue-lt)); }
+.abend .do-dach { fill: color-mix(in oklch, var(--blue-mid) 62%, var(--blue)); }
+.abend :is(.do-tuer, .do-fenster) { fill: color-mix(in oklch, var(--blue-mid) 60%, var(--blue)); }
+.nacht :is(.do-wand-a, .do-wand-c) { fill: color-mix(in oklch, var(--blue) 58%, var(--blue-mid)); }
+.nacht .do-wand-b { fill: color-mix(in oklch, var(--blue) 76%, var(--blue-mid)); }
+.nacht .do-dach { fill: color-mix(in oklch, var(--blue) 88%, var(--text)); }
+.nacht .do-tuer, .nacht .do-fenster { fill: color-mix(in oklch, var(--blue) 86%, var(--text)); }
+:is(.abend, .nacht) .do-fenster.hell { fill: var(--fenster-licht); }
+:is(.abend, .nacht) .do-lampe { fill: color-mix(in oklch, var(--fenster-licht) 60%, var(--white)); }
+.abend .do-schein { opacity: 0.16; }
+.nacht .do-schein { opacity: 0.24; }
+.abend .do-gehweg { fill: color-mix(in oklab, var(--blue-lt) 62%, var(--cream2)); }
+.abend .do-kante { fill: color-mix(in oklch, var(--blue-mid) 30%, var(--blue-lt)); }
+.abend .do-strasse { fill: color-mix(in oklch, var(--blue-mid) 46%, var(--blue-lt)); }
+.nacht .do-gehweg { fill: color-mix(in oklch, var(--blue-mid) 66%, var(--blue-lt)); }
+.nacht .do-kante { fill: color-mix(in oklch, var(--blue-mid) 80%, var(--blue)); }
+.nacht .do-strasse { fill: color-mix(in oklch, var(--blue) 70%, var(--blue-mid)); }
+
+/* ── Zimmer, Fenster und Möbel ────────────────────────────────────────── */
+.zi-wand { fill: color-mix(in oklab, var(--blue-lt) 48%, var(--cream)); }
+.zi-boden { fill: color-mix(in oklch, var(--earth) 24%, var(--cream2)); }
+.zi-leiste { fill: var(--white); opacity: 0.8; }
+.abend .zi-wand { fill: color-mix(in oklch, var(--blue-mid) 16%, var(--blue-lt)); }
+.nacht .zi-wand { fill: color-mix(in oklch, var(--blue-mid) 28%, var(--blue-lt)); }
+.nacht .zi-boden { fill: color-mix(in oklch, var(--earth) 32%, var(--cream2)); }
+.fe-stern { fill: var(--white); opacity: 0.7; }
+.fe-haus { fill: color-mix(in oklch, var(--accent-dk) 40%, var(--blue-lt)); }
+.abend .fe-haus { fill: color-mix(in oklch, var(--blue-mid) 76%, var(--blue-lt)); }
+.nacht .fe-haus { fill: color-mix(in oklch, var(--blue) 60%, var(--blue-mid)); }
+.fe-zacke { fill: var(--white); }
+.fe-regen { fill: none; stroke: var(--blue-mid); stroke-width: 2; stroke-linecap: round; }
+.fe-blitz { fill: var(--white); opacity: 0; }
+.fe-rahmen { fill: none; stroke: var(--white); stroke-width: 8; stroke-linejoin: round; }
+.fe-bank { fill: var(--white); }
+.fe-vorhang { fill: color-mix(in oklch, var(--earth) 38%, var(--cream)); }
+.fe-falten { fill: none; stroke: color-mix(in oklch, var(--earth) 52%, var(--cream)); stroke-width: 2; stroke-linecap: round; }
+.fe-stange { fill: var(--blue); }
+.fw { stroke-width: 3; stroke-linecap: round; }
+.fw-0 { stroke: var(--accent-lt); }
+.fw-1 { stroke: var(--white); }
+.fw-2 { stroke: color-mix(in oklch, var(--earth) 45%, var(--cream)); }
+.mo-teppich { fill: var(--accent-lt); opacity: 0.55; }
+.mo-bild { fill: var(--white); stroke: var(--earth); stroke-width: 3.4; }
+.mo-sessel { fill: var(--blue-mid); }
+.mo-sessel-hinten { fill: color-mix(in oklch, var(--blue-mid) 76%, var(--blue)); }
+.mo-fuss { fill: none; stroke: var(--earth); stroke-width: 5; stroke-linecap: round; }
+.mo-platte { fill: color-mix(in oklch, var(--earth) 62%, var(--cream)); }
+.mo-bein { fill: none; stroke: color-mix(in oklch, var(--earth) 76%, var(--cream)); stroke-width: 6; stroke-linecap: round; }
+.mo-schrank { fill: var(--white); }
+.mo-fach { fill: color-mix(in oklch, var(--earth) 22%, var(--cream)); }
+.mo-brett { fill: none; stroke: var(--white); stroke-width: 4; }
+.mo-sack { fill: var(--blue-mid); }
+.mo-knochen { fill: none; stroke: var(--white); stroke-width: 2.8; stroke-linecap: round; }
+.mo-klappe { fill: var(--white); stroke: var(--blue-lt); stroke-width: 2.8; stroke-linejoin: round; }
+.mo-griff { fill: var(--blue-mid); }
+.mo-fuge { fill: none; stroke: var(--blue-lt); stroke-width: 2.8; stroke-linecap: round; }
+.mo-box { fill: var(--blue); }
+.mo-ton { fill: var(--blue-mid); }
+.mo-note { fill: var(--blue); stroke: var(--blue); stroke-width: 1.7; stroke-linecap: round; }
+.mo-hoehle { fill: var(--blue-mid); }
+.mo-hoehle-innen { fill: color-mix(in oklch, var(--blue) 82%, var(--blue-mid)); }
+.mo-kissen { fill: var(--accent-lt); }
+.mo-rahmen { fill: var(--white); }
+.mo-tuer { fill: color-mix(in oklch, var(--blue-mid) 78%, var(--blue-lt)); }
+.mo-leiste { fill: none; stroke: var(--earth); stroke-width: 5; stroke-linecap: round; }
+.mo-jacke { fill: color-mix(in oklch, var(--blue-mid) 66%, var(--blue-lt)); }
+.mo-tasche { fill: color-mix(in oklch, var(--earth) 70%, var(--cream)); }
+.mo-leine { fill: none; stroke: var(--blue); stroke-width: 2.4; }
+.blase { fill: var(--white); }
+.blase, .blase-zeilen, .krume, .hy-gehaeuse { transition: opacity 0.2s; }
+.blase-zeilen { fill: none; stroke: var(--ampel-rot); stroke-width: 3; stroke-linecap: round; }
+.blase-zeilen.ruhig { stroke: var(--accent-btn); }
+.busch { fill: color-mix(in oklch, var(--accent-dk) 66%, var(--accent-lt)); }
+.busch-hell { fill: color-mix(in oklch, var(--accent) 66%, var(--accent-lt)); }
+.mo-uhr { fill: var(--white); stroke: var(--blue); stroke-width: 3; }
+.mo-zeiger { fill: none; stroke: var(--blue); stroke-width: 2.4; stroke-linecap: round; }
+.mo-napf { fill: var(--blue-mid); }
+.au-blech { fill: color-mix(in oklch, var(--blue-mid) 74%, var(--blue-lt)); }
+.au-innen { fill: color-mix(in oklch, var(--blue) 80%, var(--blue-mid)); }
+.au-boden { fill: color-mix(in oklch, var(--earth) 40%, var(--cream)); }
+.au-glas { fill: color-mix(in oklch, var(--blue-lt) 80%, var(--white)); }
+.au-reifen { fill: var(--text); }
+.au-felge { fill: var(--blue-lt); }
+.au-klappe { fill: none; stroke: color-mix(in oklch, var(--blue-mid) 82%, var(--blue-lt)); stroke-width: 9; stroke-linecap: round; }
+.au-licht { fill: var(--ampel-rot); }
+.zeit-sektor { fill: var(--accent-btn); fill-opacity: 0.55; }
+.mo-gestell { fill: none; stroke: var(--blue); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.mo-latte { fill: none; stroke: color-mix(in oklch, var(--earth) 72%, var(--cream)); stroke-width: 8; stroke-linecap: round; }
+.zaun { fill: color-mix(in oklch, var(--earth) 40%, var(--cream)); }
+.zaun-holm { fill: none; stroke: color-mix(in oklch, var(--earth) 60%, var(--cream)); stroke-width: 6; }
 
 /* ── Übungsraum ───────────────────────────────────────────────────────── */
 .ra-wand { fill: color-mix(in oklab, var(--blue-lt) 46%, var(--cream)); }
@@ -88,6 +234,7 @@
 .ki-innen { fill: var(--accent-lt); }
 .gi-fels { fill: color-mix(in oklch, var(--blue-mid) 58%, var(--blue-lt)); }
 .gi-kante { fill: none; stroke: var(--accent-lt); stroke-width: 9; stroke-linecap: round; }
+.fahne { fill: var(--accent-btn); }
 .ro-stange { fill: none; stroke: var(--blue); stroke-width: 4; stroke-linecap: round; }
 .ro-vorne { fill: color-mix(in oklch, var(--accent-dk) 24%, var(--accent-lt)); }
 .ro-tanne { fill: color-mix(in oklch, var(--accent-dk) 78%, var(--accent-lt)); }
@@ -127,10 +274,81 @@
 .hy-gehaeuse { fill: var(--text); }
 .hy-linse { fill: none; stroke: var(--accent-lt); stroke-width: 1.8; stroke-linecap: round; }
 .licht { fill: none; stroke: var(--white); stroke-width: 4; stroke-linecap: round; }
+.hauch { fill: none; stroke: var(--white); stroke-width: 2; stroke-linecap: round; }
+.falter { fill: color-mix(in oklch, var(--earth) 40%, var(--cream)); stroke: var(--earth); stroke-width: 0.8; }
+.kalender { fill: var(--white); }
+.kalender-kopf { fill: var(--ampel-rot); }
+.kalender-zahl { fill: var(--blue); font: 600 30px 'DM Sans', sans-serif; }
+.md { fill: var(--white); stroke: var(--blue-mid); stroke-width: 2; }
+.md.an { fill: var(--accent-btn); stroke: var(--accent-btn); }
+.md-kette { fill: none; stroke: var(--blue-mid); stroke-width: 3; stroke-dasharray: 1 6; stroke-linecap: round; }
+.md-zeichen { fill: none; stroke: var(--blue); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.md.an + .md-zeichen { stroke: var(--white); }
+.to-koerper { fill: color-mix(in oklch, var(--accent-dk) 70%, var(--blue-mid)); }
+.to-deckel { fill: color-mix(in oklch, var(--accent-dk) 60%, var(--text)); }
+.to-rille { fill: none; stroke: color-mix(in oklch, var(--accent-dk) 60%, var(--text)); stroke-width: 2.4; stroke-linecap: round; }
+.to-rad { fill: var(--text); }
+.bo { fill: var(--ampel-rot); }
+.bo-schnur { fill: none; stroke: var(--earth-dk); stroke-width: 1.8; stroke-linecap: round; }
+.bo-funke { fill: var(--fenster-licht); stroke: var(--ampel-rot); stroke-width: 0.7; }
+.bl-ballon { fill: var(--ampel-rot); }
+.bl-schnur { fill: none; stroke: var(--blue); stroke-width: 1.2; }
+.tv-schein { fill: var(--white); opacity: 0; }
+.tv-gehaeuse { fill: var(--text); }
+.tv-bild { fill: color-mix(in oklch, var(--blue-lt) 70%, var(--white)); }
+.stuhl { fill: color-mix(in oklch, var(--accent) 70%, var(--accent-lt)); }
+.stuhl-fuss { fill: none; stroke: var(--blue); stroke-width: 6; stroke-linecap: round; }
+.geraet { fill: none; stroke: var(--blue); stroke-width: 2.6; stroke-linecap: round; }
+.stetho { fill: none; stroke: var(--text); stroke-width: 1.8; }
+.stetho-kopf { fill: var(--blue-mid); }
+.lampe-schein { fill: var(--fenster-licht); fill-opacity: 0.4; }
+.schirm { fill: color-mix(in oklch, var(--ampel-rot) 84%, var(--white)); }
+.schirm-rippe { fill: none; stroke: color-mix(in oklch, var(--ampel-rot) 70%, var(--text)); stroke-width: 1.6; stroke-linecap: round; }
+.schirm-stock { fill: none; stroke: var(--blue); stroke-width: 2.6; stroke-linecap: round; }
+.atemkreis { fill: var(--white); fill-opacity: 0.34; stroke: var(--white); stroke-width: 1.4; }
+.box-gross { fill: var(--blue); }
+.box-ton { fill: color-mix(in oklch, var(--blue-mid) 80%, var(--blue-lt)); }
+.welle.rot { stroke: var(--ampel-rot); }
+.plane { fill: color-mix(in oklch, var(--blue-mid) 50%, var(--blue-lt)); }
+.plane-falte { fill: none; stroke: color-mix(in oklch, var(--blue-mid) 78%, var(--blue-lt)); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.podest { fill: color-mix(in oklch, var(--earth) 72%, var(--cream)); }
+.podest-oben { fill: color-mix(in oklch, var(--earth) 48%, var(--cream)); }
+.licht-innen { fill: var(--fenster-licht); }
+.fliesen { fill: none; stroke: var(--white); stroke-width: 1.6; opacity: 0.75; }
+.wanne { fill: var(--white); }
+.wanne-rand { fill: none; stroke: color-mix(in oklch, var(--blue-mid) 50%, var(--blue-lt)); stroke-width: 3; stroke-linecap: round; }
+.bett { fill: color-mix(in oklch, var(--earth) 66%, var(--cream)); }
+.matratze { fill: var(--white); }
+.decke { fill: color-mix(in oklch, var(--accent) 64%, var(--accent-lt)); }
+.gitter { fill: none; stroke: var(--blue-mid); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.gitter-boden { fill: color-mix(in oklch, var(--blue-mid) 60%, var(--blue-lt)); }
+.knopf-brett { fill: var(--white); stroke: color-mix(in oklch, var(--blue-mid) 50%, var(--blue-lt)); stroke-width: 2; }
+.knopf-rot { fill: var(--ampel-rot); }
+.krume { fill: var(--earth-dk); }
+.gurt { fill: none; stroke: var(--blue); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.gurt-ring { fill: none; stroke: var(--white); stroke-width: 1.5; }
+.loeffel { fill: var(--white); stroke: var(--blue); stroke-width: 2.2; stroke-linecap: round; }
 .zz { fill: none; stroke: var(--blue-mid); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .achse { fill: none; stroke: var(--white); stroke-width: 1.6; stroke-dasharray: 5 5; }
 .bl-flaeche { fill: var(--white); }
 .bl-punkte { fill: none; stroke: var(--blue); stroke-width: 3.4; stroke-linecap: round; }
+
+.sc { transition: opacity 0.35s; pointer-events: none; }
+.sc rect { fill: var(--blue); }
+.sc text { fill: var(--white); font: 600 17px 'DM Sans', sans-serif; }
+.sc-strich { fill: none; stroke: var(--blue); }
+.sc-punkt { fill: var(--blue); }
+.welle { fill: none; stroke: var(--white); stroke-width: 3.2; stroke-linecap: round; opacity: 0; }
+.welle.dunkel { stroke: var(--blue); }
+.laut { fill: none; stroke: var(--ampel-rot); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; opacity: 0; }
+.laut.bellt { stroke-width: 2.8; }
+.zittern { fill: none; stroke: var(--blue); stroke-width: 1.7; stroke-linecap: round; opacity: 0; }
+.herz { fill: var(--ampel-rot); }
+.gd circle, .gd > path:not(.gd-zeichen) { fill: var(--white); }
+.gd-zeichen { fill: none; stroke: var(--blue); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.gd-zeichen.knochen { stroke-width: 3.4; }
+.gd-zeichen.pfote { stroke-width: 3.6; }
+.gd-zeichen.knall { fill: var(--ampel-rot); stroke: none; }
 
 /* ── Rahmen und Bedienung ─────────────────────────────────────────────── */
 [data-figur] { position: relative; margin: 0; overflow: hidden; background: var(--blue-lt); }
@@ -151,6 +369,9 @@
 .figur-leiste .nur-symbol { display: grid; place-items: center; width: 40px; padding: 0; background: var(--accent-btn); color: var(--white); }
 .figur-leiste .nur-symbol:hover { background: var(--accent-dk); }
 .figur-leiste .symbol { width: 19px; height: 19px; }
+.figur-leiste .stopp { min-height: 46px; padding: 6px 24px; background: var(--ampel-rot); color: var(--white); font-size: 17px; }
+.figur-leiste .stopp:hover { background: color-mix(in oklch, var(--ampel-rot) 86%, var(--text)); }
+.figur-leiste .stopp.neu, .figur-leiste .stopp.neu:hover { background: var(--blue); }
 
 /* Bild ohne Leiste: Die ganze Fläche hält an. Das Zeichen zeigt sich unter der Maus, bei
    Tastaturfokus und solange die Bewegung steht. */
@@ -172,6 +393,22 @@
 .vorfuehrung-text .schritt-marke .symbol { width: 18px; height: 18px; }
 .vorfuehrung > [data-figur] { min-height: clamp(300px, 56vh, 900px); }
 .schritt .vorfuehrung h2 { font-size: clamp(30px, calc(var(--s) * 3.7), 72px); }
+.schritt .vorfuehrung h2.schritt-marke { font-size: 12px; }
+/* Ein großer Satz neben dem Bild */
+.vorfuehrung.satz { grid-template-columns: minmax(0, 6fr) minmax(0, 7fr); }
+.schritt .vorfuehrung.satz h2 { font-size: clamp(36px, calc(var(--s) * 5.2), 104px); font-weight: 900; line-height: 1.06; }
+.vorfuehrung.satz h2 span { display: block; }
+.vorfuehrung.satz h2 .frage { margin-top: 0.12em; font-style: italic; color: var(--accent-dk); }
+
+/* Entscheidungsbaum neben dem Bild: halbe Breite, alles eine Nummer kleiner */
+.vorfuehrung.halb { grid-template-columns: minmax(0, 6fr) minmax(0, 7fr); gap: clamp(20px, 2.6vw, 56px); }
+.halb .baum { --gap: clamp(10px, 1.4vw, 28px); }
+.halb .baum-start { padding: calc(var(--s) * 0.6 + 6px) calc(var(--s) * 1.4 + 12px); font-size: clamp(16px, calc(var(--s) * 1.45), 26px); }
+.halb .baum-frage { padding: calc(var(--s) * 0.7 + 6px) calc(var(--s) * 1.2 + 12px); font-size: clamp(17px, calc(var(--s) * 1.7), 32px); }
+.halb .baum-karte { padding: calc(var(--s) * 0.8 + 8px); gap: 6px; }
+.halb .karte-titel { font-size: clamp(17px, calc(var(--s) * 1.6), 30px); }
+.halb .karte-text { font-size: clamp(15px, calc(var(--s) * 1.25), 22px); }
+.halb .karte-warnung { font-size: clamp(14px, calc(var(--s) * 1.05), 18px); }
 
 /* Anleitung, die mit der Zeichnung mitläuft */
 .mitlauf { display: flex; flex-direction: column; gap: 2px; margin: 0 0 0 -12px; padding: 0; list-style: none; counter-reset: mit; }
@@ -187,6 +424,8 @@
   border-radius: 50%; background: var(--blue-lt); color: var(--blue); font-size: 16px; font-weight: 600;
   transition: background-color 0.3s, color 0.3s;
 }
+.mitlauf b { font-weight: 600; color: var(--blue); }
+.mitlauf small { display: block; margin-top: 1px; font-size: 0.88em; line-height: 1.4; }
 .mitlauf button:hover { background: var(--blau-flaeche); }
 .mitlauf .laeuft button { background: var(--white); box-shadow: 0 2px 14px oklch(32% 0.07 240 / 0.09); }
 .mitlauf .laeuft button::before { background: var(--accent-btn); color: var(--white); }
@@ -208,6 +447,12 @@
 .pruefung .symbol { width: 32px; height: 32px; padding: 7px; border-radius: 50%; stroke-width: 3; background: var(--ja-flaeche); color: var(--accent-dk); }
 .pruefung .nicht .symbol { background: var(--nein-flaeche); color: var(--earth-dk); }
 .pruefung .frage .symbol { stroke-width: 2; background: var(--blue-lt); color: var(--blue); }
+/* Ohne Ja, Nein oder Frage davor: ein Abspielzeichen */
+.pruefung li:not([class]) button::before, .pruefung li:not([class]) button::after { content: ''; grid-area: 1 / 1; transition: background-color 0.3s; }
+.pruefung li:not([class]) button::before { width: 32px; height: 32px; border-radius: 50%; background: var(--blue-lt); }
+.pruefung li:not([class]) button::after { width: 10px; height: 12px; margin-left: 12px; clip-path: polygon(0 0, 100% 50%, 0 100%); background: var(--blue); }
+.pruefung li:not([class]) button[aria-pressed="true"]::before { background: var(--accent-btn); }
+.pruefung li:not([class]) button[aria-pressed="true"]::after { background: var(--white); }
 .pruefung button:hover { background: var(--blau-flaeche); }
 .pruefung button[aria-pressed="true"] { background: var(--white); box-shadow: 0 2px 14px oklch(32% 0.07 240 / 0.09); font-weight: 600; }
 .pruefung button[aria-pressed="true"] .symbol { background: var(--accent-btn); color: var(--white); }
@@ -215,6 +460,54 @@
 .pruefung .frage button[aria-pressed="true"] .symbol { background: var(--blue); }
 .pruefung b { font-weight: 600; color: var(--blue); }
 .pruefung small { display: block; margin-top: 2px; font-size: 0.86em; font-weight: 400; line-height: 1.4; }
+.pruefung.eng { gap: 1px; }
+.pruefung.eng button { padding-block: clamp(2px, 0.5vh, 11px); font-size: clamp(16px, calc(var(--s) * 1.35), 23px); }
+/* Viele kurze Punkte: zwei Spalten */
+.pruefung.zwei { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.pruefung.zwei button { font-size: clamp(16px, calc(var(--s) * 1.35), 23px); }
+
+/* Feste Liste neben dem Bild */
+.liste { display: flex; flex-direction: column; gap: clamp(8px, 1.5vh, 18px); margin: 0; padding: 0; list-style: none; font-size: clamp(17px, calc(var(--s) * 1.5), 25px); line-height: 1.35; text-wrap: pretty; }
+.liste li { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 12px; align-items: center; }
+.liste .symbol { width: 32px; height: 32px; padding: 7px; border-radius: 50%; stroke-width: 3; background: var(--ja-flaeche); color: var(--accent-dk); }
+.liste .nicht .symbol { background: var(--nein-flaeche); color: var(--earth-dk); }
+.liste .frage .symbol { stroke-width: 2.4; background: var(--blue-lt); color: var(--blue); }
+.liste b { font-weight: 600; color: var(--blue); }
+/* Zwei große Sätze: so nicht, sondern so */
+.liste.gross { gap: clamp(14px, 2.6vh, 32px); font-size: clamp(19px, calc(var(--s) * 1.9), 34px); }
+.liste.gross li { align-items: start; }
+.liste.gross b { display: block; margin-bottom: 2px; font-size: 0.72em; }
+
+/* Aufbau über mehrere Folien: Die besprochenen Punkte treten hervor (data-stufe) */
+.aufbau { display: flex; flex-direction: column; gap: 4px; margin: 0 0 0 -12px; padding: 0; list-style: none; counter-reset: aufbau; }
+.aufbau li { counter-increment: aufbau; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 0 12px; padding: 9px 12px; border-radius: 12px; font-size: clamp(16px, calc(var(--s) * 1.3), 23px); line-height: 1.35; text-wrap: pretty; }
+.aufbau li::before { content: counter(aufbau); grid-row: 1 / span 3; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--blue-lt); color: var(--blue); font-size: 16px; font-weight: 600; }
+.aufbau b { font-weight: 600; font-size: 1.12em; color: var(--blue); }
+.aufbau li.neu, .aufbau li:has(> .neu) { background: var(--white); box-shadow: 0 2px 14px oklch(32% 0.07 240 / 0.09); }
+.aufbau li.neu::before, .aufbau li:has(> .neu)::before { background: var(--accent-btn); color: var(--white); }
+.aufbau li.plus::before { content: '+'; }
+/* Urteil rechts neben dem Namen, der Satz darunter über die ganze Breite */
+.aufbau li:has(> .chip) { grid-template-columns: 34px minmax(0, 1fr) auto; }
+.aufbau li > .chip { grid-area: 1 / 3; align-self: start; }
+.aufbau li:has(> .chip) > span:not(.chip) { grid-column: 2 / -1; grid-row: 2; }
+/* Sätze auf dem Prüfstand: Nur der gerade besprochene zeigt seine Begründung */
+.aufbau .urteil .chip { display: table; margin: 4px 0; }
+.aufbau .urteil.verborgen, .aufbau .urteil:not(.neu) .grund { display: none; }
+.vorfuehrung-text .fazit { margin: 0; }
+
+/* Film mit Stopp-Knopf: Die Momente leuchten auf, während er läuft */
+.momente { display: flex; flex-direction: column; gap: 2px; margin: 0 0 0 -12px; }
+.momente legend { margin: 0 0 4px 12px; font-size: clamp(16px, calc(var(--s) * 1.3), 22px); }
+.momente label { display: flex; }
+.momente span { width: 100%; min-height: 0; padding: clamp(3px, 0.7vh, 8px) 12px; border: 0; border-radius: 12px; background: transparent; font-size: clamp(16px, calc(var(--s) * 1.35), 23px); font-weight: 400; line-height: 1.35; color: var(--text-lt); transition: background-color 0.3s, color 0.3s; }
+.momente .vorbei span { color: var(--blue); font-weight: 600; }
+.momente label:hover span { background: var(--blau-flaeche); }
+.momente input:checked + span, .momente label:hover input:checked + span { background: var(--accent-btn); color: var(--white); font-weight: 600; }
+.film-ansage { min-height: 4.2em; font-size: clamp(16px, calc(var(--s) * 1.3), 21px); }
+.vorfuehrung.film { grid-template-columns: minmax(0, 3fr) minmax(0, 5fr); }
+.vorfuehrung.film .vorfuehrung-text { gap: clamp(6px, 1.3vh, 24px); padding-block: 4px; }
+.schritt .vorfuehrung.film h2 { font-size: clamp(28px, calc(var(--s) * 3.2), 62px); }
+.film-ansage p { font-size: inherit; }
 /* Kleine Zeile darunter: Tipp zum Antippen, Hinweis auf das kommende Video */
 .tipp { display: flex; gap: 8px; margin: 0; font-size: 15px; line-height: 1.45; color: var(--text-lt); text-wrap: pretty; }
 .tipp .symbol { width: 18px; height: 18px; margin-top: 2px; }
@@ -226,6 +519,10 @@
 .bild-stufen li { display: flex; flex-direction: column; gap: 12px; }
 .bild-stufen [data-figur] { aspect-ratio: 4 / 3; border-radius: 18px; max-height: 40vh; width: 100%; }
 .bild-stufen.zwei [data-figur] { aspect-ratio: 16 / 10; }
+.bild-stufen.zwei:has(p + p) [data-figur] { max-height: 38vh; }
+.bild-stufen.zwei:has(p + p + a) [data-figur] { max-height: 27vh; }
+.uebung-kopf:has(.anleitung) + .bild-stufen [data-figur] { max-height: 28vh; }
+.bild-stufen .knopf { align-self: flex-start; }
 .bild-stufen p { margin: 0; font-size: clamp(16px, calc(var(--s) * 1.35), 24px); line-height: 1.4; text-wrap: pretty; }
 .bild-stufen .stufe { display: flex; align-items: baseline; gap: 12px; font-size: clamp(18px, calc(var(--s) * 1.65), 28px); font-weight: 600; line-height: 1.25; color: var(--blue); }
 .bild-stufen .stufe span { font-family: 'Playfair Display', Georgia, serif; font-variant-numeric: lining-nums; font-size: 1.5em; font-weight: 900; line-height: 1; color: var(--accent); }
@@ -248,13 +545,27 @@
 .vergleich figure { border-radius: 18px; aspect-ratio: 16 / 9.2; max-height: 42vh; width: 100%; }
 .vergleich > div { display: flex; flex-direction: column; gap: 12px; }
 .vergleich p { margin: 0; font-size: clamp(17px, calc(var(--s) * 1.45), 24px); line-height: 1.4; text-wrap: pretty; }
+.vergleich p + p { margin-top: -8px; }
 .vergleich strong { color: var(--accent-dk); }
 .vergleich .nicht strong { color: var(--ampel-rot); }
+.vergleich ul { display: grid; gap: 3px; margin: 0; padding-left: 1.1em; font-size: clamp(16px, calc(var(--s) * 1.3), 22px); line-height: 1.4; }
+.vergleich ul li::marker { color: var(--blue-mid); }
+@media (min-width: 761px) and (min-aspect-ratio: 1/1) {
+  .vergleich:has(ul) figure { max-height: 31vh; }
+  .vergleich:has(ul) > div { gap: 8px; }
+  .vergleich:has(li:nth-child(6)) figure { max-height: 25vh; }
+}
+/* Lange Listen neben dem Bild rücken zusammen */
+.mitlauf:has(> :nth-child(7)) button { padding-block: clamp(2px, 0.6vh, 9px); }
+.mitlauf:has(> :nth-child(8)) { gap: 0; }
+.pruefung:not(.zwei):has(> :nth-child(7)) { gap: 1px; }
+.pruefung:not(.zwei):has(> :nth-child(7)) button { padding-block: clamp(3px, 0.8vh, 9px); }
 
 /* Aussage auf Navy mit Bild */
 .tafel.mit-bild { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(20px, 3vw, 64px); align-items: center; padding: 0; overflow: hidden; }
 .tafel.mit-bild .tafel-worte { display: flex; flex-direction: column; gap: clamp(14px, 2.4vh, 32px); padding: clamp(24px, min(4.6vw, 6vh), 88px); padding-right: 0; }
 .tafel.mit-bild h2 { font-size: clamp(36px, calc(var(--s) * 5.2), 104px); }
+.tafel.mit-bild h2 span { display: block; }
 .tafel.mit-bild .lead { font-size: clamp(18px, calc(var(--s) * 1.6), 30px); }
 .tafel.mit-bild .tafel-zitat { font-size: clamp(19px, calc(var(--s) * 1.8), 34px); }
 .tafel.mit-bild [data-figur] { align-self: stretch; min-height: 300px; }
@@ -264,13 +575,22 @@
 .merke-liste.schlicht li { padding: 0; background: none; box-shadow: none; align-items: baseline; }
 .merke-liste.schlicht .merke-nr { width: 0.6em; font-size: clamp(34px, calc(var(--s) * 3.6), 68px); }
 .merke-liste.schlicht .merke-text { font-size: clamp(18px, calc(var(--s) * 1.7), 32px); text-wrap: pretty; }
-.abschluss-bild { width: clamp(128px, 21vh, 260px); aspect-ratio: 1; border-radius: 50%; }
+.abschluss-bild { width: clamp(128px, 21vh, 260px); aspect-ratio: 1; border-radius: 50%; box-shadow: 0 0 0 5px var(--white), 0 2px 20px 4px oklch(32% 0.07 240 / 0.12); }
 
 @media (max-width: 760px), (max-aspect-ratio: 1/1) {
   .vorfuehrung { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 14px; margin: calc(-1 * var(--rand-y)) calc(-1 * var(--rand-x)) 0; }
   /* Höhe nach dem Fenster, damit Bild und Schritte zusammen zu sehen sind, auch mit der
-     Adressleiste von Safari. Die Zeichnung zeigt trotzdem immer ihren ganzen Ausschnitt. */
-  .vorfuehrung > [data-figur] { flex: none; min-height: 0; height: clamp(140px, 24vh, 260px); }
+     Adressleiste von Safari. Bleibt unter dem Text Platz, wächst das Bild hinein. Die
+     Zeichnung zeigt immer ihren ganzen Ausschnitt. */
+  .vorfuehrung > [data-figur] { flex: 1 0 auto; min-height: 0; height: clamp(140px, 24vh, 260px); max-height: 40vh; }
+  /* Steht viel daneben, gibt das Bild ein Stück Höhe ab */
+  .vorfuehrung:has(.anleitung, .merke-liste) > [data-figur] { height: clamp(130px, 21.5vh, 240px); }
+  .vorfuehrung:has(.mitlauf > :nth-child(7), .pruefung > :nth-child(7), .eng, .aufbau > :nth-child(4), [data-vorlage] > .lead) > [data-figur] { height: clamp(116px, 19vh, 220px); }
+  .vorfuehrung:has(.aufbau ~ .fazit) > [data-figur], .vorfuehrung.halb > [data-figur] { height: clamp(100px, 15vh, 200px); }
+  .halb .baum-pfeil { height: 22px; }
+  .halb .baum-gabel { height: 32px; }
+  .halb .karte-warnung { font-size: 13px; }
+  .halb .karte-warnung .symbol { display: none; }
   /* Die Leiste hängt am unteren Bildrand, damit sie die Pfoten nicht verdeckt */
   .vorfuehrung > [data-regler] { overflow: visible; margin-bottom: 20px; }
   .vorfuehrung-text { padding: 0 var(--rand-x); gap: 7px; }
@@ -280,6 +600,20 @@
   .pruefung { gap: 2px; }
   .pruefung button { font-size: 16px; padding: 6px 10px; }
   .pruefung .symbol { width: 28px; height: 28px; padding: 6px; }
+  .pruefung li:not([class]) button::before { width: 27px; height: 27px; }
+  .pruefung li:not([class]) button::after { width: 9px; height: 11px; margin-left: 10px; }
+  .pruefung:has(> :nth-child(8)) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pruefung.zwei button, .pruefung:has(> :nth-child(8)) button { grid-template-columns: 27px minmax(0, 1fr); gap: 9px; font-size: 15px; padding: 5px 8px; }
+  .pruefung.eng button { font-size: 15px; padding: 3px 10px; }
+  .liste { gap: 7px; font-size: 16px; }
+  .liste .symbol { width: 27px; height: 27px; padding: 6px; }
+  .aufbau { gap: 1px; }
+  .aufbau li { grid-template-columns: 27px minmax(0, 1fr); padding: 5px 10px; font-size: 15px; }
+  .aufbau li::before { width: 26px; height: 26px; font-size: 14px; }
+  .schritt .vorfuehrung.satz h2 { font-size: 38px; }
+  .schritt .vorfuehrung.film h2 { font-size: 25px; }
+  .momente span { min-height: 34px; padding: 3px 12px; font-size: 16px; }
+  .film-ansage { min-height: 0; font-size: 15px; }
   .eckdaten { font-size: 15px; }
   .eckdaten.gestapelt { font-size: 16px; }
   .tipp { font-size: 14px; }
@@ -288,7 +622,8 @@
   .figur-leiste button { min-height: 36px; padding: 5px 11px; }
   .figur-leiste .nur-symbol { width: 36px; }
   .bild-stufen, .bild-stufen.zwei, .bild-stufen.vier { grid-template-columns: 1fr; gap: 10px; }
-  .bild-stufen li { display: grid; grid-template-columns: 44% minmax(0, 1fr); grid-auto-rows: min-content; align-items: center; align-content: center; column-gap: 14px; row-gap: 2px; }
+  .bild-stufen { gap: 8px; }
+  .bild-stufen li { display: grid; grid-template-columns: 40% minmax(0, 1fr); grid-auto-rows: min-content; align-items: center; align-content: center; column-gap: 14px; row-gap: 2px; }
   .bild-stufen [data-figur], .bild-stufen.zwei [data-figur] { grid-row: 1 / span 3; aspect-ratio: 16 / 10; max-height: none; border-radius: 14px; }
   .bild-stufen.vier [data-figur] { aspect-ratio: 16 / 9; }
   .bild-stufen p { grid-column: 2; font-size: 15px; line-height: 1.35; }
@@ -300,12 +635,18 @@
   .vergleich figure { max-height: 15vh; }
   .vergleich > div { gap: 4px; }
   .vergleich p { font-size: 16px; }
+  .vergleich p + p { margin-top: 0; }
+  /* Mit Liste: Bild links, Wort und Punkte rechts daneben */
+  .vergleich:has(ul) > div { display: grid; grid-template-columns: 38% minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 2px 14px; }
+  .vergleich:has(ul) figure { grid-row: 1 / span 2; aspect-ratio: 1; max-height: 24vh; align-self: center; }
+  .vergleich ul { font-size: 15px; line-height: 1.35; align-content: start; }
+  .tafel.mit-bild > [data-regler] { overflow: visible; margin-bottom: 14px; }
   .tafel.mit-bild { display: flex; flex-direction: column-reverse; justify-content: flex-end; align-items: stretch; }
   .tafel.mit-bild { gap: 16px; }
   .tafel.mit-bild .tafel-worte { gap: 11px; padding: 0 22px 22px; }
   .tafel.mit-bild h2 { font-size: 32px; }
   .tafel.mit-bild .lead, .tafel.mit-bild .tafel-zitat { font-size: 17px; line-height: 1.45; }
-  .tafel.mit-bild [data-figur] { flex: none; min-height: 0; height: clamp(130px, 22vh, 240px); }
+  .tafel.mit-bild [data-figur] { flex: 1 0 auto; min-height: 0; height: clamp(130px, 22vh, 240px); max-height: 40vh; }
   .titel-foto[data-figur] { aspect-ratio: 16 / 9; }
   .abschluss-bild { width: 132px; }
   .merke-liste.schlicht .merke-text { font-size: 17px; }
@@ -314,13 +655,17 @@
 /* Tablet hochkant: Platz ist da, also größere Schrift */
 @media (min-width: 761px) and (max-aspect-ratio: 1/1) {
   .schritt .vorfuehrung h2, .tafel.mit-bild h2 { font-size: 40px; }
-  .vorfuehrung > [data-figur] { height: auto; aspect-ratio: 580 / 318; max-height: 29vh; }
-  .tafel.mit-bild [data-figur] { height: auto; aspect-ratio: 16 / 9; max-height: 34vh; }
+  .vorfuehrung > [data-figur] { height: 26vh; max-height: 46vh; }
+  .tafel.mit-bild [data-figur] { height: 30vh; max-height: 48vh; }
   .tafel.mit-bild .tafel-worte { gap: 18px; padding: 8px 40px 40px; }
   .tafel.mit-bild .lead, .tafel.mit-bild .tafel-zitat { font-size: 22px; }
   .vergleich figure { max-height: 24vh; }
   .vergleich p { font-size: 20px; }
   .vorfuehrung-text { gap: 14px; padding-top: 10px; }
+  .schritt .vorfuehrung.satz h2 { font-size: 62px; }
+  .pruefung.zwei button, .aufbau li, .liste, .momente span, .film-ansage { font-size: 20px; }
+  .aufbau li { padding-block: 8px; }
+  .momente span { padding-block: 4px; }
   .mitlauf button, .pruefung button { font-size: 20px; padding: 7px 12px; grid-template-columns: 38px minmax(0, 1fr); }
   .mitlauf button::before { width: 34px; height: 34px; font-size: 17px; }
   .pruefung .symbol { width: 34px; height: 34px; }

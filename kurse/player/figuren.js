@@ -15,18 +15,23 @@
      <figure data-figur="plattform" data-regler="tempo blick" data-text="…"></figure>
        data-figur    Name der Szene
        data-text     Beschreibung für alle, die das Bild nicht sehen
-       data-regler   Bedienleiste: tempo (Zeitlupe), blick (Pfoten, Rücken, Gewicht)
+       data-regler   Bedienleiste: tempo (Zeitlupe), blick (Pfoten, Rücken, Gewicht),
+                     wahl, schalter, stopp (hält einen Film an, siehe data-film)
+       data-wahl     „entspannt:Entspannt|angst:Mit Angst“: Knöpfe für den Zustand;
+                     ist keiner gedrückt, läuft die Szene von allein
+       data-schalter „musik:Musik|vorhang:Vorhänge“: jeder für sich an und aus (stand.an)
        data-zustand  Startzustand einer Szene mit mehreren Zuständen
        data-rahmen   anderer Ausschnitt „x y Breite Höhe“ (sonst der der Szene)
        data-beginn   Startzeit in Sekunden, damit gleiche Szenen nicht im Takt laufen
        alles Weitere liest die Szene selbst
      <ol data-mitlauf><li><button>…     Schritte laufen mit den Phasen der Szene mit
      <ul data-pruefung><li><button data-zustand="…">…   Antippen zeigt den Zustand
+     <div data-film> mit je einem Radioknopf zu den Phasen: Wer den Film anhält, hat gewählt
    Ohne Bedienleiste ist das ganze Bild ein Knopf, der die Bewegung anhält.
 
    Eine Szene ist { rahmen, baue(svg, wahl) } und bei Bedarf phasen (Beginn je
    Schritt, am Ende die Länge) und stand (Sekunden je Zustand). baue liefert
-   zeichne(zeit, stand, dt); stand ist { zustand, seit, blick }.
+   zeichne(zeit, stand, dt); stand ist { zustand, seit, blick, an }.
 
    Maße: Der Hund rechnet in eigenen Einheiten, ungefähr Zentimeter bei 62 cm
    Schulterhöhe, Boden y = 0, oben negativ, Blick nach rechts. Winkel in Grad,
@@ -108,11 +113,13 @@ window.Figuren = (function () {
   }
 
   /* ── Haltungen des Hunds von der Seite ────────────────────────────────── */
-  /* Pfoten: v vorn, h hinten, n nah, f fern; je [x, y, Kippung, trägt 0..1] */
+  /* Pfoten: v vorn, h hinten, n nah, f fern; je [x, y, Kippung, trägt 0..1].
+     ohr positiv = angelegt, negativ = aufmerksam nach vorn; zunge und maul 0..1;
+     starr 0..1 zeigt das Weiße im Auge, unter 0 sind die Augen zu */
   const PFOTEN = ['hf', 'vf', 'hn', 'vn'];
   const STAND = {
     huefte: [-25, -45], schulter: [25, -44], ellbogen: [-2, 11], durchhang: 0,
-    hals: -50, kopf: 2, ohr: 0, schwanz: -122, zunge: 0, starr: 0, schwerpunkt: 0,
+    hals: -50, kopf: 2, ohr: 0, schwanz: -122, zunge: 0, maul: 0, starr: 0, schwerpunkt: 0,
     vn: [20.5, 0, 0, 1], vf: [23.5, 0, 0, 1], hn: [-29.5, 0, 0, 1], hf: [-26.5, 0, 0, 1]
   };
   const SITZ = {
@@ -145,8 +152,9 @@ window.Figuren = (function () {
   }
 
   /* ── Hund von der Seite ───────────────────────────────────────────────── */
-  function baueHund(eltern) {
-    const g = el('g', { class: 'kh' }, eltern);
+  /* klasse: anderes Fell, siehe figuren.css (hell, grau) */
+  function baueHund(eltern, klasse) {
+    const g = el('g', { class: klasse ? 'kh ' + klasse : 'kh' }, eltern);
     const boden = el('g', {}, g);
     const schatten = el('ellipse', { class: 'kh-schatten', cy: 1, ry: 5 }, boden);
     const last = {};
@@ -170,13 +178,17 @@ window.Figuren = (function () {
     const hals = el('path', { class: 'kh-fell' }, kopfteil);
     const band = el('rect', { class: 'kh-band', x: -10, y: -3.1, width: 20, height: 6.2, rx: 3.1 }, kopfteil);
     const kopf = el('g', {}, kopfteil);
+    /* Unterkiefer: liegt bei geschlossenem Maul verdeckt und dreht sich zum Bellen auf */
+    const maul = el('g', { display: 'none' }, kopf);
+    const rachen = el('path', { class: 'kh-rachen' }, maul);
+    const kiefer = el('path', { class: 'kh-weiss', d: 'M7 5 L25.4 6.6 C28.6 7 28.4 10.8 24.8 11 L11 11 C6 10.6 5 6.4 7 5 Z' }, maul);
     el('path', { class: 'kh-fell', d: 'M-6 -4 C-6 -14 2 -20 10 -18 C16 -17 19 -12 20 -8 C26 -8 31 -5 31 0 C31 5 26 8 20 8 L8 8 C0 8 -6 4 -6 -4 Z' }, kopf);
     const zunge = el('path', { class: 'kh-zunge', d: 'M18.5 6 C18.4 12 20.4 16.5 24 16.5 C27.6 16.5 28.4 12 27.6 4 Z' }, kopf);
     el('path', { class: 'kh-weiss', d: 'M18 -8.6 C23 -8 31 -5 31 0 C31 5 26 8 20 8 L16 8 C14 4 14.5 -3 18 -8.6 Z' }, kopf);
     el('ellipse', { class: 'kh-dunkel', cx: 29.5, cy: -3.2, rx: 3.4, ry: 3 }, kopf);
     const augenweiss = el('ellipse', { class: 'kh-weiss', cx: 12.6, cy: -8.7, rx: 4.1, ry: 3.5 }, kopf);
     const auge = el('ellipse', { class: 'kh-dunkel', cx: 12, cy: -8.5, rx: 2.3, ry: 2.3 }, kopf);
-    const ohr = el('path', { class: 'kh-dunkel', d: 'M1 -16.5 C-5 -16 -8 -4 -5.5 7 C-1.5 8.5 3 1 5.5 -11 C5 -14 3.5 -16.5 1 -16.5 Z' }, kopf);
+    const ohr = el('path', { class: 'kh-dunkel kh-ohr', d: 'M1 -16.5 C-5 -16 -8 -4 -5.5 7 C-1.5 8.5 3 1 5.5 -11 C5 -14 3.5 -16.5 1 -16.5 Z' }, kopf);
 
     /* Muskeln, um die es gerade geht, leuchten auf */
     const schein = el('g', {}, g);
@@ -265,6 +277,12 @@ window.Figuren = (function () {
       auge.setAttribute('ry', (lid < 0.13 && p.starr < 0.5) || p.starr < 0 ? 0.4 : 2.3);   // starr < 0: schläft
       auge.setAttribute('cx', rund(12 - 1.1 * grenze(p.starr, 0, 1)));
       augenweiss.style.opacity = grenze(p.starr, 0, 1);
+      maul.setAttribute('display', p.maul > 0.02 ? 'inline' : 'none');
+      if (p.maul > 0.02) {
+        const m = 25 * p.maul * GRAD;
+        kiefer.setAttribute('transform', 'rotate(' + rund(25 * p.maul) + ' 8 3)');
+        rachen.setAttribute('d', 'M8 2 L28 4 L' + rund(8 + 19 * cos(m) - 4 * sin(m)) + ' ' + rund(3 + 19 * sin(m) + 4 * cos(m)) + ' L9 9 Z');
+      }
       zunge.setAttribute('transform', 'translate(0 ' + rund(5 * (1 - p.zunge)) + ') scale(1 ' + rund(0.02 + 0.98 * p.zunge) + ')');
       /* Senkt er den Kopf zwischen die Vorderbeine, liegt das nahe Bein davor */
       const hinten = p.hals > 40 && p.hals < 160;
@@ -584,8 +602,9 @@ window.Figuren = (function () {
   /* ── Mensch ───────────────────────────────────────────────────────────── */
   /* Von der Seite, Blick nach rechts, Füße bei y = 0, rund 180 Einheiten hoch */
   const HAAR = 'M9.6 -5.5 C8 -10.5 3 -12.6 -2 -12.2 C-8 -11.6 -11.8 -6.5 -11.4 0.5 C-11.2 3.5 -9.8 5.8 -7.4 6.6 C-6.6 2.6 -4.8 -1.2 -1.2 -3.2 C2 -5 6 -5.6 9.6 -5.5 Z';
-  function baueMensch(eltern) {
-    const g = el('g', { class: 'me' }, eltern);
+  /* klasse: andere Person, siehe figuren.css (zwei, praxis) */
+  function baueMensch(eltern, klasse) {
+    const g = el('g', { class: klasse ? 'me ' + klasse : 'me' }, eltern);
     const strich = function (klasse, breite, in_) { return el('path', { class: klasse, 'stroke-width': breite }, in_ || g); };
     const beinH = strich('me-hinten', 11);
     const schuhH = el('ellipse', { class: 'me-hinten-flaeche', rx: 9, ry: 3.6 }, g);
@@ -596,7 +615,7 @@ window.Figuren = (function () {
     const schuhV = el('ellipse', { class: 'me-flaeche', rx: 9.5, ry: 3.8 }, g);
     const oben = el('g', {}, g);
     const kopf = el('g', {}, oben);
-    el('path', { class: 'me-haar', d: 'M-9 -5 C-16 -6 -21 0 -20 8 C-19.5 12 -17.5 15 -15 17 C-16 12 -15.5 6 -12 2 Z' }, kopf);
+    el('path', { class: 'me-haar me-zopf', d: 'M-9 -5 C-16 -6 -21 0 -20 8 C-19.5 12 -17.5 15 -15 17 C-16 12 -15.5 6 -12 2 Z' }, kopf);
     el('circle', { class: 'me-flaeche', r: 11 }, kopf);
     el('path', { class: 'me-flaeche', d: 'M9 -3 L14 2 L9 4 Z' }, kopf);
     el('path', { class: 'me-haar', d: HAAR }, kopf);
@@ -841,7 +860,7 @@ window.Figuren = (function () {
 
     const s = {
       figure: figure, svg: svg, szene: szene, zeit: Number(wahl.beginn) || 0, laeuft: true, tempo: Number(wahl.tempo) || 1, imBild: false,
-      stand: { zustand: wahl.zustand || '', seit: 0, blick: {} }, zeichne: null, nach: null, zeigePause: function () {}
+      stand: { zustand: wahl.zustand || '', seit: 0, blick: {}, an: {} }, zeichne: null, nach: null, zeigePause: function () {}
     };
     (wahl.blick || '').split(' ').filter(Boolean).forEach(function (b) { s.stand.blick[b] = true; });
 
@@ -874,37 +893,51 @@ window.Figuren = (function () {
   }
   function schalte(s, laeuft) { s.laeuft = laeuft; s.zeigePause(); }
 
+  /* Die Teile der Bedienleiste nach ihrem Namen in data-regler. knopf(text, an, tu) legt
+     einen Knopf an, der gedrückt bleibt; tu bekommt, ob er nun gedrückt ist. */
+  const REGLER = {
+    tempo: function (s, knopf) {
+      const normal = s.tempo;
+      knopf('Zeitlupe', false, function (an) { s.tempo = an ? normal * 0.35 : normal; });
+    },
+    blick: function (s, knopf, leiste) {
+      const titel = document.createElement('span');
+      titel.textContent = 'Blick auf';
+      leiste.appendChild(titel);
+      BLICKE.forEach(function (w) { knopf(w[1], !!s.stand.blick[w[0]], function (an) { s.stand.blick[w[0]] = an; }); });
+    },
+    wahl: function (s, knopf) {
+      const knoepfe = eintraege(s.figure.dataset.wahl).map(function (w) {
+        return knopf(w[1], s.stand.zustand === w[0], function (an, dieser) {
+          knoepfe.forEach(function (b) { if (b !== dieser) b.setAttribute('aria-pressed', 'false'); });
+          s.stand.zustand = an ? w[0] : '';
+          s.stand.seit = 0;
+        });
+      });
+    },
+    schalter: function (s, knopf) { eintraege(s.figure.dataset.schalter).forEach(function (w) { knopf(w[1], false, function (an) { s.stand.an[w[0]] = an; }); }); },
+    stopp: function (s, knopf) { knopf('Stopp, hier!', null, function () { s.halteFilm(); }).className = 'stopp'; }
+  };
+  /* „a:Text|b:Text“ → [[a, Text], …] */
+  function eintraege(text) { return text.split('|').map(function (x) { return x.split(':'); }); }
   function baueLeiste(s, regler) {
     const leiste = document.createElement('div');
     leiste.className = 'figur-leiste';
-    const knopf = function (text, klasse, tu) {
+    const knopf = function (text, an, tu) {
       const b = document.createElement('button');
       b.type = 'button';
-      b.className = klasse;
       b.append(text);
-      b.addEventListener('click', function () { tu(b); });
+      if (an !== null) b.setAttribute('aria-pressed', String(an));
+      b.addEventListener('click', function () {
+        const nun = b.getAttribute('aria-pressed') !== 'true';
+        if (an !== null) b.setAttribute('aria-pressed', String(nun));
+        tu(nun, b);
+      });
       leiste.appendChild(b);
       return b;
     };
     leiste.appendChild(bauePause(s, 'nur-symbol'));
-    if (regler.indexOf('tempo') !== -1) {
-      const normal = s.tempo;
-      knopf('Zeitlupe', '', function (b) {
-        s.tempo = s.tempo === normal ? normal * 0.35 : normal;
-        b.setAttribute('aria-pressed', String(s.tempo !== normal));
-      }).setAttribute('aria-pressed', 'false');
-    }
-    if (regler.indexOf('blick') !== -1) {
-      const titel = document.createElement('span');
-      titel.textContent = 'Blick auf';
-      leiste.appendChild(titel);
-      BLICKE.forEach(function (w) {
-        knopf(w[1], '', function (b) {
-          s.stand.blick[w[0]] = !s.stand.blick[w[0]];
-          b.setAttribute('aria-pressed', String(s.stand.blick[w[0]]));
-        }).setAttribute('aria-pressed', String(!!s.stand.blick[w[0]]));
-      });
-    }
+    regler.forEach(function (r) { REGLER[r](s, knopf, leiste); });
     return leiste;
   }
 
@@ -954,6 +987,46 @@ window.Figuren = (function () {
     };
   }
 
+  /* Film mit Stopp-Knopf: Der Moment, in dem jemand anhält, wird als Antwort angekreuzt
+     (Radioknopf, gespeichert wie jedes Feld). Antippen einer Zeile springt zu ihrem Moment.
+     data-fall zeigt den passenden Satz: laeuft, gewaehlt oder ende. */
+  function koppleFilm(liste) {
+    const schritt = liste.closest('.schritt');
+    const s = schritt.querySelector('[data-figur]').figur;
+    if (!s) return;
+    const phasen = s.szene.phasen;
+    const momente = Array.from(liste.querySelectorAll('input[type="radio"]'));
+    const stopp = s.figure.querySelector('.stopp');
+    const saetze = Array.from(schritt.querySelectorAll('[data-fall]'));
+    let fall = '';
+    const zeige = function (neu) {
+      fall = neu;
+      saetze.forEach(function (x) { x.hidden = x.dataset.fall !== fall; });
+      stopp.textContent = fall === 'laeuft' ? 'Stopp, hier!' : 'Noch einmal ansehen';
+      stopp.classList.toggle('neu', fall !== 'laeuft');
+      schalte(s, fall === 'laeuft');
+    };
+    const jetzt = function () { return phasen.filter(function (p) { return s.zeit >= p; }).length - 1; };
+    s.halteFilm = function () {
+      if (stopp.classList.contains('neu')) { s.zeit = 0; zeige('laeuft'); return; }
+      const m = momente[grenze(jetzt(), 0, momente.length - 1)];
+      m.checked = true;
+      m.dispatchEvent(new Event('change', { bubbles: true }));
+    };
+    const springe = function (i) { s.zeit = phasen[i] + 0.7; zeige('gewaehlt'); };
+    /* Nach „Stopp“ bleibt das Bild, wo es ist; nur wer eine Zeile antippt, springt */
+    momente.forEach(function (m, i) { m.addEventListener('change', function (e) { if (e.isTrusted) springe(i); else zeige('gewaehlt'); }); });
+    s.nach = function () {
+      const i = jetzt();
+      momente.forEach(function (m, k) { m.closest('label').classList.toggle('vorbei', k <= i); });
+      if (!s.laeuft || s.zeit <= phasen[phasen.length - 1]) return;
+      /* Wer am Ende auf Abspielen drückt, sieht den Film von vorn */
+      if (fall === 'ende') { s.zeit = 0; zeige('laeuft'); } else zeige('ende');
+    };
+    const schon = momente.findIndex(function (m) { return m.checked; });
+    if (schon < 0) zeige('laeuft'); else springe(schon);
+  }
+
   /* Gezeichnet wird nur, was gerade zu sehen ist; ist nichts zu sehen, ruht die Schleife */
   let vorher = 0;
   let wach = false;
@@ -989,6 +1062,7 @@ window.Figuren = (function () {
     wurzel.querySelectorAll('[data-figur]').forEach(function (f) { if (!f.figur) richteEin(f); });
     wurzel.querySelectorAll('[data-mitlauf]').forEach(koppleSchritte);
     wurzel.querySelectorAll('[data-pruefung]').forEach(kopplePruefung);
+    wurzel.querySelectorAll('[data-film]').forEach(koppleFilm);
   }
   /* Für Prüfaufnahmen: eine Figur anhalten und auf einen Zeitpunkt stellen. Gerechnet
      wird in kleinen Schritten von null an, weil manche Szenen sich einschwingen. */

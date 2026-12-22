@@ -451,8 +451,11 @@
   function ladeSkript(adresse, was) {
     const skript = document.createElement('script');
     skript.src = adresse;
+    skript.async = false;
     return lade(skript, was);
   }
+  /* Skript des Abspielers. Gleichzeitig angeforderte laden zusammen und laufen in dieser Reihenfolge. */
+  function ladeEigenes(name) { return ladeSkript(new URL(name, ABSPIELER).href, name); }
   function ladeStil(name) {
     const stil = document.createElement('link');
     stil.rel = 'stylesheet';
@@ -464,14 +467,14 @@
   let aufnahmeLaden = null;
   function ladeAufnahme() {
     if (!aufnahmeLaden) {
-      aufnahmeLaden = ladeSkript(new URL('aufnahme.js', ABSPIELER).href, 'aufnahme.js').then(function () { return window.Aufnahme; });
+      aufnahmeLaden = ladeEigenes('aufnahme.js').then(function () { return window.Aufnahme; });
     }
     return aufnahmeLaden;
   }
 
-  /* Zeichnungen (einmal), liefert window.Figuren. Hund, Mensch und Bühne gehören zum
-     Abspieler: figuren.js, figuren.css. Was der Kurs damit zeigt, ist Kursinhalt: szenen.js
-     im Kursordner, online verschlüsselt wie Ton und Text. */
+  /* Zeichnungen (einmal), liefert window.Figuren. Hund, Mensch, Bühne und Kulissen gehören
+     zum Abspieler: figuren.js, szenenbau.js, figuren.css. Was der Kurs damit zeigt, ist
+     Kursinhalt: szenen.js im Kursordner, online verschlüsselt wie Ton und Text. */
   let figurenLaden = null;
   async function szenenAdresse(kurs) {
     if (klartext) return new URL('szenen.js', QUELLE).href;
@@ -481,7 +484,7 @@
   function ladeFiguren(kurs) {
     if (!figurenLaden) {
       figurenLaden = Promise.all([
-        szenenAdresse(kurs), ladeStil('figuren.css'), ladeSkript(new URL('figuren.js', ABSPIELER).href, 'figuren.js')
+        szenenAdresse(kurs), ladeStil('figuren.css'), ladeEigenes('figuren.js'), ladeEigenes('szenenbau.js')
       ]).then(function (geladen) { return ladeSkript(geladen[0], 'szenen.js'); }).then(function () { return window.Figuren; });
     }
     return figurenLaden;
