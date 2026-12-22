@@ -2,16 +2,18 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
+<link rel="preload" as="style" href="../../assets/gemeinsam.css">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Hundeernährung Grundlagen – Alltagstipps | Adventure Dogs</title>
-<link rel="preload" type="image/webp" as="image" href="../../assets/hero-ernaehrung.webp" fetchpriority="high">
-<meta name="description" content="Hundeernährung verstehen: Trockenfutter, Nassfutter, BARF — Überblick und Auswahl-Kriterien. Hundeschule Adventure Dogs Krumbach.">
+<link rel="preload" type="image/webp" as="image" href="../../assets/hero-ernaehrung.webp" media="(min-width: 601px) and (orientation: landscape), (min-width: 861px)" fetchpriority="high">
+<link rel="preload" type="image/webp" as="image" href="../../assets/hero-ernaehrung-handy.webp" media="(max-width: 600px), (max-width: 860px) and (orientation: portrait)" fetchpriority="high">
+<meta name="description" content="Hundeernährung verstehen: Trockenfutter, Nassfutter, BARF – Überblick und Auswahl-Kriterien. Hundeschule Adventure Dogs Krumbach.">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Article",
   "headline": "Hundeernährung Grundlagen – Alltagstipps | Adventure Dogs",
-  "description": "Hundeernährung verstehen: Trockenfutter, Nassfutter, BARF — Überblick und Auswahl-Kriterien. Hundeschule Adventure Dogs Krumbach.",
+  "description": "Hundeernährung verstehen: Trockenfutter, Nassfutter, BARF – Überblick und Auswahl-Kriterien. Hundeschule Adventure Dogs Krumbach.",
   "image": "https://adventuredogs.training/assets/hero-ernaehrung.jpg",
   "mainEntityOfPage": "https://adventuredogs.training/alltagstipps/ernaehrung/",
   "author": {
@@ -46,7 +48,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Adventure Dogs">
 <meta property="og:title" content="Hundeernährung Grundlagen – Alltagstipps | Adventure Dogs">
-<meta property="og:description" content="Hundeernährung verstehen: Trockenfutter, Nassfutter, BARF — Überblick und Auswahl-Kriterien. Hundeschule Adventure Dogs Krumbach.">
+<meta property="og:description" content="Hundeernährung verstehen: Trockenfutter, Nassfutter, BARF – Überblick und Auswahl-Kriterien. Hundeschule Adventure Dogs Krumbach.">
 <meta property="og:url" content="https://adventuredogs.training/alltagstipps/ernaehrung/">
 <meta property="og:image" content="https://adventuredogs.training/assets/hero-ernaehrung.jpg">
 <meta property="og:image:width" content="1200">
@@ -103,6 +105,7 @@
 
   .hero { position: relative; min-height: 78vh; display: flex; align-items: flex-end; padding: 0 0 70px; overflow: hidden; }
   .hero-bg { position: absolute; inset: 0; background: url('../../assets/hero-ernaehrung.webp') center 45% / cover no-repeat; }
+  @media (max-width: 600px), (max-width: 860px) and (orientation: portrait) { .hero-bg { background-image: url('../../assets/hero-ernaehrung-handy.webp'); } }
   .hero-overlay { position: absolute; inset: 0; background: linear-gradient(to bottom, oklch(0% 0 0 / 0.25) 0%, oklch(0% 0 0 / 0.32) 30%, oklch(0% 0 0 / 0.64) 70%, oklch(0% 0 0 / 0.82) 100%); }
   .hero-content { position: relative; z-index: 2; padding: 0 7%; max-width: 980px; width: 100%; }
   .breadcrumb { display: inline-flex; align-items: center; gap: 10px; font-size: 12px; font-weight: 500; letter-spacing: 0.08em; color: oklch(100% 0 0 / 0.85); margin-bottom: 22px; text-transform: uppercase; text-shadow: 0 0 3px oklch(0% 0 0 / 0.8), 0 0 10px oklch(0% 0 0 / 0.7), 0 0 24px oklch(0% 0 0 / 0.6); }
@@ -128,7 +131,6 @@
   article > * + * { margin-top: 1.25em; }
   article h2 { font-family: 'Playfair Display', serif; font-size: clamp(24px, 2.8vw, 34px); font-weight: 700; color: var(--blue); line-height: 1.18; margin-top: 56px; margin-bottom: 16px; text-wrap: pretty; scroll-margin-top: 100px; position: relative; padding-left: 0; }
   article h2::before { content: ''; display: block; width: 36px; height: 3px; background: var(--accent); margin-bottom: 14px; }
-  article h2:first-of-type { margin-top: 0; }
   article p { color: var(--text-lt); }
   article p strong { color: var(--text); font-weight: 600; }
   article a { color: var(--accent-dk); text-decoration: underline; text-underline-offset: 3px; }
@@ -161,6 +163,9 @@
   .closing-cta a svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 
   /* Platinum recommendation variant */
+  /* Kennzeichnung direkt über dem Banner, § 5a Abs. 4 UWG */
+  article .anzeige { margin: 80px 0 8px; font-size: 14px; font-weight: 500; line-height: 1.4; color: var(--text-lt); }
+  .anzeige + .closing-cta.platinum-card { margin-top: 0; }
   .closing-cta.platinum-card { padding: 0; }
   .closing-cta.platinum-card a.platinum-banner { display: block; line-height: 0; border-radius: var(--r-lg) var(--r-lg) 0 0; overflow: hidden; background: transparent; padding: 0; gap: 0; text-decoration: none; color: inherit; }
   .closing-cta.platinum-card a.platinum-banner:hover { transform: none; box-shadow: none; }
@@ -189,10 +194,6 @@
   .more-card-title { font-family: 'Playfair Display', serif; font-size: 19px; font-weight: 700; color: var(--blue); line-height: 1.22; margin-bottom: 8px; }
   .more-card-teaser { font-size: 14px; color: var(--text-lt); line-height: 1.6; font-weight: 300; }
 
-  footer { background: var(--text); color: oklch(100% 0 0 / 0.55); padding: 40px 7%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; font-size: 13px; }
-  .footer-brand { display: flex; align-items: center; gap: 10px; color: var(--white); font-weight: 500; }
-  footer a { color: oklch(100% 0 0 / 0.45); text-decoration: none; transition: color 0.2s; }
-  footer a:hover { color: var(--accent); }
 
   .nav-hamburger { display: none; flex-direction: column; justify-content: center; gap: 5px; width: 40px; height: 40px; background: none; border: none; cursor: pointer; padding: 4px; z-index: 110; }
   .nav-hamburger span { display: block; width: 24px; height: 2px; background: var(--white); border-radius: 2px; transition: transform 0.3s, opacity 0.3s, background 0.3s; }
@@ -211,10 +212,6 @@
     .article-wrap { grid-template-columns: 1fr; gap: 0; padding: 64px 7% 80px; }
     .toc { display: none; }
     .more-grid { grid-template-columns: repeat(2, 1fr); }
-  }
-  @media (max-width: 860px) {
-    .nav-hamburger { display: flex; }
-    .nav-links { display: none !important; }
   }
   @media (max-width: 620px) {
     .more-grid { grid-template-columns: 1fr; }
@@ -261,12 +258,11 @@
     html { scroll-behavior: auto; }
   }
 
-  /* Fusszeilen-Links: 17 px Schrift, mit Polster 29 px Antippflaeche. */
-  footer a { display: inline-block; padding: 6px 0; margin: -6px 0; }
 
   /* Antippflaechen von Brotkrume und "Alle Themen" auf ueber 24 px. */
   .breadcrumb a, .more-link { padding: 6px 0; margin: -6px 0; }
 </style>
+<link href="../../assets/gemeinsam.css" rel="stylesheet">
 </head>
 <body>
 <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
@@ -307,7 +303,7 @@
       <span class="crumb-current">Ernährung</span>
     </p>
     <h1>Hundeernährung<br><em>Grundlagen.</em></h1>
-    <p class="hero-lede">Trocken, nass, BARF, vegan? Ein Überblick über die Möglichkeiten und worauf es bei der Auswahl wirklich ankommt — ohne Lager-Denken.</p>
+    <p class="hero-lede">Trocken, nass, BARF, vegan? Ein Überblick über die Möglichkeiten und worauf es bei der Auswahl wirklich ankommt – ohne Lager-Denken.</p>
     <div class="hero-meta">
       <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 7 Min. Lesezeit</span>
       <span><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Veröffentlicht · Mai 2026</span>
@@ -329,28 +325,28 @@
 
   <article>
 
-    <p class="lede-paragraph">Ernährung ist das Thema, bei dem im Hundebereich am leidenschaftlichsten gestritten wird. BARFer gegen Trockenfutter-Fans, Nass gegen Trocken, vegan gegen "traditionell". Die Wahrheit ist meist langweiliger als der Streit: Es gibt nicht das eine richtige Futter — es gibt das, was zu deinem Hund passt.</p>
+    <p class="lede-paragraph">Ernährung ist das Thema, bei dem im Hundebereich am leidenschaftlichsten gestritten wird. BARFer gegen Trockenfutter-Fans, Nass gegen Trocken, vegan gegen „traditionell“. Die Wahrheit ist meist langweiliger als der Streit: Es gibt nicht das eine richtige Futter – es gibt das, was zu deinem Hund passt.</p>
 
     <h2 id="optionen">Die Optionen im Überblick</h2>
-    <p><strong>Trockenfutter</strong> ist günstig, lange haltbar, einfach zu portionieren. Qualität reicht von "kann man" bis "industrieller Schrott". Lies die Zutatenliste — die ersten drei Zutaten zählen.</p>
+    <p><strong>Trockenfutter</strong> ist günstig, lange haltbar, einfach zu portionieren. Qualität reicht von „kann man“ bis „industrieller Schrott“. Lies die Zutatenliste – die ersten drei Zutaten zählen.</p>
     <p><strong>Nassfutter</strong> enthält mehr Wasser (gut für Hunde, die wenig trinken), schmeckt vielen besser, ist teurer und kürzer haltbar nach dem Öffnen.</p>
-    <p><strong>BARF</strong> (Biologisch Artgerechte Roh-Fütterung) heißt: rohes Fleisch, Innereien, Knochen, etwas Gemüse, Öle. Aufwendig, braucht Wissen, kann sehr gut sein — wenn richtig zusammengestellt.</p>
-    <p><strong>Selbst kochen</strong> ist eine Variante zwischen BARF und Fertigfutter. Mehr Kontrolle als Fertigfutter, weniger Risiko als BARF — aber zeitintensiv.</p>
+    <p><strong>BARF</strong> (Biologisch Artgerechte Roh-Fütterung) heißt: rohes Fleisch, Innereien, Knochen, etwas Gemüse, Öle. Aufwendig, braucht Wissen, kann sehr gut sein – wenn richtig zusammengestellt.</p>
+    <p><strong>Selbst kochen</strong> ist eine Variante zwischen BARF und Fertigfutter. Mehr Kontrolle als Fertigfutter, weniger Risiko als BARF – aber zeitintensiv.</p>
     <p><strong>Vegane / vegetarische Ernährung</strong> ist möglich, aber heikel. Hunde sind keine reinen Karnivoren, aber Fleisch deckt viele Bedürfnisse leichter als Pflanzen. Wenn dann: nur mit fundierter Beratung.</p>
 
     <h2 id="wichtig">Worauf es wirklich ankommt</h2>
-    <p>Egal welche Fütterungsart — entscheidend sind ein paar Punkte:</p>
+    <p>Egal welche Fütterungsart – entscheidend sind ein paar Punkte:</p>
     <ul>
-      <li><strong>Hochwertige Proteinquelle.</strong> Beim Trocken-/Nassfutter sollte Fleisch ganz oben in der Zutatenliste stehen. "Tierische Nebenerzeugnisse" ohne nähere Angabe sind ein rotes Tuch.</li>
-      <li><strong>Keine versteckten Zucker.</strong> Karamell, Sirup, Glucose — gehört nicht ins Hundefutter.</li>
-      <li><strong>Ausgewogenheit.</strong> Vitamine, Mineralien, Spurenelemente müssen drin sein — bei BARF und Selbstkochen dein Job, bei Fertigfutter Aufgabe des Herstellers.</li>
+      <li><strong>Hochwertige Proteinquelle.</strong> Beim Trocken-/Nassfutter sollte Fleisch ganz oben in der Zutatenliste stehen. „Tierische Nebenerzeugnisse“ ohne nähere Angabe sind ein rotes Tuch.</li>
+      <li><strong>Keine versteckten Zucker.</strong> Karamell, Sirup, Glucose – gehört nicht ins Hundefutter.</li>
+      <li><strong>Ausgewogenheit.</strong> Vitamine, Mineralien, Spurenelemente müssen drin sein – bei BARF und Selbstkochen dein Job, bei Fertigfutter Aufgabe des Herstellers.</li>
       <li><strong>Frisches Wasser, immer.</strong> Klingt banal, wird oft übersehen.</li>
     </ul>
 
-    <p class="pullquote">Die beste Ernährung ist die, die zu deinem Hund passt — und die du auch im Alltag durchziehen kannst.</p>
+    <p class="pullquote">Die beste Ernährung ist die, die zu deinem Hund passt – und die du auch im Alltag durchziehen kannst.</p>
 
     <h2 id="menge">Wie viel braucht dein Hund?</h2>
-    <p>Die Angabe auf der Futtertüte ist eine grobe Richtschnur, kein Gesetz. Sie geht von einem "Durchschnittshund" aus — den es nicht gibt. Beobachte deinen Hund:</p>
+    <p>Die Angabe auf der Futtertüte ist eine grobe Richtschnur, kein Gesetz. Sie geht von einem „Durchschnittshund“ aus – den es nicht gibt. Beobachte deinen Hund:</p>
     <ul>
       <li><strong>Du solltest die Rippen leicht ertasten können</strong>, ohne sie zu sehen.</li>
       <li><strong>Die Taille</strong> ist von oben deutlich sichtbar.</li>
@@ -364,27 +360,28 @@
       </div>
       <div class="callout-body">
         <p class="callout-title">Futterumstellung</p>
-        <p class="callout-text">Wechsel das Futter nie von heute auf morgen. Über 7–10 Tage langsam einmischen — sonst gibt es fast immer Durchfall. Der Hundedarm braucht Zeit, sich umzustellen.</p>
+        <p class="callout-text">Wechsel das Futter nie von heute auf morgen. Über 7–10 Tage langsam einmischen – sonst gibt es fast immer Durchfall. Der Hundedarm braucht Zeit, sich umzustellen.</p>
       </div>
     </div>
 
     <h2 id="leckerlis">Leckerlis & Co</h2>
-    <p>Leckerlis sind <strong>Teil der Tagesration</strong>, nicht "extra". Wenn dein Hund 30 Leckerlis am Tag bekommt, sollte die Futtermenge entsprechend reduziert werden — sonst nimmt er zu, und du wunderst dich, woher.</p>
+    <p>Leckerlis sind <strong>Teil der Tagesration</strong>, nicht „extra“. Wenn dein Hund 30 Leckerlis am Tag bekommt, sollte die Futtermenge entsprechend reduziert werden – sonst nimmt er zu, und du wunderst dich, woher.</p>
     <p>Gute Leckerlis: <strong>kurze Zutatenliste, möglichst nur ein, zwei Zutaten</strong> (z. B. nur Leber, nur Lunge, nur Hähnchen). Industriell hochverarbeitete Riegel sind selten eine gute Wahl.</p>
 
     <h2 id="profi">Wann zum Profi?</h2>
     <p>Es gibt Situationen, in denen DIY-Ernährung an ihre Grenzen kommt:</p>
     <ul>
-      <li><strong>Allergien oder Unverträglichkeiten.</strong> Hier hilft eine Ausschlussdiät — am besten unter Anleitung.</li>
+      <li><strong>Allergien oder Unverträglichkeiten.</strong> Hier hilft eine Ausschlussdiät – am besten unter Anleitung.</li>
       <li><strong>Erkrankungen wie Niere, Leber, Diabetes.</strong> Spezielle Diätfutter oder individuelle Pläne sind nötig.</li>
       <li><strong>Welpen großer Rassen.</strong> Falsche Ernährung im Wachstum hat lebenslange Folgen.</li>
       <li><strong>BARF-Einstieg.</strong> Lieber einmal mit einer Ernährungsberaterin einen Plan machen, als wochenlang aus dem Internet zusammenwürfeln.</li>
     </ul>
     
 
+    <p class="anzeige">Anzeige</p>
     <div class="closing-cta platinum-card">
       <a class="platinum-banner" href="https://www.platinum.com/?utm_source=adventuredogs.training+&amp;utm_medium=link&amp;utm_campaign=de_extern_koop_adventuredogs" target="_blank" rel="sponsored nofollow noopener">
-        <img src="../../assets/platinum.webp" width="1200" height="628" alt="Platinum — Hundenahrung aus Fleischsaftgarung, bestens ausgerüstet für das Welpentraining">
+        <img src="../../assets/platinum.webp" width="1200" height="628" alt="Platinum – Hundenahrung aus Fleischsaftgarung, bestens ausgerüstet für das Welpentraining">
       </a>
       <div class="platinum-body">
         <p>Gut zu wissen: Jeder neue Kunde erhält zum Einstieg eine <strong>Testportion</strong>, um das Futter unkompliziert auszuprobieren.</p>
@@ -414,7 +411,7 @@
       <div class="more-card-body">
         <p class="more-card-eyebrow">Kalte Jahreszeit</p>
         <h3 class="more-card-title">Winter mit Hund</h3>
-        <p class="more-card-teaser">Pfotenpflege, Streusalz und kurze Tage — gut durch die kalte Saison.</p>
+        <p class="more-card-teaser">Pfotenpflege, Streusalz und kurze Tage – gut durch die kalte Saison.</p>
       </div>
     </a>
 
@@ -432,7 +429,7 @@
       <div class="more-card-body">
         <p class="more-card-eyebrow">Die ersten Wochen</p>
         <h3 class="more-card-title">Welpenzeit gestalten</h3>
-        <p class="more-card-teaser">Schlaf, Stubenreinheit, Bindung — was dein Welpe jetzt wirklich braucht.</p>
+        <p class="more-card-teaser">Schlaf, Stubenreinheit, Bindung – was dein Welpe jetzt wirklich braucht.</p>
       </div>
     </a>
   </div>
@@ -440,15 +437,40 @@
 
 </main>
 
-<footer>
-  <div class="footer-brand">
-    <span>Adventure Dogs · Hundeschule Julia Doubrawa · Krumbach</span>
+<footer class="seitenfuss">
+  <div class="seitenfuss-marke">
+    <span class="seitenfuss-logo" data-einstein><img src="../../assets/logo-144.webp" width="144" height="144" alt="" loading="lazy"></span>
+    <div>
+      <p class="seitenfuss-name">Adventure Dogs</p>
+      <p>Hundeschule Julia Doubrawa<br>Krumbach &amp; Umgebung</p>
+    </div>
   </div>
-  <div style="display:flex;gap:24px;flex-wrap:wrap">
-    <a href="../../impressum/">Impressum</a>
-    <a href="../../impressum/#datenschutz">Datenschutz</a>
-    <a href="../../kontakt/">Kontakt</a>
-    <a href="../../">Startseite</a>
+  <div>
+    <p class="seitenfuss-titel" id="fuss-kontakt">Meld dich</p>
+    <ul aria-labelledby="fuss-kontakt">
+      <li><a href="tel:+491632652070">0163 2652070</a></li>
+      <li><a href="https://wa.me/491632652070" target="_blank" rel="noopener">WhatsApp</a></li>
+      <li><a href="mailto:julia@adventuredogs.training">E-Mail</a></li>
+      <li><a href="https://www.instagram.com/adventuredogs.training" target="_blank" rel="noopener">Instagram</a></li>
+      <li><a href="https://whatsapp.com/channel/0029Vb6dtpM0LKZ9QcRCBj0V" target="_blank" rel="noopener">WhatsApp-Kanal</a></li>
+    </ul>
+  </div>
+  <div>
+    <p class="seitenfuss-titel" id="fuss-seiten">Seiten</p>
+    <ul aria-labelledby="fuss-seiten">
+      <li><a href="../../angebot/">Angebot</a></li>
+      <li><a href="../../ueber-mich/">Über mich</a></li>
+      <li><a href="../../alltagstipps/">Alltagstipps</a></li>
+      <li><a href="../../kontakt/">Kontakt &amp; Anfahrt</a></li>
+      <li><a href="../../angebot/#termine">Termine buchen</a></li>
+    </ul>
+  </div>
+  <div>
+    <p class="seitenfuss-titel" id="fuss-recht">Rechtliches</p>
+    <ul aria-labelledby="fuss-recht">
+      <li><a href="../../impressum/">Impressum</a></li>
+      <li><a href="../../impressum/#datenschutz">Datenschutz</a></li>
+    </ul>
   </div>
 </footer>
 
@@ -491,5 +513,6 @@
   }
 </script>
 
+<script src="../../assets/gemeinsam.js" defer></script>
 </body>
 </html>

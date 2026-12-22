@@ -2,10 +2,12 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
+<link rel="preload" as="style" href="../assets/gemeinsam.css">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Alltagstipps – Adventure Dogs | Julia Doubrawa</title>
-<link rel="preload" type="image/webp" as="image" href="../assets/hero-alltagstipps.webp" fetchpriority="high">
-<meta name="description" content="Praktische Alltagstipps rund um Welpe, Silvester, Urlaub, Winter, Alleinbleiben, Tierphysiotherapie und Ernährung – aus der Hundeschule Adventure Dogs.">
+<link rel="preload" type="image/webp" as="image" href="../assets/hero-alltagstipps.webp" media="(min-width: 601px) and (orientation: landscape), (min-width: 861px)" fetchpriority="high">
+<link rel="preload" type="image/webp" as="image" href="../assets/hero-alltagstipps-handy.webp" media="(max-width: 600px), (max-width: 860px) and (orientation: portrait)" fetchpriority="high">
+<meta name="description" content="Praktische Tipps rund um Welpe, Silvester, Urlaub, Winter, Alleinbleiben, entlaufene Hunde, Tierphysiotherapie und Ernährung – von der Hundeschule Adventure Dogs.">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -20,7 +22,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Adventure Dogs">
 <meta property="og:title" content="Alltagstipps – Adventure Dogs | Julia Doubrawa">
-<meta property="og:description" content="Praktische Alltagstipps rund um Welpe, Silvester, Urlaub, Winter, Alleinbleiben, Tierphysiotherapie und Ernährung – aus der Hundeschule Adventure Dogs.">
+<meta property="og:description" content="Praktische Tipps rund um Welpe, Silvester, Urlaub, Winter, Alleinbleiben, entlaufene Hunde, Tierphysiotherapie und Ernährung – von der Hundeschule Adventure Dogs.">
 <meta property="og:url" content="https://adventuredogs.training/alltagstipps/">
 <meta property="og:image" content="https://adventuredogs.training/assets/hero-alltagstipps.jpg">
 <meta property="og:image:width" content="1200">
@@ -100,6 +102,7 @@
     position: absolute; inset: 0;
     background: url('../assets/hero-alltagstipps.webp') center 50% / cover no-repeat;
   }
+  @media (max-width: 600px), (max-width: 860px) and (orientation: portrait) { .hero-bg { background-image: url('../assets/hero-alltagstipps-handy.webp'); } }
   .hero-overlay {
     position: absolute; inset: 0;
     background: linear-gradient(to bottom,
@@ -230,15 +233,6 @@
     stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round;
   }
 
-  /* ── FOOTER ── */
-  footer {
-    background: var(--text); color: oklch(100% 0 0 / 0.55);
-    padding: 40px 7%; display: flex; justify-content: space-between;
-    align-items: center; flex-wrap: wrap; gap: 16px; font-size: 13px;
-  }
-  .footer-brand { display: flex; align-items: center; gap: 10px; color: var(--white); font-weight: 500; }
-  footer a { color: oklch(100% 0 0 / 0.45); text-decoration: none; transition: color 0.2s; }
-  footer a:hover { color: var(--accent); }
 
   /* ── HAMBURGER ── */
   .nav-hamburger {
@@ -279,10 +273,6 @@
   /* ── RESPONSIVE ── */
   @media (max-width: 980px) {
     .card-grid { grid-template-columns: repeat(2, 1fr); gap: 24px; }
-  }
-  @media (max-width: 860px) {
-    .nav-hamburger { display: flex; }
-    .nav-links { display: none !important; }
   }
   @media (max-width: 620px) {
     .card-grid { grid-template-columns: 1fr; gap: 20px; }
@@ -327,13 +317,12 @@
     html { scroll-behavior: auto; }
   }
 
-  /* Fusszeilen-Links: 17 px Schrift, mit Polster 29 px Antippflaeche. */
-  footer a { display: inline-block; padding: 6px 0; margin: -6px 0; }
 
   /* Kein Deckel (CLAUDE.md): Kopf und Raster beginnen bei 7 % wie die Fusszeile.
      Breite Schirme bekommen eine vierte Spalte statt groesserer Karten. */
   @media (min-width: 1700px) { .card-grid { grid-template-columns: repeat(4, 1fr); } }
 </style>
+<link href="../assets/gemeinsam.css" rel="stylesheet">
 </head>
 <body>
 <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
@@ -373,7 +362,7 @@
   <div class="hero-content">
     <p class="hero-eyebrow">Wissen für den Alltag mit Hund</p>
     <h1><em>Alltagstipps</em> für<br>dich &amp; deinen Hund.</h1>
-    <p class="hero-sub">Praktische Tipps aus dem Alltag mit Hund. Von der ersten Welpennacht über Silvesterstress bis zur Ernährungsfrage — kompakte Antworten auf die Themen, die im Hundeleben immer wieder auftauchen.</p>
+    <p class="hero-sub">Praktische Tipps aus dem Alltag mit Hund. Von der ersten Welpennacht über Silvesterstress bis zur Ernährungsfrage – kompakte Antworten auf die Themen, die im Hundeleben immer wieder auftauchen.</p>
   </div>
 </div>
 
@@ -398,7 +387,7 @@
       <div class="card-body">
         <p class="card-eyebrow">Die ersten Wochen</p>
         <h3 class="card-title">Welpenzeit gestalten</h3>
-        <p class="card-teaser">Die ersten Wochen im neuen Zuhause: Schlaf, Stubenreinheit, Bindung — was dein Welpe jetzt wirklich braucht.</p>
+        <p class="card-teaser">Die ersten Wochen im neuen Zuhause: Schlaf, Stubenreinheit, Bindung – was dein Welpe jetzt wirklich braucht.</p>
         <span class="card-cta">Zum Artikel
           <svg viewBox="0 0 24 24"><path d="M5 12h14"/><polyline points="12 5 19 12 12 19"/></svg>
         </span>
@@ -430,7 +419,7 @@
       <div class="card-body">
         <p class="card-eyebrow">Reisen mit Hund</p>
         <h3 class="card-title">Mit Hund in den Urlaub</h3>
-        <p class="card-teaser">Auto, Bahn, Flugzeug, Ferienwohnung — was du planen musst, damit alle entspannt ankommen.</p>
+        <p class="card-teaser">Auto, Bahn, Flugzeug, Ferienwohnung – was du planen musst, damit alle entspannt ankommen.</p>
         <span class="card-cta">Zum Artikel
           <svg viewBox="0 0 24 24"><path d="M5 12h14"/><polyline points="12 5 19 12 12 19"/></svg>
         </span>
@@ -478,7 +467,7 @@
       <div class="card-body">
         <p class="card-eyebrow">Gesundheit &amp; Bewegung</p>
         <h3 class="card-title">Tierphysiotherapie verstehen</h3>
-        <p class="card-teaser">Wann es Sinn macht, einen Physiotherapeuten dazuzuholen — und woran du erkennst, dass dein Hund Hilfe braucht.</p>
+        <p class="card-teaser">Wann es Sinn macht, einen Physiotherapeuten dazuzuholen – und woran du erkennst, dass dein Hund Hilfe braucht.</p>
         <span class="card-cta">Zum Artikel
           <svg viewBox="0 0 24 24"><path d="M5 12h14"/><polyline points="12 5 19 12 12 19"/></svg>
         </span>
@@ -523,15 +512,40 @@
 </main>
 
 <!-- FOOTER -->
-<footer>
-  <div class="footer-brand">
-    <span>Adventure Dogs · Hundeschule Julia Doubrawa · Krumbach</span>
+<footer class="seitenfuss">
+  <div class="seitenfuss-marke">
+    <span class="seitenfuss-logo" data-einstein><img src="../assets/logo-144.webp" width="144" height="144" alt="" loading="lazy"></span>
+    <div>
+      <p class="seitenfuss-name">Adventure Dogs</p>
+      <p>Hundeschule Julia Doubrawa<br>Krumbach &amp; Umgebung</p>
+    </div>
   </div>
-  <div style="display:flex;gap:24px;flex-wrap:wrap">
-    <a href="../impressum/">Impressum</a>
-    <a href="../impressum/#datenschutz">Datenschutz</a>
-    <a href="../kontakt/">Kontakt</a>
-    <a href="../">Startseite</a>
+  <div>
+    <p class="seitenfuss-titel" id="fuss-kontakt">Meld dich</p>
+    <ul aria-labelledby="fuss-kontakt">
+      <li><a href="tel:+491632652070">0163 2652070</a></li>
+      <li><a href="https://wa.me/491632652070" target="_blank" rel="noopener">WhatsApp</a></li>
+      <li><a href="mailto:julia@adventuredogs.training">E-Mail</a></li>
+      <li><a href="https://www.instagram.com/adventuredogs.training" target="_blank" rel="noopener">Instagram</a></li>
+      <li><a href="https://whatsapp.com/channel/0029Vb6dtpM0LKZ9QcRCBj0V" target="_blank" rel="noopener">WhatsApp-Kanal</a></li>
+    </ul>
+  </div>
+  <div>
+    <p class="seitenfuss-titel" id="fuss-seiten">Seiten</p>
+    <ul aria-labelledby="fuss-seiten">
+      <li><a href="../angebot/">Angebot</a></li>
+      <li><a href="../ueber-mich/">Über mich</a></li>
+      <li><a href="../alltagstipps/">Alltagstipps</a></li>
+      <li><a href="../kontakt/">Kontakt &amp; Anfahrt</a></li>
+      <li><a href="../angebot/#termine">Termine buchen</a></li>
+    </ul>
+  </div>
+  <div>
+    <p class="seitenfuss-titel" id="fuss-recht">Rechtliches</p>
+    <ul aria-labelledby="fuss-recht">
+      <li><a href="../impressum/">Impressum</a></li>
+      <li><a href="../impressum/#datenschutz">Datenschutz</a></li>
+    </ul>
   </div>
 </footer>
 
@@ -558,5 +572,6 @@
   }
 </script>
 
+<script src="../assets/gemeinsam.js" defer></script>
 </body>
 </html>

@@ -2,16 +2,18 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
+<link rel="preload" as="style" href="../../assets/gemeinsam.css">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Alleinbleiben lernen – Alltagstipps | Adventure Dogs</title>
-<link rel="preload" type="image/webp" as="image" href="../../assets/hero-alleinbleiben.webp" fetchpriority="high">
-<meta name="description" content="So lernt dein Hund, dass Alleinsein okay ist — fairer und nachhaltiger Trainingsweg. Julia Doubrawa, Adventure Dogs Krumbach.">
+<link rel="preload" type="image/webp" as="image" href="../../assets/hero-alleinbleiben.webp" media="(min-width: 601px) and (orientation: landscape), (min-width: 861px)" fetchpriority="high">
+<link rel="preload" type="image/webp" as="image" href="../../assets/hero-alleinbleiben-handy.webp" media="(max-width: 600px), (max-width: 860px) and (orientation: portrait)" fetchpriority="high">
+<meta name="description" content="So lernt dein Hund, dass Alleinsein okay ist – fairer und nachhaltiger Trainingsweg. Julia Doubrawa, Adventure Dogs Krumbach.">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Article",
   "headline": "Alleinbleiben lernen – Alltagstipps | Adventure Dogs",
-  "description": "So lernt dein Hund, dass Alleinsein okay ist — fairer und nachhaltiger Trainingsweg. Julia Doubrawa, Adventure Dogs Krumbach.",
+  "description": "So lernt dein Hund, dass Alleinsein okay ist – fairer und nachhaltiger Trainingsweg. Julia Doubrawa, Adventure Dogs Krumbach.",
   "image": "https://adventuredogs.training/assets/hero-alleinbleiben.jpg",
   "mainEntityOfPage": "https://adventuredogs.training/alltagstipps/alleinbleiben/",
   "author": {
@@ -46,7 +48,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Adventure Dogs">
 <meta property="og:title" content="Alleinbleiben lernen – Alltagstipps | Adventure Dogs">
-<meta property="og:description" content="So lernt dein Hund, dass Alleinsein okay ist — fairer und nachhaltiger Trainingsweg. Julia Doubrawa, Adventure Dogs Krumbach.">
+<meta property="og:description" content="So lernt dein Hund, dass Alleinsein okay ist – fairer und nachhaltiger Trainingsweg. Julia Doubrawa, Adventure Dogs Krumbach.">
 <meta property="og:url" content="https://adventuredogs.training/alltagstipps/alleinbleiben/">
 <meta property="og:image" content="https://adventuredogs.training/assets/hero-alleinbleiben.jpg">
 <meta property="og:image:width" content="1200">
@@ -103,6 +105,7 @@
 
   .hero { position: relative; min-height: 78vh; display: flex; align-items: flex-end; padding: 0 0 70px; overflow: hidden; }
   .hero-bg { position: absolute; inset: 0; background: url('../../assets/hero-alleinbleiben.webp') 25% center / cover no-repeat; }
+  @media (max-width: 600px), (max-width: 860px) and (orientation: portrait) { .hero-bg { background-image: url('../../assets/hero-alleinbleiben-handy.webp'); } }
   .hero-overlay { position: absolute; inset: 0; background: linear-gradient(to bottom, oklch(0% 0 0 / 0.25) 0%, oklch(0% 0 0 / 0.10) 30%, oklch(0% 0 0 / 0.55) 70%, oklch(0% 0 0 / 0.82) 100%); }
   .hero-content { position: relative; z-index: 2; padding: 0 7%; max-width: 980px; width: 100%; }
   .breadcrumb { display: inline-flex; align-items: center; gap: 10px; font-size: 12px; font-weight: 500; letter-spacing: 0.08em; color: oklch(100% 0 0 / 0.85); margin-bottom: 22px; text-transform: uppercase; text-shadow: 0 0 3px oklch(0% 0 0 / 0.8), 0 0 10px oklch(0% 0 0 / 0.7), 0 0 24px oklch(0% 0 0 / 0.6); }
@@ -128,7 +131,6 @@
   article > * + * { margin-top: 1.25em; }
   article h2 { font-family: 'Playfair Display', serif; font-size: clamp(24px, 2.8vw, 34px); font-weight: 700; color: var(--blue); line-height: 1.18; margin-top: 56px; margin-bottom: 16px; text-wrap: pretty; scroll-margin-top: 100px; position: relative; padding-left: 0; }
   article h2::before { content: ''; display: block; width: 36px; height: 3px; background: var(--accent); margin-bottom: 14px; }
-  article h2:first-of-type { margin-top: 0; }
   article p { color: var(--text-lt); }
   article p strong { color: var(--text); font-weight: 600; }
   article a { color: var(--accent-dk); text-decoration: underline; text-underline-offset: 3px; }
@@ -179,10 +181,6 @@
   .more-card-title { font-family: 'Playfair Display', serif; font-size: 19px; font-weight: 700; color: var(--blue); line-height: 1.22; margin-bottom: 8px; }
   .more-card-teaser { font-size: 14px; color: var(--text-lt); line-height: 1.6; font-weight: 300; }
 
-  footer { background: var(--text); color: oklch(100% 0 0 / 0.55); padding: 40px 7%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; font-size: 13px; }
-  .footer-brand { display: flex; align-items: center; gap: 10px; color: var(--white); font-weight: 500; }
-  footer a { color: oklch(100% 0 0 / 0.45); text-decoration: none; transition: color 0.2s; }
-  footer a:hover { color: var(--accent); }
 
   .nav-hamburger { display: none; flex-direction: column; justify-content: center; gap: 5px; width: 40px; height: 40px; background: none; border: none; cursor: pointer; padding: 4px; z-index: 110; }
   .nav-hamburger span { display: block; width: 24px; height: 2px; background: var(--white); border-radius: 2px; transition: transform 0.3s, opacity 0.3s, background 0.3s; }
@@ -201,10 +199,6 @@
     .article-wrap { grid-template-columns: 1fr; gap: 0; padding: 64px 7% 80px; }
     .toc { display: none; }
     .more-grid { grid-template-columns: repeat(2, 1fr); }
-  }
-  @media (max-width: 860px) {
-    .nav-hamburger { display: flex; }
-    .nav-links { display: none !important; }
   }
   @media (max-width: 620px) {
     .more-grid { grid-template-columns: 1fr; }
@@ -249,12 +243,11 @@
     html { scroll-behavior: auto; }
   }
 
-  /* Fusszeilen-Links: 17 px Schrift, mit Polster 29 px Antippflaeche. */
-  footer a { display: inline-block; padding: 6px 0; margin: -6px 0; }
 
   /* Antippflaechen von Brotkrume und "Alle Themen" auf ueber 24 px. */
   .breadcrumb a, .more-link { padding: 6px 0; margin: -6px 0; }
 </style>
+<link href="../../assets/gemeinsam.css" rel="stylesheet">
 </head>
 <body>
 <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
@@ -295,7 +288,7 @@
       <span class="crumb-current">Alleinbleiben</span>
     </p>
     <h1>Alleinbleiben<br><em>lernen.</em></h1>
-    <p class="hero-lede">Vom Schatten zur Selbstständigkeit: So lernt dein Hund Schritt für Schritt, dass Alleinsein okay ist. Ohne Druck, ohne Schimpfen — mit klarem Aufbau.</p>
+    <p class="hero-lede">Vom Schatten zur Selbstständigkeit: So lernt dein Hund Schritt für Schritt, dass Alleinsein okay ist. Ohne Druck, ohne Schimpfen – mit klarem Aufbau.</p>
     <div class="hero-meta">
       <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 7 Min. Lesezeit</span>
       <span><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Veröffentlicht · Mai 2026</span>
@@ -317,34 +310,34 @@
 
   <article>
 
-    <p class="lede-paragraph">Alleinbleiben ist kein angeborenes Wissen. Es ist eine Fähigkeit, die dein Hund lernt — oder eben nicht. Und wie bei vielen Hundethemen gilt: Druck führt selten zum Ziel, kleine Schritte fast immer.</p>
+    <p class="lede-paragraph">Alleinbleiben ist kein angeborenes Wissen. Es ist eine Fähigkeit, die dein Hund lernt – oder eben nicht. Und wie bei vielen Hundethemen gilt: Druck führt selten zum Ziel, kleine Schritte fast immer.</p>
 
     <h2 id="warum">Warum Alleinsein schwerfällt</h2>
-    <p>Hunde sind Sozialtiere. In der Natur sind sie selten allein, in der Wildform nie freiwillig. Wenn dein Hund sich beim Gehen nervös zeigt, bellt oder zerstört, ist das selten "Trotz" — meist ist es <strong>Trennungsangst</strong> oder zumindest hohe Anspannung.</p>
-    <p>Die gute Nachricht: Alleinbleiben ist trainierbar. Die etwas weniger gute: Es dauert. Wochen, manchmal Monate. Aber es geht — fast immer.</p>
+    <p>Hunde sind Sozialtiere. In der Natur sind sie selten allein, in der Wildform nie freiwillig. Wenn dein Hund sich beim Gehen nervös zeigt, bellt oder zerstört, ist das selten „Trotz“ – meist ist es <strong>Trennungsangst</strong> oder zumindest hohe Anspannung.</p>
+    <p>Die gute Nachricht: Alleinbleiben ist trainierbar. Die etwas weniger gute: Es dauert. Wochen, manchmal Monate. Aber es geht – fast immer.</p>
 
     <h2 id="basis">Die Basis: Routinen schaffen</h2>
     <p>Bevor du mit dem eigentlichen Alleinbleibe-Training startest, muss die Basis stimmen:</p>
     <ul>
-      <li><strong>Dein Hund kann zur Ruhe kommen, wenn du da bist.</strong> Wenn er dir ständig folgt, jeden Raum mit dir wechselt, schon angespannt ist, wenn du in den Keller gehst — dann fängt Alleinbleiben nicht erst an der Wohnungstür an.</li>
+      <li><strong>Dein Hund kann zur Ruhe kommen, wenn du da bist.</strong> Wenn er dir ständig folgt, jeden Raum mit dir wechselt, schon angespannt ist, wenn du in den Keller gehst – dann fängt Alleinbleiben nicht erst an der Wohnungstür an.</li>
       <li><strong>Bedürfnisse sind gedeckt.</strong> Müde, satt, ausgeleert. Ein voller, energiegeladener Hund kann nicht entspannen.</li>
-      <li><strong>Es gibt einen festen Ruheplatz.</strong> Decke, Bett, Box — egal was, Hauptsache vertraut.</li>
+      <li><strong>Es gibt einen festen Ruheplatz.</strong> Decke, Bett, Box – egal was, Hauptsache vertraut.</li>
     </ul>
 
     <p class="pullquote">Alleinbleiben fängt nicht damit an, dass du gehst. Sondern damit, dass dein Hund schon vorher entspannt ist.</p>
 
-    <h2 id="aufbau">Schritt für Schritt — der Trainingsaufbau</h2>
+    <h2 id="aufbau">Schritt für Schritt – der Trainingsaufbau</h2>
     <p>Der eigentliche Aufbau folgt einem Prinzip: <strong>Distanz, dann Zeit.</strong></p>
     <ol>
-      <li><strong>Bleib im Raum, aber bewege dich frei.</strong> Lass nicht zu, dass dein Hund dir wie ein Schatten überallhin folgt — auch wenn ihr im selben Zimmer seid. Steht er auf und kommt hinterher, schick ihn ruhig zurück auf seinen Platz und mach unaufgeregt weiter.</li>
+      <li><strong>Bleib im Raum, aber bewege dich frei.</strong> Lass nicht zu, dass dein Hund dir wie ein Schatten überallhin folgt – auch wenn ihr im selben Zimmer seid. Steht er auf und kommt hinterher, schick ihn ruhig zurück auf seinen Platz und mach unaufgeregt weiter.</li>
       <li><strong>Verlasse den Raum für Sekunden.</strong> Tür zu, kurz im Flur stehen, zurückkommen. Nicht groß begrüßen, einfach weitermachen.</li>
       <li><strong>Verlängere langsam.</strong> Aus Sekunden werden Minuten. Aus Minuten Viertelstunden.</li>
-      <li><strong>Geh kurz vor die Tür.</strong> Mit Schlüssel klimpern, Schuhe an — diese Trigger gehören mit ins Training.</li>
+      <li><strong>Geh kurz vor die Tür.</strong> Mit Schlüssel klimpern, Schuhe an – diese Trigger gehören mit ins Training.</li>
       <li><strong>Erst dann längere Abwesenheiten.</strong> 15 Min, 30 Min, 1 Stunde. Wenn etwas schiefläuft: zurück zur letzten Stufe, in der es geklappt hat.</li>
     </ol>
 
     <h2 id="beobachten">Was du beobachten solltest</h2>
-    <p>Während des Trainings hilft eine <strong>Kamera</strong> enorm. Eine alte Handy-Cam oder ein günstiges Babyfon mit Video reicht — du musst sehen, was passiert, wenn du weg bist. Sonst trainierst du im Blindflug.</p>
+    <p>Während des Trainings hilft eine <strong>Kamera</strong> enorm. Eine alte Handy-Cam oder ein günstiges Babyfon mit Video reicht – du musst sehen, was passiert, wenn du weg bist. Sonst trainierst du im Blindflug.</p>
 
     <div class="callout">
       <div class="callout-icon">
@@ -358,8 +351,8 @@
 
     <h2 id="stolper">Häufige Stolperfallen</h2>
     <ul>
-      <li><strong>"Er gewöhnt sich schon."</strong> Tut er nicht. Trennungsangst wird ohne Training meist schlimmer.</li>
-      <li><strong>Zu groß einsteigen.</strong> "Heute lassen wir ihn mal zwei Stunden allein" — wenn er das noch nie geübt hat, ist das ein Setup für Misserfolg.</li>
+      <li><strong>„Er gewöhnt sich schon.“</strong> Tut er nicht. Trennungsangst wird ohne Training meist schlimmer.</li>
+      <li><strong>Zu groß einsteigen.</strong> „Heute lassen wir ihn mal zwei Stunden allein“ – wenn er das noch nie geübt hat, ist das ein Setup für Misserfolg.</li>
       <li><strong>Strafen, wenn etwas kaputt ist.</strong> Dein Hund versteht den Zusammenhang nicht. Schimpfen erhöht nur den Stress.</li>
       <li><strong>Begrüßung als Drama.</strong> Wenn das Wiedersehen jedes Mal eine Show ist, ist die Trennung umso schwerer. Ruhiges Reinkommen, normal weitermachen.</li>
     </ul>
@@ -368,7 +361,7 @@
     <div class="closing-cta">
       <p class="closing-cta-label">Wenn es länger dauert</p>
       <h3>Einzeltraining für Trennungs-Themen</h3>
-      <p>Trennungsangst ist eines der Themen, bei denen Begleitung wirklich hilft. Wenn ihr alleine nicht weiterkommt — wir können das gemeinsam aufbauen.</p>
+      <p>Trennungsangst ist eines der Themen, bei denen Begleitung wirklich hilft. Wenn ihr alleine nicht weiterkommt – wir können das gemeinsam aufbauen.</p>
       <a href="../../angebot/">Zu den Angeboten
         <svg viewBox="0 0 24 24"><path d="M5 12h14"/><polyline points="12 5 19 12 12 19"/></svg>
       </a>
@@ -394,7 +387,7 @@
       <div class="more-card-body">
         <p class="more-card-eyebrow">Die ersten Wochen</p>
         <h3 class="more-card-title">Welpenzeit gestalten</h3>
-        <p class="more-card-teaser">Schlaf, Stubenreinheit, Bindung — was dein Welpe jetzt wirklich braucht.</p>
+        <p class="more-card-teaser">Schlaf, Stubenreinheit, Bindung – was dein Welpe jetzt wirklich braucht.</p>
       </div>
     </a>
 
@@ -420,15 +413,40 @@
 
 </main>
 
-<footer>
-  <div class="footer-brand">
-    <span>Adventure Dogs · Hundeschule Julia Doubrawa · Krumbach</span>
+<footer class="seitenfuss">
+  <div class="seitenfuss-marke">
+    <span class="seitenfuss-logo" data-einstein><img src="../../assets/logo-144.webp" width="144" height="144" alt="" loading="lazy"></span>
+    <div>
+      <p class="seitenfuss-name">Adventure Dogs</p>
+      <p>Hundeschule Julia Doubrawa<br>Krumbach &amp; Umgebung</p>
+    </div>
   </div>
-  <div style="display:flex;gap:24px;flex-wrap:wrap">
-    <a href="../../impressum/">Impressum</a>
-    <a href="../../impressum/#datenschutz">Datenschutz</a>
-    <a href="../../kontakt/">Kontakt</a>
-    <a href="../../">Startseite</a>
+  <div>
+    <p class="seitenfuss-titel" id="fuss-kontakt">Meld dich</p>
+    <ul aria-labelledby="fuss-kontakt">
+      <li><a href="tel:+491632652070">0163 2652070</a></li>
+      <li><a href="https://wa.me/491632652070" target="_blank" rel="noopener">WhatsApp</a></li>
+      <li><a href="mailto:julia@adventuredogs.training">E-Mail</a></li>
+      <li><a href="https://www.instagram.com/adventuredogs.training" target="_blank" rel="noopener">Instagram</a></li>
+      <li><a href="https://whatsapp.com/channel/0029Vb6dtpM0LKZ9QcRCBj0V" target="_blank" rel="noopener">WhatsApp-Kanal</a></li>
+    </ul>
+  </div>
+  <div>
+    <p class="seitenfuss-titel" id="fuss-seiten">Seiten</p>
+    <ul aria-labelledby="fuss-seiten">
+      <li><a href="../../angebot/">Angebot</a></li>
+      <li><a href="../../ueber-mich/">Über mich</a></li>
+      <li><a href="../../alltagstipps/">Alltagstipps</a></li>
+      <li><a href="../../kontakt/">Kontakt &amp; Anfahrt</a></li>
+      <li><a href="../../angebot/#termine">Termine buchen</a></li>
+    </ul>
+  </div>
+  <div>
+    <p class="seitenfuss-titel" id="fuss-recht">Rechtliches</p>
+    <ul aria-labelledby="fuss-recht">
+      <li><a href="../../impressum/">Impressum</a></li>
+      <li><a href="../../impressum/#datenschutz">Datenschutz</a></li>
+    </ul>
   </div>
 </footer>
 
@@ -471,5 +489,6 @@
   }
 </script>
 
+<script src="../../assets/gemeinsam.js" defer></script>
 </body>
 </html>

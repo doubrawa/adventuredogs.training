@@ -2,9 +2,11 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
+<link rel="preload" as="style" href="../../assets/gemeinsam.css">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Silvester ohne Stress – Alltagstipps | Adventure Dogs</title>
-<link rel="preload" type="image/webp" as="image" href="../../assets/hero-silvester.webp" fetchpriority="high">
+<link rel="preload" type="image/webp" as="image" href="../../assets/hero-silvester.webp" media="(min-width: 601px) and (orientation: landscape), (min-width: 861px)" fetchpriority="high">
+<link rel="preload" type="image/webp" as="image" href="../../assets/hero-silvester-handy.webp" media="(max-width: 600px), (max-width: 860px) and (orientation: portrait)" fetchpriority="high">
 <meta name="description" content="Silvester mit Hund: Vorbereitung, Rituale und Notfallstrategien gegen Stress durch Böller. Tipps aus der Hundeschule Adventure Dogs in Krumbach.">
 <script type="application/ld+json">
 {
@@ -103,6 +105,7 @@
 
   .hero { position: relative; min-height: 78vh; display: flex; align-items: flex-end; padding: 0 0 70px; overflow: hidden; }
   .hero-bg { position: absolute; inset: 0; background: url('../../assets/hero-silvester.webp') center 30% / cover no-repeat; }
+  @media (max-width: 600px), (max-width: 860px) and (orientation: portrait) { .hero-bg { background-image: url('../../assets/hero-silvester-handy.webp'); } }
   .hero-overlay { position: absolute; inset: 0; background: linear-gradient(to bottom, oklch(0% 0 0 / 0.25) 0%, oklch(0% 0 0 / 0.10) 30%, oklch(0% 0 0 / 0.55) 70%, oklch(0% 0 0 / 0.82) 100%); }
   .hero-content { position: relative; z-index: 2; padding: 0 7%; max-width: 980px; width: 100%; }
   .breadcrumb { display: inline-flex; align-items: center; gap: 10px; font-size: 12px; font-weight: 500; letter-spacing: 0.08em; color: oklch(100% 0 0 / 0.85); margin-bottom: 22px; text-transform: uppercase; text-shadow: 0 0 3px oklch(0% 0 0 / 0.8), 0 0 10px oklch(0% 0 0 / 0.7), 0 0 24px oklch(0% 0 0 / 0.6); }
@@ -128,7 +131,6 @@
   article > * + * { margin-top: 1.25em; }
   article h2 { font-family: 'Playfair Display', serif; font-size: clamp(24px, 2.8vw, 34px); font-weight: 700; color: var(--blue); line-height: 1.18; margin-top: 56px; margin-bottom: 16px; text-wrap: pretty; scroll-margin-top: 100px; position: relative; padding-left: 0; }
   article h2::before { content: ''; display: block; width: 36px; height: 3px; background: var(--accent); margin-bottom: 14px; }
-  article h2:first-of-type { margin-top: 0; }
   article p { color: var(--text-lt); }
   article p strong { color: var(--text); font-weight: 600; }
   article a { color: var(--accent-dk); text-decoration: underline; text-underline-offset: 3px; }
@@ -179,10 +181,6 @@
   .more-card-title { font-family: 'Playfair Display', serif; font-size: 19px; font-weight: 700; color: var(--blue); line-height: 1.22; margin-bottom: 8px; }
   .more-card-teaser { font-size: 14px; color: var(--text-lt); line-height: 1.6; font-weight: 300; }
 
-  footer { background: var(--text); color: oklch(100% 0 0 / 0.55); padding: 40px 7%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; font-size: 13px; }
-  .footer-brand { display: flex; align-items: center; gap: 10px; color: var(--white); font-weight: 500; }
-  footer a { color: oklch(100% 0 0 / 0.45); text-decoration: none; transition: color 0.2s; }
-  footer a:hover { color: var(--accent); }
 
   .nav-hamburger { display: none; flex-direction: column; justify-content: center; gap: 5px; width: 40px; height: 40px; background: none; border: none; cursor: pointer; padding: 4px; z-index: 110; }
   .nav-hamburger span { display: block; width: 24px; height: 2px; background: var(--white); border-radius: 2px; transition: transform 0.3s, opacity 0.3s, background 0.3s; }
@@ -201,10 +199,6 @@
     .article-wrap { grid-template-columns: 1fr; gap: 0; padding: 64px 7% 80px; }
     .toc { display: none; }
     .more-grid { grid-template-columns: repeat(2, 1fr); }
-  }
-  @media (max-width: 860px) {
-    .nav-hamburger { display: flex; }
-    .nav-links { display: none !important; }
   }
   @media (max-width: 620px) {
     .more-grid { grid-template-columns: 1fr; }
@@ -249,12 +243,11 @@
     html { scroll-behavior: auto; }
   }
 
-  /* Fusszeilen-Links: 17 px Schrift, mit Polster 29 px Antippflaeche. */
-  footer a { display: inline-block; padding: 6px 0; margin: -6px 0; }
 
   /* Antippflaechen von Brotkrume und "Alle Themen" auf ueber 24 px. */
   .breadcrumb a, .more-link { padding: 6px 0; margin: -6px 0; }
 </style>
+<link href="../../assets/gemeinsam.css" rel="stylesheet">
 </head>
 <body>
 <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
@@ -295,7 +288,7 @@
       <span class="crumb-current">Silvester</span>
     </p>
     <h1>Silvester<br>ohne <em>Stress.</em></h1>
-    <p class="hero-lede">Wenn Böller und Lichter den Hund stressen: Vorbereitung, Rituale und Notfall-Strategien für eine ruhige Nacht — ohne Panik, ohne Wunderpille.</p>
+    <p class="hero-lede">Wenn Böller und Lichter den Hund stressen: Vorbereitung, Rituale und Notfall-Strategien für eine ruhige Nacht – ohne Panik, ohne Wunderpille.</p>
     <div class="hero-meta">
       <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 6 Min. Lesezeit</span>
       <span><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Veröffentlicht · Mai 2026</span>
@@ -317,22 +310,22 @@
 
   <article>
 
-    <p class="lede-paragraph">Für viele Hunde ist Silvester die schlimmste Nacht des Jahres. Knallgeräusche, Lichter, ein gestresster Mensch nebendran — und das alles, ohne dass sich der Hund darauf einstellen kann. Das gute: Mit ein bisschen Vorbereitung lässt sich aus einer Katastrophen-Nacht ein erträglicher Abend machen.</p>
+    <p class="lede-paragraph">Für viele Hunde ist Silvester die schlimmste Nacht des Jahres. Knallgeräusche, Lichter, ein gestresster Mensch nebendran – und das alles, ohne dass sich der Hund darauf einstellen kann. Das Gute: Mit ein bisschen Vorbereitung lässt sich aus einer Katastrophen-Nacht ein erträglicher Abend machen.</p>
 
     <h2 id="warum">Warum Silvester so schwer ist</h2>
-    <p>Hunde reagieren auf Knallgeräusche aus zwei Gründen besonders stark. Erstens: Ihr Gehör ist um ein Vielfaches sensibler als unseres — was für uns laut ist, ist für sie schmerzhaft laut. Zweitens: Die Geräusche kommen <strong>unvorhersehbar</strong>. Es gibt keinen Zusammenhang, keine Logik, kein Vorher-Nachher. Genau diese Unvorhersehbarkeit löst Stress aus.</p>
+    <p>Hunde reagieren auf Knallgeräusche aus zwei Gründen besonders stark. Erstens: Ihr Gehör ist um ein Vielfaches sensibler als unseres – was für uns laut ist, ist für sie schmerzhaft laut. Zweitens: Die Geräusche kommen <strong>unvorhersehbar</strong>. Es gibt keinen Zusammenhang, keine Logik, kein Vorher-Nachher. Genau diese Unvorhersehbarkeit löst Stress aus.</p>
     <p>Dazu kommt: Wenn dein Hund schon einmal eine schlimme Silvesternacht hatte, lernt sein Körper das. Beim nächsten Mal reicht oft schon ein einzelner Knaller, um die ganze Anspannung zurückzubringen.</p>
 
     <p class="pullquote">Ein gestresster Hund braucht keine Geduld. Er braucht einen sicheren Ort und einen ruhigen Menschen.</p>
 
     <h2 id="vorher">Vorbereitung in den Wochen davor</h2>
-    <p>Silvester beginnt nicht am 31. Dezember — es beginnt im November. Ein paar Dinge, die du jetzt schon tun kannst:</p>
+    <p>Silvester beginnt nicht am 31. Dezember – es beginnt im November. Ein paar Dinge, die du jetzt schon tun kannst:</p>
     <ul>
-      <li><strong>Rückzugsort einrichten.</strong> Ein Platz, an dem dein Hund sich wohlfühlt — leicht abgedunkelt, ruhig, mit seinem Lieblings-Hundebett oder einer Decke.</li>
+      <li><strong>Rückzugsort einrichten.</strong> Ein Platz, an dem dein Hund sich wohlfühlt – leicht abgedunkelt, ruhig, mit seinem Lieblings-Hundebett oder einer Decke.</li>
       <li><strong>Routinen festigen.</strong> Vertraute Abläufe geben Sicherheit. Genau die brauchst du in der Silvesternacht.</li>
       <li><strong>Beruhigungsmittel mit dem Tierarzt klären.</strong> Wenn dein Hund stark betroffen ist, sprich rechtzeitig mit deinem Tierarzt. Nicht erst am 30. Dezember.</li>
-      <li><strong>Geräusch-Desensibilisierung.</strong> Es gibt Silvester-Geräusche zum Download. Spiele sie wochenlang sehr leise im Hintergrund — nicht als Trainingseinheit, sondern als Alltagsgeräusch.</li>
-      <li><strong>Selbst gemachte Geräusche nutzen.</strong> Geräusche, die der Hund selbst verursacht, werden als deutlich weniger bedrohlich wahrgenommen als solche, die „von außen" kommen. Das kannst du im Vorfeld fürs Training nutzen: lass deinen Hund auf Knisterfolie, Luftpolsterfolie oder eine leere PET-Flasche treten, spielerisch Dosen umwerfen — er macht den Lärm selbst, gewöhnt sich an plötzliche Knallgeräusche und verknüpft sie mit etwas Positivem.</li>
+      <li><strong>Geräusch-Desensibilisierung.</strong> Es gibt Silvester-Geräusche zum Download. Spiele sie wochenlang sehr leise im Hintergrund – nicht als Trainingseinheit, sondern als Alltagsgeräusch.</li>
+      <li><strong>Selbst gemachte Geräusche nutzen.</strong> Geräusche, die der Hund selbst verursacht, werden als deutlich weniger bedrohlich wahrgenommen als solche, die „von außen“ kommen. Das kannst du im Vorfeld fürs Training nutzen: lass deinen Hund auf Knisterfolie, Luftpolsterfolie oder eine leere PET-Flasche treten, spielerisch Dosen umwerfen – er macht den Lärm selbst, gewöhnt sich an plötzliche Knallgeräusche und verknüpft sie mit etwas Positivem.</li>
     </ul>
 
     <div class="callout">
@@ -346,31 +339,31 @@
     </div>
 
     <h2 id="abend">Der 31. Dezember selbst</h2>
-    <p>Der Tag selbst sollte so normal wie möglich verlaufen. <strong>Eine lange Gassirunde am frühen Nachmittag</strong> — bevor erste Knaller fallen — ist Gold wert. <strong>Sichere deinen Hund dabei mit einer Doppelleine ab</strong> — falls sich ein Karabiner löst oder das Halsband rutscht, kann er bei einem unerwarteten Knall nicht panisch entlaufen. Danach: zuhause bleiben, ruhig sein, dem Hund Sicherheit geben.</p>
-    <p>Wenn die Böllerei losgeht: Fenster zu, Rollos runter, Musik oder Fernseher als gleichmäßiger Klangteppich. Bleib bei deinem Hund, aber bedränge ihn nicht. Wenn er Nähe sucht, gib sie ihm. <strong>Mach dir bewusst: Die Silvestergeräusche sind keine reelle Gefahr für deinen Hund.</strong> Bleib selbst ruhig und sei für ihn da — deine Gelassenheit gibt ihm Sicherheit.</p>
+    <p>Der Tag selbst sollte so normal wie möglich verlaufen. <strong>Eine lange Gassirunde am frühen Nachmittag</strong> – bevor erste Knaller fallen – ist Gold wert. <strong>Sichere deinen Hund dabei mit einer Doppelleine ab</strong> – falls sich ein Karabiner löst oder das Halsband rutscht, kann er bei einem unerwarteten Knall nicht panisch entlaufen. Danach: zuhause bleiben, ruhig sein, dem Hund Sicherheit geben.</p>
+    <p>Wenn die Böllerei losgeht: Fenster zu, Rollos runter, Musik oder Fernseher als gleichmäßiger Klangteppich. Bleib bei deinem Hund, aber bedränge ihn nicht. Wenn er Nähe sucht, gib sie ihm. <strong>Mach dir bewusst: Die Silvestergeräusche sind keine reelle Gefahr für deinen Hund.</strong> Bleib selbst ruhig und sei für ihn da – deine Gelassenheit gibt ihm Sicherheit.</p>
 
     <h2 id="notfall">Wenn nichts mehr hilft</h2>
-    <p>Manchmal kippt es trotzdem. Dein Hund hechelt, zittert, will weg — was tun?</p>
+    <p>Manchmal kippt es trotzdem. Dein Hund hechelt, zittert, will weg – was tun?</p>
     <ul>
       <li><strong>Ruhig bleiben.</strong> Dein Stress macht es schlimmer. Atme aus, sprich leise.</li>
       <li><strong>Druck reduzieren.</strong> Ein eng anliegendes Shirt oder ein Thundershirt wirkt bei manchen Hunden Wunder.</li>
-      <li><strong>Bewegung statt Erstarren.</strong> Eine kleine Such-Aufgabe, ein Schnüffelteppich — beschäftigt den Kopf, lenkt ab.</li>
-      <li><strong>Nicht aus der Wohnung lassen.</strong> Hunde, die in Panik fliehen, sind eine der häufigsten Vermisstenmeldungen am 1. Januar.</li>
+      <li><strong>Bewegung statt Erstarren.</strong> Eine kleine Such-Aufgabe, ein Schnüffelteppich – beschäftigt den Kopf, lenkt ab.</li>
+      <li><strong>Nicht aus der Wohnung lassen.</strong> Hunde, die in Panik fliehen, sind eine der häufigsten Vermisstenmeldungen am 1. Januar. Ist es doch passiert: <a href="../hund-entlaufen/">Hund entlaufen – was tun?</a></li>
     </ul>
 
     <h2 id="mythen">Was Silvester nicht braucht</h2>
     <p>Ein paar Tipps, die immer wieder kursieren, sind eher Hindernis als Hilfe:</p>
     <ul>
-      <li><strong>"Stell dich der Angst" — nein.</strong> Du würdest deinem Hund nichts beweisen, sondern das Trauma vertiefen.</li>
+      <li><strong>„Stell dich der Angst“ – nein.</strong> Du würdest deinem Hund nichts beweisen, sondern das Trauma vertiefen.</li>
       <li><strong>Bachblüten allein lösen kein massives Stressproblem.</strong> Wenn dein Hund wirklich Panik hat, brauchst du mehr als das.</li>
-      <li><strong>"Nächstes Jahr wird es besser" — nicht von alleine.</strong> Was du diesen Silvester anlegst, wirkt nächsten Silvester nach. Vorbereitung lohnt sich.</li>
+      <li><strong>„Nächstes Jahr wird es besser“ – nicht von alleine.</strong> Was du diesen Silvester anlegst, wirkt nächsten Silvester nach. Vorbereitung lohnt sich.</li>
     </ul>
     
 
     <div class="closing-cta">
       <p class="closing-cta-label">Wenn du Begleitung möchtest</p>
       <h3>Geräusch-Training & Silvester-Vorbereitung</h3>
-      <p>Wenn dein Hund stark unter Silvester leidet, plane das Training rechtzeitig. Schreib mir gerne — wir schauen gemeinsam, was sinnvoll ist.</p>
+      <p>Wenn dein Hund stark unter Silvester leidet, plane das Training rechtzeitig. Schreib mir gerne – wir schauen gemeinsam, was sinnvoll ist.</p>
       <a href="../../kontakt/">Kontakt aufnehmen
         <svg viewBox="0 0 24 24"><path d="M5 12h14"/><polyline points="12 5 19 12 12 19"/></svg>
       </a>
@@ -391,6 +384,15 @@
   </div>
 
   <div class="more-grid">
+    <a class="more-card" href="../hund-entlaufen/">
+      <div class="more-card-img"><img src="../../assets/thumb-hund-entlaufen.webp" width="800" height="534" alt="Junger Hund sitzt allein auf Bahngleisen" loading="lazy"></div>
+      <div class="more-card-body">
+        <p class="more-card-eyebrow">Notfall</p>
+        <h3 class="more-card-title">Hund entlaufen – was tun?</h3>
+        <p class="more-card-teaser">Die ersten Schritte, wenn dein Hund weg ist – ruhig richtig handeln.</p>
+      </div>
+    </a>
+
     <a class="more-card" href="../alleinbleiben/">
       <div class="more-card-img"><img src="../../assets/thumb-alleinbleiben.webp" width="800" height="667" alt="Beagle schaut allein aus dem Fenster" loading="lazy"></div>
       <div class="more-card-body">
@@ -400,21 +402,12 @@
       </div>
     </a>
 
-    <a class="more-card" href="../tierphysiotherapie/">
-      <div class="more-card-img"><img src="../../assets/thumb-tierphysiotherapie.webp" width="800" height="358" alt="Hund auf Balance-Kissen in der Physio" loading="lazy"></div>
-      <div class="more-card-body">
-        <p class="more-card-eyebrow">Gesundheit & Bewegung</p>
-        <h3 class="more-card-title">Tierphysiotherapie verstehen</h3>
-        <p class="more-card-teaser">Wann es Sinn macht und woran du erkennst, dass dein Hund Hilfe braucht.</p>
-      </div>
-    </a>
-
     <a class="more-card" href="../welpenzeit/">
       <div class="more-card-img"><img src="../../assets/thumb-welpenzeit.webp" width="800" height="800" alt="Welpe sitzt auf seiner Decke und bekommt ein Leckerli aus der Hand" loading="lazy"></div>
       <div class="more-card-body">
         <p class="more-card-eyebrow">Die ersten Wochen</p>
         <h3 class="more-card-title">Welpenzeit gestalten</h3>
-        <p class="more-card-teaser">Schlaf, Stubenreinheit, Bindung — was dein Welpe jetzt wirklich braucht.</p>
+        <p class="more-card-teaser">Schlaf, Stubenreinheit, Bindung – was dein Welpe jetzt wirklich braucht.</p>
       </div>
     </a>
   </div>
@@ -422,15 +415,40 @@
 
 </main>
 
-<footer>
-  <div class="footer-brand">
-    <span>Adventure Dogs · Hundeschule Julia Doubrawa · Krumbach</span>
+<footer class="seitenfuss">
+  <div class="seitenfuss-marke">
+    <span class="seitenfuss-logo" data-einstein><img src="../../assets/logo-144.webp" width="144" height="144" alt="" loading="lazy"></span>
+    <div>
+      <p class="seitenfuss-name">Adventure Dogs</p>
+      <p>Hundeschule Julia Doubrawa<br>Krumbach &amp; Umgebung</p>
+    </div>
   </div>
-  <div style="display:flex;gap:24px;flex-wrap:wrap">
-    <a href="../../impressum/">Impressum</a>
-    <a href="../../impressum/#datenschutz">Datenschutz</a>
-    <a href="../../kontakt/">Kontakt</a>
-    <a href="../../">Startseite</a>
+  <div>
+    <p class="seitenfuss-titel" id="fuss-kontakt">Meld dich</p>
+    <ul aria-labelledby="fuss-kontakt">
+      <li><a href="tel:+491632652070">0163 2652070</a></li>
+      <li><a href="https://wa.me/491632652070" target="_blank" rel="noopener">WhatsApp</a></li>
+      <li><a href="mailto:julia@adventuredogs.training">E-Mail</a></li>
+      <li><a href="https://www.instagram.com/adventuredogs.training" target="_blank" rel="noopener">Instagram</a></li>
+      <li><a href="https://whatsapp.com/channel/0029Vb6dtpM0LKZ9QcRCBj0V" target="_blank" rel="noopener">WhatsApp-Kanal</a></li>
+    </ul>
+  </div>
+  <div>
+    <p class="seitenfuss-titel" id="fuss-seiten">Seiten</p>
+    <ul aria-labelledby="fuss-seiten">
+      <li><a href="../../angebot/">Angebot</a></li>
+      <li><a href="../../ueber-mich/">Über mich</a></li>
+      <li><a href="../../alltagstipps/">Alltagstipps</a></li>
+      <li><a href="../../kontakt/">Kontakt &amp; Anfahrt</a></li>
+      <li><a href="../../angebot/#termine">Termine buchen</a></li>
+    </ul>
+  </div>
+  <div>
+    <p class="seitenfuss-titel" id="fuss-recht">Rechtliches</p>
+    <ul aria-labelledby="fuss-recht">
+      <li><a href="../../impressum/">Impressum</a></li>
+      <li><a href="../../impressum/#datenschutz">Datenschutz</a></li>
+    </ul>
   </div>
 </footer>
 
@@ -473,5 +491,6 @@
   }
 </script>
 
+<script src="../../assets/gemeinsam.js" defer></script>
 </body>
 </html>

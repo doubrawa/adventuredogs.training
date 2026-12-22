@@ -1,0 +1,96 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Erzeugt die Handyfassungen der Kopfbilder: hero-<name>-handy.webp.
+
+Am Handy und auf hochkant gehaltenen Tablets steht das Foto ueber dem Text
+statt dahinter (siehe assets/gemeinsam.css). Dafuer braucht es einen eigenen Ausschnitt: Im breiten
+Bild stehen Julia und Einstein nebeneinander oder weit unten, am Handy war
+davon je nach Seite nur ein halbes Gesicht zu sehen. Und es spart Gewicht:
+Handys luden bis dahin dieselben 100 bis 500 KB wie ein 2560er-Schirm.
+
+Jeder Eintrag nennt den Ausschnitt in Bruchteilen des Originals: linke Kante,
+obere Kante, Breite. Die Hoehe ergibt sich aus dem Seitenverhaeltnis, das die
+Kopfzeile am Handy zeigt. Oben bleibt Luft, weil dort Logo und Menue liegen.
+
+Die Startseite ist eine Ausnahme: Ihr Bild ist ein <img>, der Ausschnitt
+entsteht dort ueber object-position. Sie bekommt das ganze Bild, nur kleiner,
+und waehlt es ueber srcset.
+
+Idempotent wie generate-thumbs.py: gebaut wird nur, was fehlt oder aelter ist
+als seine Quelle. --force erzwingt alles.
+
+  py tools/generate-handy-heroes.py [--force]
+"""
+import os
+import sys
+
+from PIL import Image
+
+ASSETS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'assets')
+FORCE = '--force' in sys.argv
+
+BREITE = 1080          # 390 px Handybreite bei knapp dreifacher Pixeldichte
+VERHAELTNIS = 1080 / 950
+QUALITAET = 74
+
+# name: (links, oben, breite[, qualitaet, ausgabebreite])
+AUSSCHNITTE = {
+    'angebot':             (0.30, 0.17, 0.62),
+    'ueber-mich':          (0.16, 0.06, 0.70),
+    'kontakt':             (0.30, 0.00, 0.52),
+    'alltagstipps':        (0.22, 0.09, 0.62),
+    'gebucht':             (0.02, 0.00, 0.619),
+    'welpenzeit':          (0.30, 0.04, 0.62),
+    # Feuerwerk: tausende feine Striche. Kleiner und staerker komprimiert,
+    # sonst waere die Handyfassung schwerer als manches grosse Kopfbild.
+    'silvester':           (0.18, 0.00, 0.64, 58, 900),
+    'urlaub':              (0.10, 0.00, 0.64),
+    'winter':              (0.13, 0.02, 0.60),
+    'alleinbleiben':       (0.00, 0.10, 0.70),
+    'tierphysiotherapie':  (0.34, 0.00, 0.509),
+    'ernaehrung':          (0.03, 0.00, 0.74),
+    'hund-entlaufen':      (0.22, 0.08, 0.62),
+}
+
+# Ganzes Bild, nur kleiner: name -> Breite. Am Handy ist es rund 470 px breit
+# zu sehen (links und rechts abgeschnitten), mal dreifache Pixeldichte.
+GANZ = {'landing': 1400}
+
+gebaut = aktuell = fehlend = 0
+
+for name, (links, oben, breite, *extra) in [*AUSSCHNITTE.items(), *((n, (0, 0, 1)) for n in GANZ)]:
+    quelle = os.path.join(ASSETS, 'hero-%s.webp' % name)
+    ziel = os.path.join(ASSETS, 'hero-%s-handy.webp' % name)
+    qualitaet, ausgabe = extra or (QUALITAET, BREITE)
+
+    if not os.path.exists(quelle):
+        print('  fehlt (Quelle): hero-%s.webp' % name)
+        fehlend += 1
+        continue
+    if not FORCE and os.path.exists(ziel) and os.path.getmtime(ziel) >= os.path.getmtime(quelle):
+        aktuell += 1
+        continue
+
+    im = Image.open(quelle).convert('RGB')
+    w, h = im.size
+    bw = min(round(w * breite), w)
+    bh = min(round(bw / VERHAELTNIS), h)
+    if name in GANZ:
+        ausgabe, bh = GANZ[name], h
+    x = min(round(w * links), w - bw)
+    y = min(round(h * oben), h - bh)
+    im = im.crop((x, y, x + bw, y + bh))
+    if bw > ausgabe:        # nie hochrechnen
+        im = im.resize((ausgabe, round(bh * ausgabe / bw)), Image.LANCZOS)
+
+    # Erst in eine Tempdatei, dann umbenennen: Ein Abbruch mittendrin laesst
+    # sonst ein halbes Bild im Ordner liegen.
+    tmp = ziel + '.tmp'
+    im.save(tmp, 'WEBP', quality=qualitaet, method=6)
+    os.replace(tmp, ziel)
+    gebaut += 1
+    print('  OK   hero-%s-handy.webp: %d KB (%dx%d) aus %d KB'
+          % (name, os.path.getsize(ziel) / 1024, im.width, im.height, os.path.getsize(quelle) / 1024))
+
+print('  %d gebaut, %d aktuell, %d fehlend' % (gebaut, aktuell, fehlend))
+sys.exit(1 if fehlend else 0)

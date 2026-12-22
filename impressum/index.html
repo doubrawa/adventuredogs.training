@@ -2,6 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
+<link rel="preload" as="style" href="../assets/gemeinsam.css">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Impressum – Adventure Dogs | Julia Doubrawa</title>
 <meta name="description" content="Impressum und Datenschutzerklärung der Hundeschule Adventure Dogs – Julia Doubrawa, Krumbach.">
@@ -136,7 +137,7 @@
   }
   .imp-block p:last-child { margin-bottom: 0; }
   .imp-block p strong { color: var(--text); font-weight: 600; }
-  .imp-block a { color: var(--accent-dk); text-decoration: none; transition: opacity 0.2s; }
+  .imp-block a { color: var(--accent-dk); text-underline-offset: 3px; transition: opacity 0.2s; }
   .imp-block a:hover { opacity: 0.75; }
 
   .notice-box {
@@ -175,15 +176,6 @@
   .contact-link-label { font-size: 11px; font-weight: 600; color: var(--text-lt); text-transform: uppercase; letter-spacing: 0.1em; }
   .contact-link-value { font-size: 13px; font-weight: 600; color: var(--blue); }
 
-  /* ── FOOTER ── */
-  footer {
-    background: var(--text); color: oklch(100% 0 0 / 0.55);
-    padding: 40px 7%; display: flex; justify-content: space-between;
-    align-items: center; flex-wrap: wrap; gap: 16px; font-size: 13px;
-  }
-  .footer-brand { display: flex; align-items: center; gap: 10px; color: var(--white); font-weight: 500; }
-  footer a { color: oklch(100% 0 0 / 0.45); text-decoration: none; transition: color 0.2s; }
-  footer a:hover { color: var(--accent); }
 
   /* ── RESPONSIVE ── */
   @media (max-width: 860px) {
@@ -225,10 +217,6 @@
     padding: 13px 20px; border-radius: 40px; font-weight: 600 !important;
     text-align: center; border-bottom: none !important;
   }
-  @media (max-width: 860px) {
-    .nav-hamburger { display: flex; }
-    .nav-links { display: none !important; }
-  }
 
 /* fuenfter Nav-Eintrag: mittlere Breiten */
 @media (min-width: 961px) and (max-width: 1120px){.nav-links{gap:18px}.nav-links a{font-size:13.5px}.nav-links .nav-cta{padding-left:15px;padding-right:15px}}
@@ -250,8 +238,6 @@
     html { scroll-behavior: auto; }
   }
 
-  /* Fusszeilen-Links: 17 px Schrift, mit Polster 29 px Antippflaeche. */
-  footer a { display: inline-block; padding: 6px 0; margin: -6px 0; }
 
   .sidebar-card a { padding: 4px 0; }
 
@@ -268,6 +254,7 @@
   }
   @media (min-width: 2300px) { .imp-fliess { columns: 3; } }
 </style>
+<link href="../assets/gemeinsam.css" rel="stylesheet">
 </head>
 <body>
 <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
@@ -299,6 +286,7 @@
   <a href="../angebot/" class="nav-cta-mobile">Trainings entdecken</a>
 </div>
 
+<main id="inhalt">
 <!-- PAGE HEADER -->
 <div class="page-header">
   <div class="page-header-inner">
@@ -310,7 +298,7 @@
 <!-- CONTENT -->
 <div class="impressum-content">
 
-  <main class="impressum-main" id="inhalt">
+  <div class="impressum-main">
 
     <!-- Angaben -->
     <div class="imp-block">
@@ -372,16 +360,17 @@
 
       <p><strong>2. Grundsatz: Minimale Datenerhebung</strong></p>
       <p>Diese Website erhebt und verarbeitet personenbezogene Daten nur, soweit dies technisch erforderlich ist oder du uns diese freiwillig mitteilst (z. B. über das Kontaktformular, den Anamnesebogen oder per E-Mail).</p>
-      <p>Es werden keine Tracking-Tools eingesetzt und keine Nutzungsprofile erstellt. Cookies werden nur gesetzt, wenn du aktiv einwilligst – etwa beim Laden des Buchungsfensters von 123hundeschule (siehe Abschnitt 8).</p>
+      <p>Es werden keine Tracking-Tools eingesetzt und keine Nutzungsprofile erstellt. Diese Website setzt keine Cookies. Was dein Browser beim Anamnesebogen und bei den Onlinekursen auf deinem Gerät speichert, steht in den Abschnitten 5 und 9.</p>
 
       <p><strong>3. Hosting</strong></p>
-      <p>Die Website wird über einen Webhoster bereitgestellt. Beim Abrufen der Seite überträgt dein Browser technisch bedingt Daten an den Server (z. B. IP-Adresse, Datum/Uhrzeit, aufgerufene Seite, Browser-Typ). Diese sogenannten Server-Logfiles werden vom Hoster ggf. kurzzeitig gespeichert, um den Betrieb sicherzustellen, und danach automatisch gelöscht. Wir selbst haben auf diese Logfiles keinen Zugriff und werten sie nicht aus. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse am sicheren Betrieb der Website).</p>
+      <p>Diese Website liegt bei GitHub Pages, einem Dienst der GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA. Beim Abrufen einer Seite überträgt dein Browser technisch bedingt Daten an die Server von GitHub (z. B. IP-Adresse, Datum/Uhrzeit, aufgerufene Seite, Browser-Typ). Nach eigenen Angaben protokolliert und speichert GitHub die IP-Adresse aus Sicherheitsgründen. Wir selbst haben auf diese Protokolle keinen Zugriff und werten sie nicht aus.</p>
+      <p>Die Daten können dabei in die USA übertragen werden. GitHub ist nach eigenen Angaben unter dem EU-US Data Privacy Framework zertifiziert. Einzelheiten findest du in der Datenschutzerklärung von GitHub unter <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement</a>. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse am sicheren und zuverlässigen Betrieb der Website).</p>
 
       <p><strong>4. Schriftarten</strong></p>
       <p>Schriftarten werden ausschließlich vom eigenen Server geladen – es findet keine Übertragung an externe Anbieter statt.</p>
 
       <p><strong>5. Kontaktformular und Anamnesebogen</strong></p>
-      <p>Wenn du uns über das Kontaktformular kontaktierst, werden die von dir eingegebenen Daten (z. B. Name, E-Mail-Adresse, Nachricht) zur Bearbeitung deiner Anfrage verarbeitet.</p>
+      <p>Wenn du uns über das Kontaktformular kontaktierst, werden die von dir eingegebenen Daten (Name, E-Mail-Adresse, Nachricht und, falls du sie angibst, deine Telefonnummer) zur Bearbeitung deiner Anfrage verarbeitet.</p>
       <p>Den Anamnesebogen füllst du vor dem ersten Training aus. Er fragt nach deinen Kontaktdaten (Name, Anschrift, Telefonnummer, E-Mail-Adresse), nach deinem Hund – etwa seiner Gesundheit, seiner Vorgeschichte und eurem Alltag – und danach, wie du dich selbst beschreiben würdest. Diese Angaben verwenden wir ausschließlich, um das Training vorzubereiten und auf euch abzustimmen. Damit beim Ausfüllen nichts verloren geht, merkt sich dein Browser deine Antworten, solange der Tab geöffnet ist; sie bleiben dabei auf deinem Gerät und werden nach dem Absenden gelöscht.</p>
       <p>Beide Formulare werden über den Formulardienst Formspree (Formspree, Inc., USA) übermittelt: Formspree leitet deine Angaben per E-Mail an uns weiter und bewahrt sie zusätzlich in unserem Formspree-Konto auf. Dabei verarbeitet Formspree die Daten auch auf Servern in den USA. Weitere Informationen findest du in der Datenschutzerklärung von Formspree unter <a href="https://formspree.io/legal/privacy-policy" target="_blank">https://formspree.io/legal/privacy-policy</a>. Darüber hinaus geben wir die Daten nicht an Dritte weiter.</p>
       <p>Die Verarbeitung erfolgt auf Grundlage von Art. 6 Abs. 1 lit. b DSGVO (Bearbeitung vorvertraglicher Maßnahmen bzw. Anfrage, beim Anamnesebogen die Vorbereitung und Durchführung des Trainings) oder Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an der Bearbeitung von Anfragen).</p>
@@ -394,21 +383,25 @@
       <p>Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO bzw. Art. 6 Abs. 1 lit. f DSGVO.</p>
 
       <p><strong>7. Kontakt über WhatsApp, WhatsApp-Kanal und Instagram</strong></p>
-      <p>Du kannst uns auch über den Messenger WhatsApp schreiben – auf der Kontaktseite führt ein Link direkt in den Chat –, und wir betreiben einen WhatsApp-Kanal. Anbieter von WhatsApp ist in Europa die WhatsApp Ireland Limited, Merrion Road, Dublin 4, D04 X2K5, Irland. Beim Aufrufen unserer Website werden keine Daten an WhatsApp übertragen; das geschieht erst, wenn du einem Link zu WhatsApp folgst und WhatsApp nutzt.</p>
+      <p>Du kannst uns auch über den Messenger WhatsApp schreiben – Links auf unserer Website führen direkt in den Chat, teils mit einem vorbereiteten Text, den du vor dem Senden ändern kannst –, und wir betreiben einen WhatsApp-Kanal. Anbieter von WhatsApp ist in Europa die WhatsApp Ireland Limited, Merrion Road, Dublin 4, D04 X2K5, Irland. Beim Aufrufen unserer Website werden keine Daten an WhatsApp übertragen; das geschieht erst, wenn du einem Link zu WhatsApp folgst und WhatsApp nutzt.</p>
       <p>Schreibst du uns über WhatsApp, verarbeiten wir deine Telefonnummer, deinen WhatsApp-Namen und den Inhalt deiner Nachrichten, um dein Anliegen zu bearbeiten. Die Nachrichten sind nach Angaben von WhatsApp Ende-zu-Ende-verschlüsselt, WhatsApp selbst kann sie also nicht lesen. WhatsApp verarbeitet aber weitere Informationen, etwa Konto-, Geräte- und Nutzungsdaten, und übermittelt sie auch an WhatsApp LLC und Meta Platforms, Inc. in den USA; beide sind nach Angaben von WhatsApp unter dem EU-US Data Privacy Framework zertifiziert. Auf diese Verarbeitung haben wir keinen Einfluss. Einzelheiten findest du in der Datenschutzrichtlinie von WhatsApp unter <a href="https://www.whatsapp.com/legal/privacy-policy-eea" target="_blank">https://www.whatsapp.com/legal/privacy-policy-eea</a>.</p>
       <p>Folgst du unserem WhatsApp-Kanal, sehen wir deine Telefonnummer nach Angaben von WhatsApp nicht, sofern du nicht ohnehin in unseren Kontakten gespeichert bist. Kanäle sind öffentlich; was WhatsApp dabei verarbeitet, beschreibt die Datenschutzrichtlinie für Kanäle unter <a href="https://www.whatsapp.com/legal/channels-privacy-policy-eea" target="_blank">https://www.whatsapp.com/legal/channels-privacy-policy-eea</a>.</p>
-      <p>Auf der Kontaktseite verlinken wir außerdem unser Instagram-Profil. Auch hier werden beim Aufrufen unserer Website keine Daten an Instagram übertragen. Schreibst du uns dort, verarbeiten wir deinen Instagram-Namen und den Inhalt deiner Nachrichten, um dein Anliegen zu bearbeiten. Anbieter von Instagram ist in Europa die Meta Platforms Ireland Limited, Merrion Road, Dublin 4, D04 X2K5, Irland. Meta verarbeitet die Daten auch in den USA; Meta Platforms, Inc. ist unter dem EU-US Data Privacy Framework zertifiziert. Einzelheiten findest du in der Datenschutzrichtlinie von Meta unter <a href="https://privacycenter.instagram.com/policy" target="_blank">https://privacycenter.instagram.com/policy</a>.</p>
+      <p>Außerdem verlinken wir unser Instagram-Profil. Auch hier werden beim Aufrufen unserer Website keine Daten an Instagram übertragen. Schreibst du uns dort, verarbeiten wir deinen Instagram-Namen und den Inhalt deiner Nachrichten, um dein Anliegen zu bearbeiten. Anbieter von Instagram ist in Europa die Meta Platforms Ireland Limited, Merrion Road, Dublin 4, D04 X2K5, Irland. Meta verarbeitet die Daten auch in den USA; Meta Platforms, Inc. ist unter dem EU-US Data Privacy Framework zertifiziert. Einzelheiten findest du in der Datenschutzrichtlinie von Meta unter <a href="https://privacycenter.instagram.com/policy" target="_blank">https://privacycenter.instagram.com/policy</a>.</p>
       <p>Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (Bearbeitung vorvertraglicher Maßnahmen bzw. deiner Anfrage) bzw. Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einer schnellen und unkomplizierten Kommunikation). Wenn du WhatsApp oder Instagram nicht nutzen möchtest, erreichst du uns genauso per E-Mail, Telefon oder über das Kontaktformular. Die Nachrichten löschen wir, sobald dein Anliegen abschließend bearbeitet ist, sofern keine gesetzlichen Aufbewahrungspflichten entgegenstehen.</p>
 
-      <p><strong>8. Einbindung des Buchungssystems 123hundeschule</strong></p>
-      <p>Auf unserer Angebotsseite binden wir ein Buchungsfenster des Dienstes 123hundeschule ein, über das aktuell buchbare Termine angezeigt werden. Anbieter ist die Orlyapps – Janzen und Strauß GbR, Azaleenweg 29, 26160 Bad Zwischenahn (vertreten durch Florian Strauß und Christian Janzen).</p>
-      <p>Das Buchungsfenster wird erst geladen, nachdem du aktiv eingewilligt hast (Klick auf „Termine laden“). Erst dann stellt dein Browser eine Verbindung zu den Servern von 123hundeschule her; dabei wird deine IP-Adresse übertragen und es werden Cookies (u. a. ein Sitzungs- sowie ein Sicherheits-/CSRF-Cookie) gesetzt, die 123hundeschule für den Betrieb des Buchungsfensters benötigt. Auf diese Datenverarbeitung haben wir keinen Einfluss; verantwortlich ist 123hundeschule.</p>
-      <p>Rechtsgrundlage ist deine Einwilligung nach Art. 6 Abs. 1 lit. a DSGVO sowie § 25 Abs. 1 TDDDG. Du kannst deine Einwilligung jederzeit mit Wirkung für die Zukunft widerrufen. Weitere Informationen findest du in der Datenschutzerklärung von 123hundeschule unter <a href="https://123hundeschule.de/datenschutz" target="_blank">https://123hundeschule.de/datenschutz</a>.</p>
+      <p><strong>8. Buchung über 123hundeschule</strong></p>
+      <p>Die Termine auf unserer Website sind fest in die Seiten eingetragen. Beim Aufrufen unserer Website werden keine Daten an das Buchungssystem übertragen.</p>
+      <p>Buchungen laufen über den Dienst 123hundeschule. Erst wenn du einem Link zu einem Termin oder zur Buchung folgst, öffnet sich dessen Seite (adventuredogs.123hundeschule.de). Dabei wird deine IP-Adresse übertragen, und 123hundeschule setzt Cookies, die für den Betrieb des Buchungssystems nötig sind (u. a. ein Sitzungs- sowie ein Sicherheits-/CSRF-Cookie). Anbieter ist die Orlyapps – Janzen und Strauß GbR, Azaleenweg 29, 26160 Bad Zwischenahn (vertreten durch Florian Strauß und Christian Janzen).</p>
+      <p>Buchst du dort einen Termin, verarbeiten wir deine Angaben, um die Buchung und das Training durchzuführen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO. Weitere Informationen findest du in der Datenschutzerklärung von 123hundeschule unter <a href="https://123hundeschule.de/datenschutz" target="_blank">https://123hundeschule.de/datenschutz</a>.</p>
 
-      <p><strong>9. Deine Rechte</strong></p>
+      <p><strong>9. Onlinekurse</strong></p>
+      <p>Lernst du mit einem unserer Onlinekurse, speichert dein Browser deinen Zugangscode, deinen Lernstand und das, was du in die Übungen und das Arbeitsheft einträgst. Diese Daten bleiben auf deinem Gerät und werden nicht an uns übertragen. Den Zugangscode merkt sich dein Browser dauerhaft, solange du bei der Anmeldung das Häkchen „Auf diesem Gerät angemeldet bleiben“ stehen lässt, sonst nur für den geöffneten Tab. Löschen kannst du alles jederzeit, indem du in deinem Browser die gespeicherten Daten dieser Website löschst.</p>
+      <p>Die Speicherung ist nötig, damit der Kurs funktioniert und du dort weitermachen kannst, wo du aufgehört hast. Rechtsgrundlage ist § 25 Abs. 2 Nr. 2 TDDDG.</p>
+
+      <p><strong>10. Deine Rechte</strong></p>
       <p>Du hast gegenüber uns folgende Rechte hinsichtlich der dich betreffenden personenbezogenen Daten: Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) sowie Widerspruch (Art. 21 DSGVO). Du hast zudem das Recht, dich bei einer Datenschutz-Aufsichtsbehörde zu beschweren. Die zuständige Aufsichtsbehörde in Bayern ist das Bayerische Landesamt für Datenschutzaufsicht (BayLDA), <a href="https://www.lda.bayern.de" target="_blank">www.lda.bayern.de</a>.</p>
 
-      <p style="font-size:13px;color:var(--text-lt);margin-top:8px;">Stand: September 2026</p>
+      <p style="font-size:13px;color:var(--text-lt);margin-top:8px;">Stand: Dezember 2026</p>
     </div>
 
     <!-- Haftung Inhalte -->
@@ -432,7 +425,7 @@
       <p>Downloads und Kopien dieser Seite sind nur für den privaten, nicht kommerziellen Gebrauch gestattet. Soweit die Inhalte auf dieser Seite nicht vom Betreiber erstellt wurden, werden die Urheberrechte Dritter beachtet. Solltest du trotzdem auf eine Urheberrechtsverletzung aufmerksam werden, bitten wir um einen entsprechenden Hinweis.</p>
     </div>
 
-  </main>
+  </div>
 
   <!-- SIDEBAR -->
   <aside class="impressum-sidebar">
@@ -478,17 +471,43 @@
   </aside>
 
 </div>
+</main>
 
 <!-- FOOTER -->
-<footer>
-  <div class="footer-brand">
-    <span>Adventure Dogs · Hundeschule Julia Doubrawa · Krumbach</span>
+<footer class="seitenfuss">
+  <div class="seitenfuss-marke">
+    <span class="seitenfuss-logo" data-einstein><img src="../assets/logo-144.webp" width="144" height="144" alt="" loading="lazy"></span>
+    <div>
+      <p class="seitenfuss-name">Adventure Dogs</p>
+      <p>Hundeschule Julia Doubrawa<br>Krumbach &amp; Umgebung</p>
+    </div>
   </div>
-  <div style="display:flex;gap:24px;flex-wrap:wrap">
-    <a href="../impressum/">Impressum</a>
-    <a href="../impressum/#datenschutz">Datenschutz</a>
-    <a href="../kontakt/">Kontakt</a>
-    <a href="../">Startseite</a>
+  <div>
+    <p class="seitenfuss-titel" id="fuss-kontakt">Meld dich</p>
+    <ul aria-labelledby="fuss-kontakt">
+      <li><a href="tel:+491632652070">0163 2652070</a></li>
+      <li><a href="https://wa.me/491632652070" target="_blank" rel="noopener">WhatsApp</a></li>
+      <li><a href="mailto:julia@adventuredogs.training">E-Mail</a></li>
+      <li><a href="https://www.instagram.com/adventuredogs.training" target="_blank" rel="noopener">Instagram</a></li>
+      <li><a href="https://whatsapp.com/channel/0029Vb6dtpM0LKZ9QcRCBj0V" target="_blank" rel="noopener">WhatsApp-Kanal</a></li>
+    </ul>
+  </div>
+  <div>
+    <p class="seitenfuss-titel" id="fuss-seiten">Seiten</p>
+    <ul aria-labelledby="fuss-seiten">
+      <li><a href="../angebot/">Angebot</a></li>
+      <li><a href="../ueber-mich/">Über mich</a></li>
+      <li><a href="../alltagstipps/">Alltagstipps</a></li>
+      <li><a href="../kontakt/">Kontakt &amp; Anfahrt</a></li>
+      <li><a href="../angebot/#termine">Termine buchen</a></li>
+    </ul>
+  </div>
+  <div>
+    <p class="seitenfuss-titel" id="fuss-recht">Rechtliches</p>
+    <ul aria-labelledby="fuss-recht">
+      <li><a href="../impressum/">Impressum</a></li>
+      <li><a href="../impressum/#datenschutz">Datenschutz</a></li>
+    </ul>
   </div>
 </footer>
 
@@ -509,5 +528,6 @@
     });
   }
 </script>
+<script src="../assets/gemeinsam.js" defer></script>
 </body>
 </html>

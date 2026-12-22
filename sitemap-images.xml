@@ -163,7 +163,7 @@
       <image:loc>https://adventuredogs.training/assets/thumb-alleinbleiben.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://adventuredogs.training/assets/thumb-tierphysiotherapie.webp</image:loc>
+      <image:loc>https://adventuredogs.training/assets/thumb-hund-entlaufen.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://adventuredogs.training/assets/thumb-welpenzeit.webp</image:loc>
@@ -280,7 +280,7 @@
   <url>
     <loc>https://adventuredogs.training/kontakt/</loc>
     <image:image>
-      <image:loc>https://adventuredogs.training/assets/anfahrt.gif</image:loc>
+      <image:loc>https://adventuredogs.training/assets/anfahrt.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://adventuredogs.training/assets/hero-kontakt.webp</image:loc>

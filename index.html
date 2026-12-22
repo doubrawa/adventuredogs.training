@@ -2,8 +2,9 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
+<link rel="preload" as="style" href="assets/gemeinsam.css">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Adventure Dogs – Hundeschule Julia Doubrawa | Krumbach</title>
+<title>Hundeschule Krumbach – Adventure Dogs | Julia Doubrawa</title>
 <meta name="description" content="Hundeschule Julia Doubrawa in Krumbach: Welpenkurse, Einzeltraining, Sozialkontakt und Events – entspannt, individuell und mit Humor.">
 <script type="application/ld+json">
 {
@@ -339,9 +340,6 @@
     display: block;
     font-size: 14px;
     font-weight: 600;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
   }
   .trust-text span {
     display: block;
@@ -468,6 +466,48 @@
     gap: 24px;
     margin-bottom: 52px;
   }
+  /* ── FINDER ──
+     Die Antwort steht im Quelltext direkt hinter ihrer Aussage. "dense" laesst
+     die uebrigen Aussagen der Reihe davor aufruecken: So klappt sie bei drei,
+     zwei und einer Spalte immer unter der angetippten Reihe auf. */
+  .finder { margin-bottom: 56px; }
+  .finder h3 { font-family: 'Playfair Display', serif; font-size: clamp(20px, 2vw, 27px); font-weight: 700; color: var(--blue); line-height: 1.25; }
+  .finder-einstieg { margin: 6px 0 20px; font-size: 16px; line-height: 1.6; color: var(--text-lt); }
+  .finder-raster { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-flow: dense; gap: 12px; }
+  .finder-aussage {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 76px;
+    padding: 16px 20px; text-align: left; cursor: pointer;
+    font-family: inherit; font-size: 16px; font-weight: 500; line-height: 1.4; color: var(--text);
+    background: var(--white); border: 1px solid oklch(0% 0 0 / 0.06); border-radius: var(--r-lg);
+    box-shadow: 0 2px 8px oklch(0% 0 0 / 0.05); transition: background 0.2s, color 0.2s, border-color 0.2s;
+  }
+  .finder-aussage::after {   /* Winkel, dreht sich beim Aufklappen */
+    content: ''; flex: none; width: 9px; height: 9px; margin-top: -4px;
+    border: solid var(--accent-dk); border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform 0.2s;
+  }
+  .finder-aussage:hover { border-color: var(--accent); }
+  .finder-aussage[aria-expanded="true"] { background: var(--blue); border-color: var(--blue); color: var(--white); }
+  .finder-aussage[aria-expanded="true"]::after { margin-top: 5px; border-color: var(--accent-lt); transform: rotate(225deg); }
+  .finder-antwort {
+    grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 22px 48px;
+    padding: 28px clamp(20px, 2.6vw, 44px) 30px; background: var(--blue); color: var(--white); border-radius: var(--r-lg);
+  }
+  .finder-antwort > div:first-child { flex: 1 1 420px; }
+  .finder-antwort .section-label { margin-bottom: 8px; color: var(--accent-lt); }
+  .finder-antwort h4 { font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 700; line-height: 1.25; margin-bottom: 8px; }
+  .finder-antwort p:not(.section-label) { max-width: 62ch; font-size: 16px; line-height: 1.6; color: oklch(100% 0 0 / 0.82); }
+  .finder-wege { display: flex; flex-wrap: wrap; gap: 12px; }
+  .finder-sonst { margin-top: 18px; font-size: 15px; color: var(--text-lt); }
+  .finder-sonst a { color: var(--accent-dk); font-weight: 600; text-underline-offset: 3px; }
+  @media (max-width: 1000px) { .finder-raster { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 620px) {
+    .finder { margin-bottom: 44px; }
+    .finder-raster { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    .finder-aussage { min-height: 60px; padding: 14px 18px; }
+    .finder-antwort { padding: 22px 20px 24px; }
+    .finder-antwort > div:first-child { flex-basis: 100%; }
+  }
+
   .services-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
@@ -550,6 +590,23 @@
   .service-card-link svg { width: 14px; height: 14px; transition: transform 0.15s; }
   .service-card:hover .service-card-link svg { transform: translateX(3px); }
 
+  /* ── ALS NAECHSTES ── schliesst an das Angebot an: gleiche Farbe, wenig Abstand */
+  .als-naechstes { background: var(--cream2); padding-top: 0; }
+  .als-naechstes:not(:has(.naechster)) { display: none; }   /* gerade alles ausgebucht */
+  .als-naechstes-kopf { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 6px 24px; margin-bottom: 22px; }
+  .als-naechstes-kopf .section-title { font-size: clamp(22px, 2.4vw, 32px); margin: 0; }
+  .als-naechstes-alle { display: inline-flex; align-items: center; gap: 6px; padding: 8px 0; font-size: 14px; font-weight: 600; color: var(--accent-dk); text-decoration: none; }
+  .als-naechstes-alle:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .als-naechstes-alle svg { width: 14px; height: 14px; }
+  .als-naechstes-reihe { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px 24px; }
+  .naechster {
+    display: grid; grid-template-columns: 60px minmax(0, 1fr); gap: 18px; align-items: center; height: 100%;
+    padding: 18px 22px; background: var(--white); border-radius: var(--r-lg); color: inherit; text-decoration: none;
+    box-shadow: 0 2px 16px oklch(0% 0 0 / 0.06); transition: transform 0.22s, box-shadow 0.22s;
+  }
+  .naechster:hover { transform: translateY(-3px); box-shadow: 0 10px 30px oklch(0% 0 0 / 0.12); }
+  .naechster-art { font-size: 11px !important; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-dk) !important; }
+
   /* ── METHOD ── */
   .method { background: var(--blue); }
   .method .section-title { color: var(--white); }
@@ -571,9 +628,9 @@
     font-family: 'Playfair Display', serif;
     font-size: 56px;
     font-weight: 900;
-    color: oklch(100% 0 0 / 0.38);
+    color: oklch(100% 0 0 / 0.44);
     line-height: 1;
-    margin-bottom: -8px;
+    margin-bottom: 8px;
   }
   .method-step h3 {
     font-family: 'Playfair Display', serif;
@@ -713,33 +770,14 @@
     padding: 16px 38px;
   }
 
-  /* ── FOOTER ── */
-  footer {
-    background: var(--text);
-    color: oklch(100% 0 0 / 0.55);
-    padding: 40px 7%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 16px;
-    font-size: 13px;
-  }
-  .footer-brand {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    color: var(--white);
-    font-weight: 500;
-  }
-  footer a { color: oklch(100% 0 0 / 0.45); text-decoration: none; transition: color 0.2s; }
-  footer a:hover { color: var(--accent); }
 
   /* ── RESPONSIVE ── */
-  @media (max-width: 960px) {
-    .nav-links { display: none !important; }
+  /* Vier Angaben nebeneinander brauchen gut 1100 px, darunter zwei mal zwei. */
+  @media (max-width: 1100px) {
+    .trust-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); justify-items: start; gap: 18px 32px; padding: 24px 7%; }
   }
   @media (max-width: 720px) {
+    :root { --rand-handy: 5%; }
     section { padding: 64px 5%; }
     .julia-photo { width: 100%; aspect-ratio: 4/5; object-position: center top; }
     .trust-bar {
@@ -749,19 +787,21 @@
       justify-items: start;
     }
     .trust-item { width: 100%; }
-    /* Auf Mobile: Overlay deutlich verstärken, weil Text über weiße Weste läuft */
-    .hero-overlay {
-      background: linear-gradient(
-        to bottom,
-        oklch(0% 0 0 / 0.40) 0%,
-        oklch(0% 0 0 / 0.45) 50%,
-        oklch(0% 0 0 / 0.85) 100%
-      );
+  }
+  @media (max-width: 600px), (max-width: 860px) and (orientation: portrait) {
+    /* Foto oben, Text darunter (gemeinsam.css): Julia und Einstein ganz im Bild,
+       das Zeichen rechts daneben über den Bergen. Über Julias Kopf ist im Foto
+       kaum Himmel, deshalb beginnt es erst unter dem Menü und läuft nach oben
+       ins Navy aus. Bis 620 px Höhe, sonst schnitte es auf Tablets den Kopf ab. */
+    .hero { --kopfbild: clamp(300px, 88vw, 620px); --unter-menue: 46px; }
+    .hero .hero-img { margin-top: var(--unter-menue); height: calc(var(--kopfbild) - var(--unter-menue)); object-position: 30% 100%; }
+    .hero .hero-overlay {
+      background: linear-gradient(to bottom,
+        var(--blue) var(--unter-menue), oklch(32% 0.07 240 / 0) 128px,
+        oklch(32% 0.07 240 / 0) 86%, var(--blue) 100%);
     }
-    .hero-slogan { text-shadow: 0 2px 18px oklch(0% 0 0 / 0.7); }
-    .hero-eyebrow, .hero-sub { text-shadow: 0 1px 12px oklch(0% 0 0 / 0.7); }
-    /* Badge oben rechts, damit es Headline/Buttons nicht verdeckt */
-    .hero-badge { right: 44px; bottom: auto; top: 84px; width: 68px; height: 68px; }
+    .hero-scroll-hint { display: none; }
+    .hero-badge { right: 44px; bottom: auto; top: calc(var(--kopfbild) - 118px); width: 68px; height: 68px; }
     .hero-badge .badge-logo { width: 32px; height: 32px; }
     .hero-badge .badge-spin { width: 136px; height: 136px; margin: -68px 0 0 -68px; }
     .hero-badge .badge-spin text { font-size: 15px; letter-spacing: 0.1em; }
@@ -801,9 +841,6 @@
     margin-top: 8px; background: var(--blue); color: var(--white) !important;
     padding: 13px 20px; border-radius: 40px; font-weight: 600 !important;
     text-align: center; border-bottom: none !important;
-  }
-  @media (max-width: 960px) {
-    .nav-hamburger { display: flex; }
   }
 
 /* fuenfter Nav-Eintrag: mittlere Breiten */
@@ -849,9 +886,8 @@
   /* Antippflaeche: der Link ist 14 px hoch, mit Polster 28 px (Soll 24). */
   .trust-text span a { display: inline-block; padding: 7px 0; margin: -7px 0; }
 
-  /* Fusszeilen-Links: 17 px Schrift, mit Polster 29 px Antippflaeche. */
-  footer a { display: inline-block; padding: 6px 0; margin: -6px 0; }
 </style>
+<link href="assets/gemeinsam.css" rel="stylesheet">
 </head>
 <body>
 <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
@@ -887,6 +923,8 @@
 <!-- HERO -->
 <div class="hero">
   <img class="hero-img" src="assets/hero-landing.webp" width="2400" height="1552" fetchpriority="high"
+       srcset="assets/hero-landing-handy.webp 1400w, assets/hero-landing.webp 2400w"
+       sizes="(max-width: 600px) 100vw, (max-width: 860px) and (orientation: portrait) 110vw, 200vw"
        alt="Julia Doubrawa mit ihrem Australian Shepherd Einstein auf einer Holzbank vor Bergpanorama">
   <div class="hero-overlay"></div>
   <div class="hero-content">
@@ -901,29 +939,14 @@
       <a href="kontakt/" class="btn-ghost">Erstgespräch vereinbaren</a>
     </div>
   </div>
-  <!-- EVENT-BADGE mit Ablaufdatum: data-expires = letzter Anzeigetag.
-       Fürs nächste Event: Datum, Text, Link + data-expires aktualisieren. -->
-  <a class="hero-badge" data-expires="2026-12-31" href="https://whatsapp.com/channel/0029Vb6dtpM0LKZ9QcRCBj0V" target="_blank" rel="noopener" aria-label="Adventure Dogs Training auf WhatsApp folgen">
+  <!-- Zeichen für den WhatsApp-Kanal. Steht dauerhaft hier, ohne Ablaufdatum. -->
+  <a class="hero-badge" href="https://whatsapp.com/channel/0029Vb6dtpM0LKZ9QcRCBj0V" target="_blank" rel="noopener" aria-label="WhatsApp-Kanal · Tipps &amp; Termine: Adventure Dogs folgen">
     <svg class="badge-spin" viewBox="0 0 200 200" aria-hidden="true">
       <defs><path id="badgeTextPath" d="M100,100 m-82,0 a82,82 0 1,1 164,0 a82,82 0 1,1 -164,0"/></defs>
       <text><textPath href="#badgeTextPath" startOffset="0">WhatsApp-Kanal&nbsp;&nbsp;·&nbsp;&nbsp;Tipps &amp; Termine&nbsp;&nbsp;&nbsp;&nbsp;</textPath></text>
     </svg>
     <svg class="badge-logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
   </a>
-  <script>
-    // Badge nach Ablaufdatum automatisch ausblenden (data-expires inklusiv).
-    (function () {
-      var b = document.querySelector('.hero-badge');
-      if (!b) return;
-      var exp = b.getAttribute('data-expires');
-      if (!exp) return;
-      var now = new Date();
-      var today = now.getFullYear() + '-' +
-        String(now.getMonth() + 1).padStart(2, '0') + '-' +
-        String(now.getDate()).padStart(2, '0');
-      if (today > exp) b.style.display = 'none';
-    })();
-  </script>
   <div class="hero-scroll-hint">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
   </div>
@@ -936,7 +959,7 @@
       <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
     </div>
     <div class="trust-text">
-      <strong>80+ 5-Sterne Bewertungen</strong>
+      <strong>80+ 5-Sterne-Bewertungen</strong>
       <span><a href="https://maps.app.goo.gl/esSVYBByDAj2E8KY8" target="_blank" rel="noopener">Hier ansehen</a></span>
     </div>
   </div>
@@ -991,20 +1014,98 @@
       <p class="section-sub">Von Welpenkurs bis Einzeltraining – findet das Angebot, das euren Alltag wirklich leichter macht.</p>
     </div>
   </div>
+  <!-- FINDER: sechs Aussagen aus der Infomappe, die Antwort klappt unter der Reihe auf -->
+  <div class="finder" id="finder" hidden>
+    <h3>Wo steht ihr gerade?</h3>
+    <p class="finder-einstieg">Du musst die Kurse nicht kennen. Tipp einfach an, was auf euch zutrifft.</p>
+    <div class="finder-raster">
+      <button type="button" class="finder-aussage" aria-expanded="false" aria-controls="finder-1">Bei uns zieht bald ein Welpe oder Junghund ein.</button>
+      <div class="finder-antwort" id="finder-1" hidden>
+        <div>
+          <p class="section-label">Dazu passt</p>
+          <h4>Welpengruppe oder Basiskurs</h4>
+          <p>Mit einem Welpen startet ihr in der Welpengruppe: Eingewöhnung, soziale Kontakte und eine starke Bindung. Mit einem Junghund geht es im Basiskurs los.</p>
+        </div>
+        <div class="finder-wege">
+          <a href="angebot/#erziehung" class="btn-primary">Zum Angebot <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+          <a href="https://wa.me/491632652070?text=Hallo%20Julia%2C%20bei%20uns%20zieht%20bald%20ein%20Welpe%20oder%20Junghund%20ein.%20Was%20passt%20zu%20uns%3F" class="btn-ghost" target="_blank" rel="noopener">Per WhatsApp fragen</a>
+        </div>
+      </div>
+      <button type="button" class="finder-aussage" aria-expanded="false" aria-controls="finder-2">Unser Hund rastet aus, sobald andere Hunde auftauchen.</button>
+      <div class="finder-antwort" id="finder-2" hidden>
+        <div>
+          <p class="section-label">Dazu passt</p>
+          <h4>Einzeltraining</h4>
+          <p>Wir schauen uns in Ruhe an, wo die Ursache liegt. Dann üben wir Begegnungen in eurem Tempo.</p>
+        </div>
+        <div class="finder-wege">
+          <a href="angebot/#problem" class="btn-primary">Zum Angebot <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+          <a href="https://wa.me/491632652070?text=Hallo%20Julia%2C%20unser%20Hund%20rastet%20aus%2C%20sobald%20andere%20Hunde%20auftauchen.%20Was%20passt%20zu%20uns%3F" class="btn-ghost" target="_blank" rel="noopener">Per WhatsApp fragen</a>
+        </div>
+      </div>
+      <button type="button" class="finder-aussage" aria-expanded="false" aria-controls="finder-3">Es gibt eine konkrete Baustelle: Leine, Rückruf oder Alleinbleiben.</button>
+      <div class="finder-antwort" id="finder-3" hidden>
+        <div>
+          <p class="section-label">Dazu passt</p>
+          <h4>Einzeltraining</h4>
+          <p>Training, das genau auf euer Thema zugeschnitten ist – bei euch zuhause oder direkt im Alltag.</p>
+        </div>
+        <div class="finder-wege">
+          <a href="angebot/#problem" class="btn-primary">Zum Angebot <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+          <a href="https://wa.me/491632652070?text=Hallo%20Julia%2C%20bei%20uns%20gibt%20es%20eine%20konkrete%20Baustelle%3A%20" class="btn-ghost" target="_blank" rel="noopener">Per WhatsApp fragen</a>
+        </div>
+      </div>
+      <button type="button" class="finder-aussage" aria-expanded="false" aria-controls="finder-4">Wir wollen bessere, direkte Hundekontakte.</button>
+      <div class="finder-antwort" id="finder-4" hidden>
+        <div>
+          <p class="section-label">Dazu passt</p>
+          <h4>Sozialkontakt</h4>
+          <p>Echter Kontakt zu Artgenossen in kleinen, passend zusammengestellten Gruppen. Ich begleite jede Begegnung.</p>
+        </div>
+        <div class="finder-wege">
+          <a href="angebot/#begegnung" class="btn-primary">Zum Angebot <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+          <a href="https://wa.me/491632652070?text=Hallo%20Julia%2C%20wir%20w%C3%BCnschen%20uns%20bessere%2C%20direkte%20Hundekontakte.%20Was%20passt%20zu%20uns%3F" class="btn-ghost" target="_blank" rel="noopener">Per WhatsApp fragen</a>
+        </div>
+      </div>
+      <button type="button" class="finder-aussage" aria-expanded="false" aria-controls="finder-5">Wir starten neu – mit erwachsenem Hund oder Tierschutzhund.</button>
+      <div class="finder-antwort" id="finder-5" hidden>
+        <div>
+          <p class="section-label">Dazu passt</p>
+          <h4>Basiskurs</h4>
+          <p>Orientierung, lockere Leine und Rückruf: die Grundlagen für euren Alltag, egal wie alt dein Hund ist.</p>
+        </div>
+        <div class="finder-wege">
+          <a href="angebot/#erziehung" class="btn-primary">Zum Angebot <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+          <a href="https://wa.me/491632652070?text=Hallo%20Julia%2C%20wir%20starten%20neu%20mit%20einem%20erwachsenen%20Hund%20oder%20Tierschutzhund.%20Was%20passt%20zu%20uns%3F" class="btn-ghost" target="_blank" rel="noopener">Per WhatsApp fragen</a>
+        </div>
+      </div>
+      <button type="button" class="finder-aussage" aria-expanded="false" aria-controls="finder-6">Eigentlich läuft’s – wir wollen einfach mehr zusammen erleben.</button>
+      <div class="finder-antwort" id="finder-6" hidden>
+        <div>
+          <p class="section-label">Dazu passt</p>
+          <h4>Events &amp; Beschäftigung</h4>
+          <p>Gemeinsam unterwegs sein, Neues ausprobieren und dabei andere Teams kennenlernen.</p>
+        </div>
+        <div class="finder-wege">
+          <a href="angebot/#events" class="btn-primary">Zum Angebot <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+          <a href="https://wa.me/491632652070?text=Hallo%20Julia%2C%20eigentlich%20l%C3%A4uft%20es%20bei%20uns%2C%20wir%20wollen%20einfach%20mehr%20zusammen%20erleben.%20Was%20passt%20zu%20uns%3F" class="btn-ghost" target="_blank" rel="noopener">Per WhatsApp fragen</a>
+        </div>
+      </div>
+    </div>
+    <p class="finder-sonst">Nichts trifft genau zu? <a href="kontakt/">Erzähl mir einfach eure Geschichte.</a></p>
+  </div>
+
   <div class="services-grid">
 
     <div class="service-card">
       <div class="service-card-img">
         <img src="assets/offer-welpenkurs.webp" width="1080" height="1080" loading="lazy"
              alt="Kleiner Welpe sitzt auf seiner Decke und bekommt ein Leckerli aus der Hand">
-        <div style="position:absolute;top:14px;left:14px;display:flex;gap:6px;">
-          <span class="service-card-tag" style="position:static;">Welpenkurs</span>
-          <span class="service-card-tag" style="position:static;">Junghundekurs</span>
-        </div>
+        <span class="service-card-tag">Welpenkurs</span>
       </div>
       <div class="service-card-body">
         <h3><a href="angebot/#erziehung">Der perfekte Start für deinen Hund</a></h3>
-        <p>Alles für den Alltag mit Welpe und Junghund mit Fokus auf Lernen und Sozialisierung.</p>
+        <p>Alles für den Alltag mit Welpe – mit Fokus auf Lernen und Sozialisierung.</p>
         <span class="service-card-link" aria-hidden="true">Mehr erfahren <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
       </div>
     </div>
@@ -1042,11 +1143,14 @@
       <div class="service-card-img">
         <img src="assets/offer-basis.webp" width="1080" height="1080" loading="lazy"
              alt="Hund an lockerer Leine schaut aufmerksam zu seinem Menschen hoch">
-        <span class="service-card-tag">Basiskurs</span>
+        <div style="position:absolute;top:14px;left:14px;display:flex;gap:6px;">
+          <span class="service-card-tag" style="position:static;">Basiskurs</span>
+          <span class="service-card-tag" style="position:static;">Junghundekurs</span>
+        </div>
       </div>
       <div class="service-card-body">
         <h3><a href="angebot/#erziehung">Gemeinsam starten</a></h3>
-        <p>Gemeinsam alles lernen, was euren Alltag mit eurem erwachsenen Hund leichter macht – egal ob Neustart oder Tierschutzhund.</p>
+        <p>Gemeinsam alles lernen, was euren Alltag mit Junghund oder erwachsenem Hund leichter macht – egal ob Neustart oder Tierschutzhund.</p>
         <span class="service-card-link" aria-hidden="true">Mehr erfahren <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
       </div>
     </div>
@@ -1064,6 +1168,65 @@
       </div>
     </div>
 
+  </div>
+</section>
+
+<!-- ALS NAECHSTES. Was zwischen den Marken steht, schreibt tools/termine-holen.py. -->
+<section class="als-naechstes" aria-labelledby="als-naechstes">
+  <div class="als-naechstes-kopf">
+    <h2 class="section-title" id="als-naechstes">Als Nächstes</h2>
+    <a href="angebot/#termine" class="als-naechstes-alle">Alle Termine
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+  </div>
+  <div class="als-naechstes-reihe">
+      <!-- TERMINE:naechste -->
+      <div data-naechster>
+        <a class="naechster" data-bis="2026-12-30" href="https://adventuredogs.123hundeschule.de/gruppen/53-welpengruppe">
+          <time class="termin-tag" datetime="2026-12-30"><span>Mi.</span> <b>30</b> <span>Dez.</span></time>
+          <span class="termin-was"><span class="naechster-art">Gruppenstunde</span><strong>Welpengruppe</strong><span>16:00–16:45&nbsp;Uhr</span></span>
+        </a>
+        <a class="naechster" data-bis="2027-01-09" hidden href="https://adventuredogs.123hundeschule.de/gruppen/137-beschaftigung">
+          <time class="termin-tag" datetime="2027-01-09"><span>Sa.</span> <b>9</b> <span>Jan.</span></time>
+          <span class="termin-was"><span class="naechster-art">Gruppenstunde</span><strong>Beschäftigung</strong><span>11:00–12:00&nbsp;Uhr · Hundeplatz Krumbach</span></span>
+        </a>
+        <a class="naechster" data-bis="2027-01-09" hidden href="https://adventuredogs.123hundeschule.de/gruppen/53-welpengruppe">
+          <time class="termin-tag" datetime="2027-01-09"><span>Sa.</span> <b>9</b> <span>Jan.</span></time>
+          <span class="termin-was"><span class="naechster-art">Gruppenstunde</span><strong>Welpengruppe</strong><span>14:00–15:00&nbsp;Uhr</span></span>
+        </a>
+        <a class="naechster" data-bis="2027-01-23" hidden href="https://adventuredogs.123hundeschule.de/gruppen/137-beschaftigung">
+          <time class="termin-tag" datetime="2027-01-23"><span>Sa.</span> <b>23</b> <span>Jan.</span></time>
+          <span class="termin-was"><span class="naechster-art">Gruppenstunde</span><strong>Beschäftigung</strong><span>11:00–12:00&nbsp;Uhr · Hundeplatz Krumbach</span></span>
+        </a>
+      </div>
+      <div data-naechster>
+        <a class="naechster" data-bis="2026-12-31" href="https://adventuredogs.123hundeschule.de/veranstaltungen/108-jahresabschluss-2026">
+          <time class="termin-tag" datetime="2026-12-31"><span>Do.</span> <b>31</b> <span>Dez.</span></time>
+          <span class="termin-was"><span class="naechster-art">Veranstaltung</span><strong>Jahresabschluss 2026</strong><span>10:00–12:00&nbsp;Uhr</span></span>
+        </a>
+        <a class="naechster" data-bis="2027-02-13" hidden href="https://adventuredogs.123hundeschule.de/veranstaltungen/142-baumarktdogs">
+          <time class="termin-tag" datetime="2027-02-13"><span>Sa.</span> <b>13</b> <span>Feb.</span></time>
+          <span class="termin-was"><span class="naechster-art">Veranstaltung</span><strong>Baumarktdogs</strong><span>17:00–18:00&nbsp;Uhr · Toom Krumbach</span></span>
+        </a>
+        <a class="naechster" data-bis="2027-03-31" hidden href="https://adventuredogs.123hundeschule.de/veranstaltungen/159-bike-dog-der-fahrradfuhrerschein-mit-deinem-hund">
+          <time class="termin-tag" datetime="2027-03-31"><span>Mi.</span> <b>31</b> <span>März</span></time>
+          <span class="termin-was"><span class="naechster-art">Veranstaltung</span><strong>Bike &amp; Dog – der Fahrradführerschein mit deinem Hund</strong><span>mittwochs bis 21.&nbsp;April · Krumbach</span></span>
+        </a>
+        <a class="naechster" data-bis="2027-04-10" hidden href="https://adventuredogs.123hundeschule.de/veranstaltungen/169-erste-hilfe-am-hund">
+          <time class="termin-tag" datetime="2027-04-10"><span>Sa.</span> <b>10</b> <span>April</span></time>
+          <span class="termin-was"><span class="naechster-art">Veranstaltung</span><strong>Erste Hilfe am Hund</strong><span>10:00–12:00&nbsp;Uhr · Hundeplatz Krumbach</span></span>
+        </a>
+      </div>
+      <div data-naechster>
+        <a class="naechster" data-bis="2027-01-24" href="https://adventuredogs.123hundeschule.de/kurse/173-basis-kurs">
+          <time class="termin-tag" datetime="2027-01-24"><span>So.</span> <b>24</b> <span>Jan.</span></time>
+          <span class="termin-was"><span class="naechster-art">Kurs</span><strong>Basiskurs</strong><span>sonntags bis 14.&nbsp;März</span></span>
+        </a>
+        <a class="naechster" data-bis="2027-03-05" hidden href="https://adventuredogs.123hundeschule.de/kurse/163-korpersprache-die-verbindet">
+          <time class="termin-tag" datetime="2027-03-05"><span>Fr.</span> <b>5</b> <span>März</span></time>
+          <span class="termin-was"><span class="naechster-art">Kurs</span><strong>Körpersprache, die verbindet</strong><span>freitags bis 26.&nbsp;März · Hundeplatz Krumbach und Umgebung</span></span>
+        </a>
+      </div>
+      <!-- /TERMINE:naechste -->
   </div>
 </section>
 
@@ -1104,7 +1267,7 @@
     <div class="julia-text">
       <div style="margin-bottom: 32px;">
         <p style="font-size: 11px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent-dk); margin-bottom: 12px;">Mein Versprechen</p>
-        <p style="font-family: 'Playfair Display', serif; font-size: clamp(22px, 2.8vw, 34px); font-style: italic; color: var(--blue); line-height: 1.4; font-weight: 600;">„Dein Leben mit Hund kann schöner werden, als du es dir vorgestellt hast."</p>
+        <p style="font-family: 'Playfair Display', serif; font-size: clamp(22px, 2.8vw, 34px); font-style: italic; color: var(--blue); line-height: 1.4; font-weight: 600;">„Dein Leben mit Hund kann schöner werden, als du es dir vorgestellt hast.“</p>
         <p style="margin-top: 20px; font-size: 18px; line-height: 1.75; color: var(--text-lt); font-weight: 300;">Egal wo ihr gerade steht – wir starten genau dort.</p>
       </div>
 
@@ -1178,15 +1341,40 @@
 </main>
 
 <!-- FOOTER -->
-<footer>
-  <div class="footer-brand">
-    <span>Adventure Dogs · Hundeschule Julia Doubrawa · Krumbach</span>
+<footer class="seitenfuss">
+  <div class="seitenfuss-marke">
+    <span class="seitenfuss-logo" data-einstein><img src="assets/logo-144.webp" width="144" height="144" alt="" loading="lazy"></span>
+    <div>
+      <p class="seitenfuss-name">Adventure Dogs</p>
+      <p>Hundeschule Julia Doubrawa<br>Krumbach &amp; Umgebung</p>
+    </div>
   </div>
-  <div style="display:flex;gap:24px;flex-wrap:wrap">
-    <a href="impressum/">Impressum</a>
-    <a href="impressum/#datenschutz">Datenschutz</a>
-    <a href="kontakt/">Kontakt</a>
-    <a href="angebot/">Angebote</a>
+  <div>
+    <p class="seitenfuss-titel" id="fuss-kontakt">Meld dich</p>
+    <ul aria-labelledby="fuss-kontakt">
+      <li><a href="tel:+491632652070">0163 2652070</a></li>
+      <li><a href="https://wa.me/491632652070" target="_blank" rel="noopener">WhatsApp</a></li>
+      <li><a href="mailto:julia@adventuredogs.training">E-Mail</a></li>
+      <li><a href="https://www.instagram.com/adventuredogs.training" target="_blank" rel="noopener">Instagram</a></li>
+      <li><a href="https://whatsapp.com/channel/0029Vb6dtpM0LKZ9QcRCBj0V" target="_blank" rel="noopener">WhatsApp-Kanal</a></li>
+    </ul>
+  </div>
+  <div>
+    <p class="seitenfuss-titel" id="fuss-seiten">Seiten</p>
+    <ul aria-labelledby="fuss-seiten">
+      <li><a href="angebot/">Angebot</a></li>
+      <li><a href="ueber-mich/">Über mich</a></li>
+      <li><a href="alltagstipps/">Alltagstipps</a></li>
+      <li><a href="kontakt/">Kontakt &amp; Anfahrt</a></li>
+      <li><a href="angebot/#termine">Termine buchen</a></li>
+    </ul>
+  </div>
+  <div>
+    <p class="seitenfuss-titel" id="fuss-recht">Rechtliches</p>
+    <ul aria-labelledby="fuss-recht">
+      <li><a href="impressum/">Impressum</a></li>
+      <li><a href="impressum/#datenschutz">Datenschutz</a></li>
+    </ul>
   </div>
 </footer>
 
@@ -1217,5 +1405,25 @@
   }
 </script>
 
+<script>
+  // Finder: immer nur eine Antwort offen, ein zweiter Tipp schliesst sie wieder.
+  (function () {
+    const finder = document.getElementById('finder');
+    const aussagen = [...finder.querySelectorAll('.finder-aussage')];
+    aussagen.forEach(aussage => aussage.addEventListener('click', () => {
+      const oeffnen = aussage.getAttribute('aria-expanded') !== 'true';
+      const vorher = aussage.getBoundingClientRect().top;
+      aussagen.forEach(a => {
+        const offen = oeffnen && a === aussage;
+        a.setAttribute('aria-expanded', String(offen));
+        document.getElementById(a.getAttribute('aria-controls')).hidden = !offen;
+      });
+      // Schliesst sich darueber eine Antwort, bliebe die angetippte Aussage sonst nicht unter dem Finger.
+      window.scrollBy({ top: aussage.getBoundingClientRect().top - vorher, behavior: 'instant' });
+    }));
+    finder.hidden = false;
+  })();
+</script>
+<script src="assets/gemeinsam.js" defer></script>
 </body>
 </html>

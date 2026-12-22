@@ -88,6 +88,10 @@ foreach ($u in $urls) {
         # rutschte es in die Bild-Sitemap - Bedienelemente gehoeren dort aber
         # nicht hin, die Bildersuche will Inhaltsbilder.
         if ($name -match '^(logo|favicon|apple-touch)') { continue }
+        # src= steht auch an Skripten: nur Bilddateien aufnehmen.
+        if ($name -notmatch '\.(webp|jpe?g|png|gif|svg)$') { continue }
+        # Handy-Ausschnitte der Kopfbilder: fuer Google dasselbe Motiv noch einmal.
+        if ($name -match '-handy\.webp$') { continue }
         $assets[$name] = $true
     }
     $urlMatches = [regex]::Matches($html, "url\([`"']?[^)]*assets/([^)`"']+)[`"']?\)")
@@ -95,6 +99,10 @@ foreach ($u in $urls) {
         $name = $m.Groups[1].Value
         if ($name -match '\.css$' -or $name -match '\.woff') { continue }
         if ($name -match '^(logo|favicon|apple-touch)') { continue }
+        # src= steht auch an Skripten: nur Bilddateien aufnehmen.
+        if ($name -notmatch '\.(webp|jpe?g|png|gif|svg)$') { continue }
+        # Handy-Ausschnitte der Kopfbilder: fuer Google dasselbe Motiv noch einmal.
+        if ($name -match '-handy\.webp$') { continue }
         $assets[$name] = $true
     }
 

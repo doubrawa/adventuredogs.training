@@ -1,0 +1,50 @@
+# Holt alle drei Tage die Termine aus dem Buchungsportal und schreibt sie in
+# angebot/index.html und index.html. Geaendert wird nur, was dort zwischen den
+# TERMINE-Marken steht; sieht das Portal anders aus als erwartet, bricht
+# tools/termine-holen.py ab, der Lauf wird rot, und GitHub schickt eine Mail.
+#
+# Von Hand starten: auf GitHub unter "Actions" > "Termine aktualisieren" >
+# "Run workflow", oder mit:  gh workflow run termine.yml
+name: Termine aktualisieren
+
+on:
+  schedule:
+    - cron: '23 3 */3 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write   # die Terminstellen committen
+  pages: write      # die Seite danach neu bauen lassen
+
+concurrency: termine
+
+jobs:
+  termine:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      TZ: Europe/Berlin
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Termine holen
+        run: python3 tools/termine-holen.py
+
+      - name: Seite pruefen
+        run: python3 tools/check-site.py
+
+      - name: Veroeffentlichen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Nur diese beiden Dateien duerfen sich geaendert haben.
+          andere=$(git status --porcelain | grep -v -E '^ M (angebot/)?index\.html$' || true)
+          if [ -n "$andere" ]; then echo "Unerwartete Aenderungen:"; echo "$andere"; exit 1; fi
+          if git diff --quiet; then echo "Nichts Neues."; exit 0; fi
+          git config user.name  'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit --quiet -m 'Termine aus dem Buchungsportal aktualisiert' -- angebot/index.html index.html
+          git pull --quiet --rebase origin main
+          git push --quiet origin HEAD:main
+          # Ein Push mit dem GITHUB_TOKEN loest keinen Seitenbau aus, deshalb von Hand.
+          gh api --method POST "repos/${GITHUB_REPOSITORY}/pages/builds" --silent

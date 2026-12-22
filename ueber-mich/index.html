@@ -2,9 +2,11 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
+<link rel="preload" as="style" href="../assets/gemeinsam.css">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Über mich – Julia Doubrawa | Adventure Dogs Krumbach</title>
-<link rel="preload" type="image/webp" as="image" href="../assets/hero-ueber-mich.webp" fetchpriority="high">
+<link rel="preload" type="image/webp" as="image" href="../assets/hero-ueber-mich.webp" media="(min-width: 601px) and (orientation: landscape), (min-width: 861px)" fetchpriority="high">
+<link rel="preload" type="image/webp" as="image" href="../assets/hero-ueber-mich-handy.webp" media="(max-width: 600px), (max-width: 860px) and (orientation: portrait)" fetchpriority="high">
 <meta name="description" content="Julia Doubrawa, Hundetrainerin aus Krumbach – mein Trainingsansatz, mein Weg mit Einstein und meine Fortbildungen rund um faires Hundetraining.">
 <link rel="canonical" href="https://adventuredogs.training/ueber-mich/">
 <script type="application/ld+json">
@@ -158,6 +160,7 @@
     position: absolute; inset: 0;
     background: url('../assets/hero-ueber-mich.webp') center 40% / cover no-repeat;
   }
+  @media (max-width: 600px), (max-width: 860px) and (orientation: portrait) { .hero-bg { background-image: url('../assets/hero-ueber-mich-handy.webp'); } }
   .hero-overlay {
     position: absolute; inset: 0;
     background: linear-gradient(to bottom,
@@ -240,7 +243,7 @@
     flex-shrink: 0;
   }
   .why-icon svg { width: 18px; height: 18px; stroke: var(--white); fill: none; }
-  .why-card h4 { font-size: 15px; font-weight: 600; color: var(--blue); margin-bottom: 4px; }
+  .why-card h3 { font-size: 15px; font-weight: 600; color: var(--blue); margin-bottom: 4px; }
   .why-card p { font-size: 13px; line-height: 1.6; color: var(--text-lt); }
 
   /* ── STORY SECTION ── */
@@ -297,23 +300,40 @@
   /* Die Erlaubnis stand bis 16.11.2026 nur im Impressum. */
   .fort-erlaubnis { font-size: 16px; line-height: 1.7; color: var(--text-lt); margin-bottom: 32px; }
   .fort-erlaubnis strong { color: var(--text); font-weight: 600; }
-  .fort-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-    gap: 12px;
+  /* Fuenf Themen statt 27 Kaertchen. Breit stehen alle offen, am Handy klappt
+     sie das Skript am Seitenende bis auf die erste zu. */
+  .fort-gruppen { columns: 3 320px; column-gap: 24px; }
+  .fort-gruppe {
+    break-inside: avoid; margin-bottom: 24px; padding: 22px 26px 14px;
+    background: var(--white); border-radius: var(--r-lg); box-shadow: 0 2px 10px oklch(0% 0 0 / 0.05);
   }
-  .fort-item {
-    background: var(--white); border-radius: var(--r-lg);
-    padding: 16px 20px; display: flex; align-items: flex-start; gap: 12px;
-    box-shadow: 0 2px 10px oklch(0% 0 0 / 0.05);
+  .fort-gruppe summary { list-style: none; pointer-events: none; }
+  .fort-gruppe summary::-webkit-details-marker { display: none; }
+  .fort-gruppe h3 { font-family: 'Playfair Display', serif; font-size: 19px; font-weight: 700; color: var(--blue); line-height: 1.3; margin-bottom: 8px; }
+  .fort-gruppe ul { list-style: none; padding: 0; margin: 0; }
+  .fort-gruppe li { padding: 10px 0; border-top: 1px solid var(--cream2); font-size: 14.5px; line-height: 1.5; color: var(--text); }
+  .fort-gruppe a { color: inherit; text-decoration: none; transition: color 0.2s; }
+  .fort-gruppe a:hover { color: var(--accent-dk); text-decoration: underline; text-underline-offset: 3px; }
+  @media (min-width: 1060px) {
+    .fort-gruppen { columns: auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+    .fort-gruppe { margin: 0; }
+    .fort-gruppe:nth-child(2) { grid-row: span 2; }   /* die laengste Liste fuellt beide Reihen */
   }
-  .fort-dot {
-    width: 8px; height: 8px; border-radius: 50%; background: var(--accent);
-    flex-shrink: 0; margin-top: 6px;
+  @media (min-width: 1800px) {
+    .fort-gruppen { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .fort-gruppe:nth-child(2) { grid-row: auto; }
   }
-  .fort-item a { color: var(--text); text-decoration: none; font-size: 14px; line-height: 1.55; transition: color 0.2s; }
-  .fort-item a:hover { color: var(--accent-dk); }
-  .fort-item span { font-size: 14px; line-height: 1.55; color: var(--text); }
+  @media (max-width: 720px) {
+    .fort-gruppe { margin-bottom: 10px; padding: 0 20px; }
+    .fort-gruppe[open] { padding-bottom: 10px; }
+    .fort-gruppe summary { display: flex; align-items: center; justify-content: space-between; min-height: 58px; pointer-events: auto; cursor: pointer; }
+    .fort-gruppe h3 { margin: 0; }
+    .fort-gruppe summary::after {
+      content: ''; flex: none; width: 9px; height: 9px; margin: -4px 4px 0 12px;
+      border: solid var(--accent-dk); border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform 0.2s;
+    }
+    .fort-gruppe[open] summary::after { margin-top: 5px; transform: rotate(225deg); }
+  }
 
   /* ── CTA ── */
   .cta-section {
@@ -333,15 +353,6 @@
     max-width: 420px; margin: 0 auto 30px; line-height: 1.65;
   }
 
-  /* ── FOOTER ── */
-  footer {
-    background: var(--text); color: oklch(100% 0 0 / 0.55);
-    padding: 40px 7%; display: flex; justify-content: space-between;
-    align-items: center; flex-wrap: wrap; gap: 16px; font-size: 13px;
-  }
-  .footer-brand { display: flex; align-items: center; gap: 10px; color: var(--white); font-weight: 500; }
-  footer a { color: oklch(100% 0 0 / 0.45); text-decoration: none; transition: color 0.2s; }
-  footer a:hover { color: var(--accent); }
 
   /* ── RESPONSIVE ── */
   @media (max-width: 860px) {
@@ -396,8 +407,6 @@
     text-align: center; border-bottom: none !important;
   }
   @media (max-width: 860px) {
-    .nav-hamburger { display: flex; }
-    .nav-links { display: none !important; }
     .hero { height: 60vh; min-height: 420px; max-height: 520px; padding-bottom: 40px; }
     .hero-bg { background-position: center center; }
     .hero-overlay {
@@ -444,9 +453,8 @@
     html { scroll-behavior: auto; }
   }
 
-  /* Fusszeilen-Links: 17 px Schrift, mit Polster 29 px Antippflaeche. */
-  footer a { display: inline-block; padding: 6px 0; margin: -6px 0; }
 </style>
+<link href="../assets/gemeinsam.css" rel="stylesheet">
 </head>
 <body>
 <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
@@ -500,9 +508,9 @@
     <span class="section-label">Über mich</span>
     <h2 class="section-title">Ich helfe dir, deinem Hund zu einem entspannten Alltagsbegleiter zu machen.</h2>
 
-    <p>Hundetraining bedeutet für mich nicht „Sitz, Platz, Fuß" – sondern, dass dein Hund dich überall stressfrei begleiten kann: beim Wandern, im Café, in der Stadt oder auf Reisen.</p>
+    <p>Hundetraining bedeutet für mich nicht „Sitz, Platz, Fuß“ – sondern, dass dein Hund dich überall stressfrei begleiten kann: beim Wandern, im Café, in der Stadt oder auf Reisen.</p>
 
-    <p>Mein Hund <strong>Einstein</strong> begleitet mich überall hin – genau das möchte ich auch für dich und deinen Hund erreichen.</p>
+    <p>Mein Hund <strong>Einstein</strong> begleitet mich überallhin – genau das möchte ich auch für dich und deinen Hund erreichen.</p>
 
     <div class="why-cards">
       <div class="why-card">
@@ -510,7 +518,7 @@
           <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
         </div>
         <div>
-          <h4>Alltagstaugliches Training</h4>
+          <h3>Alltagstaugliches Training</h3>
           <p>Direkt an deinen Alltag angepasst, damit es auch wirklich funktioniert – zuhause und draußen.</p>
         </div>
       </div>
@@ -519,7 +527,7 @@
           <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
         </div>
         <div>
-          <h4>Leinenführigkeit & Hundebegegnungen</h4>
+          <h3>Leinenführigkeit & Hundebegegnungen</h3>
           <p>Kein Chaos mehr beim Spaziergang – sondern entspannte Gassi-Runden ohne Stress.</p>
         </div>
       </div>
@@ -528,7 +536,7 @@
           <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
         </div>
         <div>
-          <h4>Quality Time & Freude</h4>
+          <h3>Quality Time & Freude</h3>
           <p>Training bedeutet nicht nur Erziehung, sondern echte gemeinsame Erlebnisse mit deinem Hund.</p>
         </div>
       </div>
@@ -537,7 +545,7 @@
           <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
         </div>
         <div>
-          <h4>Beziehung statt Gehorsam</h4>
+          <h3>Beziehung statt Gehorsam</h3>
           <p>Weil ich überzeugt bin, dass Hund und Mensch als echtes Team zusammenwachsen können.</p>
         </div>
       </div>
@@ -554,7 +562,7 @@
     <p>Mein Hund Einstein bringt von Natur aus eine gute Portion Aufregung mit – neugierig, lebhaft und immer mitten im Geschehen. Als Welpe konnte ich mich beim Spaziergang kaum ein paar Minuten mit jemandem unterhalten, weil er ununterbrochen gefiepst hat.</p>
 
     <div class="story-quote">
-      <p>„Ich dachte damals wirklich: Das wird nie anders!"</p>
+      <p>„Ich dachte damals wirklich: Das wird nie anders!“</p>
     </div>
 
     <p>Mit Geduld, Training und viel Gewöhnung an das Leben haben wir es Schritt für Schritt geschafft. Heute kann Einstein entspannt liegen – auch in Kursen oder wenn Besuch kommt – und begleitet mich überallhin.</p>
@@ -582,36 +590,59 @@
   <span class="section-label">Qualifikation</span>
   <h2 class="section-title">Fortbildungen & Ausbildung</h2>
   <p class="fort-erlaubnis"><strong>Behördlich zugelassen:</strong> Die Erlaubnis nach §11 Abs. 1 Nr. 8f TierSchG liegt vor.</p>
-  <div class="fort-grid">
-
-    <div class="fort-item"><div class="fort-dot"></div><a href="https://www.ziemer-falke.de/" target="_blank">Hundetrainer Ausbildung Theorie bei Ziemer & Falke</a></div>
-    <div class="fort-item"><div class="fort-dot"></div><a href="https://www.hundeschule-meinhund.de/" target="_blank">Hundetrainer Praxis bei Hundeschule Mein Hund</a></div>
-    <div class="fort-item"><div class="fort-dot"></div><a href="https://www.martinruetter.com/ulm-neu-ulm/" target="_blank">Hundetrainer Praxis bei Martin Rütter Hundeschule Ulm</a></div>
-    <div class="fort-item"><div class="fort-dot"></div><span>Erste-Hilfe Kurs für den Hund DRK Ulm</span></div>
-    <div class="fort-item"><div class="fort-dot"></div><a href="https://hundeschule-vogt.de/" target="_blank">Pubertät und Akzeptanz bei André Vogt</a></div>
-    <div class="fort-item"><div class="fort-dot"></div><a href="https://www.hundeharmony.de/" target="_blank">Gesten der gemeinsamen Kommunikation bei Hundeharmony</a></div>
-    <div class="fort-item"><div class="fort-dot"></div><a href="https://www.charakter-koepfe.com/fortbildungen/" target="_blank">Mehrere Coachings bei Charakterköpfe</a></div>
-    <div class="fort-item"><div class="fort-dot"></div><a href="https://www.edogcation.ch/" target="_blank">Mehrere Coachings bei Edogcation</a></div>
-    <div class="fort-item"><div class="fort-dot"></div><span>Beschäftigungskurse: Canicross, Hoopers, Agility, Mantrailing, Crossdogging</span></div>
-    <div class="fort-item"><div class="fort-dot"></div><a href="https://www.hundeharmony.de/" target="_blank">Bewusst:sein bei Hundeharmony</a></div>
-    <div class="fort-item"><div class="fort-dot"></div><a href="https://www.binealff.de/" target="_blank">Die Basis – Theorie und Praxis bei Bine Alff von Halb so wild</a></div>
-    <div class="fort-item"><div class="fort-dot"></div><a href="https://www.arzberger-hundetraining.de/" target="_blank">Angsthunde bei Bettina Neuner</a></div>
-    <div class="fort-item"><div class="fort-dot"></div><a href="https://www.charakter-koepfe.com/fortbildungen/" target="_blank">Dabeisein aber nicht dran sein bei Eva Grau von Charakterköpfe</a></div>
-    <div class="fort-item"><div class="fort-dot"></div><a href="https://teamhundecoach.de/" target="_blank">Sozialverhalten im Fokus mit Alexander Schillack</a></div>
-    <div class="fort-item"><div class="fort-dot"></div><a href="https://www.charakter-koepfe.com/fortbildungen/" target="_blank">Der häusliche Bereich bei Eva Grau von Charakterköpfe</a></div>
-    <div class="fort-item"><div class="fort-dot"></div><span>Mit Abstand am Nächsten bei Charly Arzberger und Nina Jassmann</span></div>
-    <div class="fort-item"><div class="fort-dot"></div><a href="https://www.charakter-koepfe.com/fortbildungen/" target="_blank">Sozialkontaktstunden: Aufbau, Zusammenstellung und Moderation bei Eva Grau</a></div>
-    <div class="fort-item"><div class="fort-dot"></div><a href="https://www.charakter-koepfe.com/fortbildungen/" target="_blank">Workshop Mehrhundehaltung bei Eva Grau von Charakterköpfe</a></div>
-    <div class="fort-item"><div class="fort-dot"></div><a href="https://www.team-philosophie.de/" target="_blank">Kind und Hund bei Jennifer Wiederstein</a></div>
-    <div class="fort-item"><div class="fort-dot"></div><a href="https://www.underdogs-seminare.de/" target="_blank">Angst beim Hund bei Katja Schumacher</a></div>
-    <div class="fort-item"><div class="fort-dot"></div><span>Frustrationstoleranz – starke Nerven weniger Stress von Maren Grote</span></div>
-    <div class="fort-item"><div class="fort-dot"></div><a href="https://www.charakter-koepfe.com/" target="_blank">Webinar: „Alleine bleiben“ von Charakterköpfe</a></div>
-    <div class="fort-item"><div class="fort-dot"></div><a href="https://www.raketenhunde.de/" target="_blank">Intensivcoaching Persönlichkeits- und Beziehungsanalyse bei Nina Jassmann & Charly Arzberger</a></div>
-    <div class="fort-item"><div class="fort-dot"></div><a href="https://www.raketenhunde.de/" target="_blank">Seminar Technik trifft Beziehung bei Nina Jassmann & Charly Arzberger</a></div>
-    <div class="fort-item"><div class="fort-dot"></div><a href="https://www.die-hunde-marke.de/" target="_blank">Mit Liebe in die Beziehung bei Stefanie Berteit von der Hundemarke</a></div>
-    <div class="fort-item"><div class="fort-dot"></div><a href="https://www.underdogs-seminare.de/" target="_blank">Kooperation & Verbindlichkeit bei Charly Arzberger und Nina Jassmann</a></div>
-    <div class="fort-item"><div class="fort-dot"></div><a href="https://www.lupieper.de/" target="_blank">Seminar: „Alle wollen Ruhe, aber niemand hält sie aus“ bei Nina Jassmann, Charly Arzberger und Lu Pieper</a></div>
-
+  <div class="fort-gruppen">
+    <details class="fort-gruppe" open>
+      <summary><h3>Ausbildung</h3></summary>
+      <ul>
+        <li><a href="https://www.ziemer-falke.de/" target="_blank" rel="noopener">Hundetrainer-Ausbildung Theorie bei Ziemer & Falke</a></li>
+        <li><a href="https://www.hundeschule-meinhund.de/" target="_blank" rel="noopener">Hundetrainer-Praxis bei Hundeschule Mein Hund</a></li>
+        <li><a href="https://www.martinruetter.com/ulm-neu-ulm/" target="_blank" rel="noopener">Hundetrainer-Praxis bei Martin Rütter Hundeschule Ulm</a></li>
+        <li><a href="https://www.binealff.de/" target="_blank" rel="noopener">Die Basis – Theorie und Praxis bei Bine Alff von Halb so wild</a></li>
+        <li><a href="https://www.charakter-koepfe.com/fortbildungen/" target="_blank" rel="noopener">Mehrere Coachings bei Charakterköpfe</a></li>
+        <li><a href="https://www.edogcation.ch/" target="_blank" rel="noopener">Mehrere Coachings bei Edogcation</a></li>
+      </ul>
+    </details>
+    <details class="fort-gruppe" open>
+      <summary><h3>Verhalten &amp; Kommunikation</h3></summary>
+      <ul>
+        <li><a href="https://hundeschule-vogt.de/" target="_blank" rel="noopener">Pubertät und Akzeptanz bei André Vogt</a></li>
+        <li><a href="https://www.hundeharmony.de/" target="_blank" rel="noopener">Gesten der gemeinsamen Kommunikation bei Hundeharmony</a></li>
+        <li><a href="https://www.hundeharmony.de/" target="_blank" rel="noopener">Bewusst:sein bei Hundeharmony</a></li>
+        <li><a href="https://www.charakter-koepfe.com/fortbildungen/" target="_blank" rel="noopener">Der häusliche Bereich bei Eva Grau von Charakterköpfe</a></li>
+        <li><a href="https://www.raketenhunde.de/" target="_blank" rel="noopener">Intensivcoaching Persönlichkeits- und Beziehungsanalyse bei Nina Jassmann & Charly Arzberger</a></li>
+        <li><a href="https://www.raketenhunde.de/" target="_blank" rel="noopener">Seminar Technik trifft Beziehung bei Nina Jassmann & Charly Arzberger</a></li>
+        <li><a href="https://www.die-hunde-marke.de/" target="_blank" rel="noopener">Mit Liebe in die Beziehung bei Stefanie Berteit von der Hundemarke</a></li>
+        <li><a href="https://www.underdogs-seminare.de/" target="_blank" rel="noopener">Kooperation & Verbindlichkeit bei Charly Arzberger und Nina Jassmann</a></li>
+        <li>Mit Abstand am Nächsten bei Charly Arzberger und Nina Jassmann</li>
+      </ul>
+    </details>
+    <details class="fort-gruppe" open>
+      <summary><h3>Angst &amp; Frust</h3></summary>
+      <ul>
+        <li><a href="https://www.arzberger-hundetraining.de/" target="_blank" rel="noopener">Angsthunde bei Bettina Neuner</a></li>
+        <li><a href="https://www.underdogs-seminare.de/" target="_blank" rel="noopener">Angst beim Hund bei Katja Schumacher</a></li>
+        <li>Frustrationstoleranz – starke Nerven, weniger Stress von Maren Grote</li>
+        <li><a href="https://www.charakter-koepfe.com/" target="_blank" rel="noopener">Webinar: „Alleine bleiben“ von Charakterköpfe</a></li>
+        <li><a href="https://www.lupieper.de/" target="_blank" rel="noopener">Seminar: „Alle wollen Ruhe, aber niemand hält sie aus“ bei Nina Jassmann, Charly Arzberger und Lu Pieper</a></li>
+      </ul>
+    </details>
+    <details class="fort-gruppe" open>
+      <summary><h3>Sozialkontakt &amp; Mehrhund</h3></summary>
+      <ul>
+        <li><a href="https://dogs-and-us.de/" target="_blank" rel="noopener">Sozialverhalten im Fokus mit Alexander Schillack</a></li>
+        <li><a href="https://www.charakter-koepfe.com/fortbildungen/" target="_blank" rel="noopener">Sozialkontaktstunden: Aufbau, Zusammenstellung und Moderation bei Eva Grau</a></li>
+        <li><a href="https://www.charakter-koepfe.com/fortbildungen/" target="_blank" rel="noopener">Workshop Mehrhundehaltung bei Eva Grau von Charakterköpfe</a></li>
+        <li><a href="https://www.charakter-koepfe.com/fortbildungen/" target="_blank" rel="noopener">Dabei sein, aber nicht dran sein bei Eva Grau von Charakterköpfe</a></li>
+        <li><a href="https://www.team-philosophie.de/" target="_blank" rel="noopener">Kind und Hund bei Jennifer Wiederstein</a></li>
+      </ul>
+    </details>
+    <details class="fort-gruppe" open>
+      <summary><h3>Beschäftigung &amp; Erste Hilfe</h3></summary>
+      <ul>
+        <li>Beschäftigungskurse: Canicross, Hoopers, Agility, Mantrailing, Crossdogging</li>
+        <li>Erste-Hilfe-Kurs für den Hund beim DRK Ulm</li>
+      </ul>
+    </details>
   </div>
 </section>
 
@@ -630,15 +661,40 @@
 </main>
 
 <!-- FOOTER -->
-<footer>
-  <div class="footer-brand">
-    <span>Adventure Dogs · Hundeschule Julia Doubrawa · Krumbach</span>
+<footer class="seitenfuss">
+  <div class="seitenfuss-marke">
+    <span class="seitenfuss-logo" data-einstein><img src="../assets/logo-144.webp" width="144" height="144" alt="" loading="lazy"></span>
+    <div>
+      <p class="seitenfuss-name">Adventure Dogs</p>
+      <p>Hundeschule Julia Doubrawa<br>Krumbach &amp; Umgebung</p>
+    </div>
   </div>
-  <div style="display:flex;gap:24px;flex-wrap:wrap">
-    <a href="../impressum/">Impressum</a>
-    <a href="../impressum/#datenschutz">Datenschutz</a>
-    <a href="../kontakt/">Kontakt</a>
-    <a href="../">Startseite</a>
+  <div>
+    <p class="seitenfuss-titel" id="fuss-kontakt">Meld dich</p>
+    <ul aria-labelledby="fuss-kontakt">
+      <li><a href="tel:+491632652070">0163 2652070</a></li>
+      <li><a href="https://wa.me/491632652070" target="_blank" rel="noopener">WhatsApp</a></li>
+      <li><a href="mailto:julia@adventuredogs.training">E-Mail</a></li>
+      <li><a href="https://www.instagram.com/adventuredogs.training" target="_blank" rel="noopener">Instagram</a></li>
+      <li><a href="https://whatsapp.com/channel/0029Vb6dtpM0LKZ9QcRCBj0V" target="_blank" rel="noopener">WhatsApp-Kanal</a></li>
+    </ul>
+  </div>
+  <div>
+    <p class="seitenfuss-titel" id="fuss-seiten">Seiten</p>
+    <ul aria-labelledby="fuss-seiten">
+      <li><a href="../angebot/">Angebot</a></li>
+      <li><a href="../ueber-mich/">Über mich</a></li>
+      <li><a href="../alltagstipps/">Alltagstipps</a></li>
+      <li><a href="../kontakt/">Kontakt &amp; Anfahrt</a></li>
+      <li><a href="../angebot/#termine">Termine buchen</a></li>
+    </ul>
+  </div>
+  <div>
+    <p class="seitenfuss-titel" id="fuss-recht">Rechtliches</p>
+    <ul aria-labelledby="fuss-recht">
+      <li><a href="../impressum/">Impressum</a></li>
+      <li><a href="../impressum/#datenschutz">Datenschutz</a></li>
+    </ul>
   </div>
 </footer>
 
@@ -666,5 +722,20 @@
     });
   }
 </script>
+<script>
+  // Fortbildungen: am Handy aufklappbar, sonst immer offen. Dort ist die Ueberschrift
+  // auch kein Schalter mehr, also nicht mit der Tabtaste erreichbar.
+  (function () {
+    const gruppen = [...document.querySelectorAll('.fort-gruppe')];
+    const schmal = window.matchMedia('(max-width: 720px)');
+    const stelle = () => gruppen.forEach((g, i) => {
+      g.open = !schmal.matches || i === 0;
+      g.querySelector('summary').tabIndex = schmal.matches ? 0 : -1;
+    });
+    schmal.addEventListener('change', stelle);
+    stelle();
+  })();
+</script>
+<script src="../assets/gemeinsam.js" defer></script>
 </body>
 </html>

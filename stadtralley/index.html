@@ -2,6 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
+<link rel="preload" as="style" href="../assets/gemeinsam.css">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Stadtralley – Audio 1 | Adventure Dogs</title>
 <meta name="description" content="Audio 1 zur Stadtralley der Hundeschule Adventure Dogs in Krumbach – direkt im Browser anhören, ohne App und ohne Anmeldung.">
@@ -186,15 +187,6 @@
     font-size: 12.5px; color: var(--text-lt); font-variant-numeric: tabular-nums;
   }
 
-  /* ── FOOTER ── */
-  footer {
-    background: var(--text); color: oklch(100% 0 0 / 0.55);
-    padding: 40px 7%; display: flex; justify-content: space-between;
-    align-items: center; flex-wrap: wrap; gap: 16px; font-size: 13px;
-  }
-  .footer-brand { display: flex; align-items: center; gap: 10px; color: var(--white); font-weight: 500; }
-  footer a { color: oklch(100% 0 0 / 0.45); text-decoration: none; transition: color 0.2s; }
-  footer a:hover { color: var(--accent); }
 
   /* ── HAMBURGER ── */
   .nav-hamburger {
@@ -243,10 +235,6 @@
     .audio-section { grid-template-columns: 1fr; gap: 36px; }
     .player { order: -1; }
   }
-  @media (max-width: 860px) {
-    .nav-hamburger { display: flex; }
-    .nav-links { display: none !important; }
-  }
   /* Kompakter Kopf: 104 px lassen der 80-px-Nav noch 24 px Luft, und mit
      dem knapperen Abstand zur Sektion liegt der Knopf komplett im ersten
      Bildschirm — auch auf einem 375 x 667 Geraet, wo Safari rund 560 px
@@ -255,7 +243,6 @@
     .audio-hero { padding: 104px 5% 40px; }
     .audio-hero p { margin-top: 12px; }
     .audio-section { padding: 32px 5% 56px; }
-    footer { padding: 40px 5%; }
     .player { padding: 24px 20px; gap: 18px; }
     .play-btn { width: 68px; height: 68px; }
     .play-btn svg { width: 24px; height: 24px; }
@@ -285,9 +272,8 @@
      unten schiebt (siehe oben und CLAUDE.md, "Die Fusszeile steht immer unten"). */
   main { flex: 1 1 auto; display: flex; flex-direction: column; }
 
-  /* Fusszeilen-Links: 17 px Schrift, mit Polster 29 px Antippflaeche. */
-  footer a { display: inline-block; padding: 6px 0; margin: -6px 0; }
 </style>
+<link href="../assets/gemeinsam.css" rel="stylesheet">
 </head>
 <body>
 <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
@@ -324,7 +310,7 @@
 <header class="audio-hero">
   <span class="section-label">Stadtralley</span>
   <h1>Audio 1</h1>
-  <p>Tippe auf den Knopf und hör dir die Aufnahme an. Es braucht keine App und keine Anmeldung — nur diese Seite.</p>
+  <p>Tippe auf den Knopf und hör dir die Aufnahme an. Es braucht keine App und keine Anmeldung – nur diese Seite.</p>
 </header>
 
 <!-- ABSPIELEN -->
@@ -333,7 +319,7 @@
   <div>
     <span class="section-label">Zum Anhören</span>
     <h2 class="section-title">Einmal tippen, und los geht es</h2>
-    <p class="section-sub">Die Aufnahme läuft direkt hier im Browser. Ruckelt es unterwegs, weil das Netz schwach ist, lade sie einmal herunter — danach spielt sie auch ohne Empfang.</p>
+    <p class="section-sub">Die Aufnahme läuft direkt hier im Browser. Ruckelt es unterwegs, weil das Netz schwach ist, lade sie einmal herunter – danach spielt sie auch ohne Empfang.</p>
     <div class="cta-row">
       <a class="btn-ghost" href="audio1.mp3" download>
         <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -369,15 +355,40 @@
 </main>
 
 <!-- FOOTER -->
-<footer>
-  <div class="footer-brand">
-    <span>Adventure Dogs · Hundeschule Julia Doubrawa · Krumbach</span>
+<footer class="seitenfuss">
+  <div class="seitenfuss-marke">
+    <span class="seitenfuss-logo" data-einstein><img src="../assets/logo-144.webp" width="144" height="144" alt="" loading="lazy"></span>
+    <div>
+      <p class="seitenfuss-name">Adventure Dogs</p>
+      <p>Hundeschule Julia Doubrawa<br>Krumbach &amp; Umgebung</p>
+    </div>
   </div>
-  <div style="display:flex;gap:24px;flex-wrap:wrap">
-    <a href="../impressum/">Impressum</a>
-    <a href="../impressum/#datenschutz">Datenschutz</a>
-    <a href="../kontakt/">Kontakt</a>
-    <a href="../">Startseite</a>
+  <div>
+    <p class="seitenfuss-titel" id="fuss-kontakt">Meld dich</p>
+    <ul aria-labelledby="fuss-kontakt">
+      <li><a href="tel:+491632652070">0163 2652070</a></li>
+      <li><a href="https://wa.me/491632652070" target="_blank" rel="noopener">WhatsApp</a></li>
+      <li><a href="mailto:julia@adventuredogs.training">E-Mail</a></li>
+      <li><a href="https://www.instagram.com/adventuredogs.training" target="_blank" rel="noopener">Instagram</a></li>
+      <li><a href="https://whatsapp.com/channel/0029Vb6dtpM0LKZ9QcRCBj0V" target="_blank" rel="noopener">WhatsApp-Kanal</a></li>
+    </ul>
+  </div>
+  <div>
+    <p class="seitenfuss-titel" id="fuss-seiten">Seiten</p>
+    <ul aria-labelledby="fuss-seiten">
+      <li><a href="../angebot/">Angebot</a></li>
+      <li><a href="../ueber-mich/">Über mich</a></li>
+      <li><a href="../alltagstipps/">Alltagstipps</a></li>
+      <li><a href="../kontakt/">Kontakt &amp; Anfahrt</a></li>
+      <li><a href="../angebot/#termine">Termine buchen</a></li>
+    </ul>
+  </div>
+  <div>
+    <p class="seitenfuss-titel" id="fuss-recht">Rechtliches</p>
+    <ul aria-labelledby="fuss-recht">
+      <li><a href="../impressum/">Impressum</a></li>
+      <li><a href="../impressum/#datenschutz">Datenschutz</a></li>
+    </ul>
   </div>
 </footer>
 
@@ -470,5 +481,6 @@
   })();
 </script>
 
+<script src="../assets/gemeinsam.js" defer></script>
 </body>
 </html>

@@ -2,9 +2,11 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
+<link rel="preload" as="style" href="../../assets/gemeinsam.css">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Tierphysiotherapie verstehen – Alltagstipps | Adventure Dogs</title>
-<link rel="preload" type="image/webp" as="image" href="../../assets/hero-tierphysiotherapie.webp" fetchpriority="high">
+<link rel="preload" type="image/webp" as="image" href="../../assets/hero-tierphysiotherapie.webp" media="(min-width: 601px) and (orientation: landscape), (min-width: 861px)" fetchpriority="high">
+<link rel="preload" type="image/webp" as="image" href="../../assets/hero-tierphysiotherapie-handy.webp" media="(max-width: 600px), (max-width: 860px) and (orientation: portrait)" fetchpriority="high">
 <meta name="description" content="Wann eine Tierphysiotherapie für deinen Hund sinnvoll ist und woran du erkennst, dass er Hilfe braucht. Empfehlungen aus Krumbach (Schwaben).">
 <script type="application/ld+json">
 {
@@ -103,6 +105,7 @@
 
   .hero { position: relative; min-height: 78vh; display: flex; align-items: flex-end; padding: 0 0 70px; overflow: hidden; }
   .hero-bg { position: absolute; inset: 0; background: url('../../assets/hero-tierphysiotherapie.webp') center 40% / cover no-repeat; }
+  @media (max-width: 600px), (max-width: 860px) and (orientation: portrait) { .hero-bg { background-image: url('../../assets/hero-tierphysiotherapie-handy.webp'); } }
   .hero-overlay { position: absolute; inset: 0; background: linear-gradient(to bottom, oklch(0% 0 0 / 0.25) 0%, oklch(0% 0 0 / 0.32) 30%, oklch(0% 0 0 / 0.64) 70%, oklch(0% 0 0 / 0.82) 100%); }
   .hero-content { position: relative; z-index: 2; padding: 0 7%; max-width: 980px; width: 100%; }
   .breadcrumb { display: inline-flex; align-items: center; gap: 10px; font-size: 12px; font-weight: 500; letter-spacing: 0.08em; color: oklch(100% 0 0 / 0.85); margin-bottom: 22px; text-transform: uppercase; text-shadow: 0 0 3px oklch(0% 0 0 / 0.8), 0 0 10px oklch(0% 0 0 / 0.7), 0 0 24px oklch(0% 0 0 / 0.6); }
@@ -128,7 +131,6 @@
   article > * + * { margin-top: 1.25em; }
   article h2 { font-family: 'Playfair Display', serif; font-size: clamp(24px, 2.8vw, 34px); font-weight: 700; color: var(--blue); line-height: 1.18; margin-top: 56px; margin-bottom: 16px; text-wrap: pretty; scroll-margin-top: 100px; position: relative; padding-left: 0; }
   article h2::before { content: ''; display: block; width: 36px; height: 3px; background: var(--accent); margin-bottom: 14px; }
-  article h2:first-of-type { margin-top: 0; }
   article p { color: var(--text-lt); }
   article p strong { color: var(--text); font-weight: 600; }
   article a { color: var(--accent-dk); text-decoration: underline; text-underline-offset: 3px; }
@@ -186,10 +188,6 @@
   .more-card-title { font-family: 'Playfair Display', serif; font-size: 19px; font-weight: 700; color: var(--blue); line-height: 1.22; margin-bottom: 8px; }
   .more-card-teaser { font-size: 14px; color: var(--text-lt); line-height: 1.6; font-weight: 300; }
 
-  footer { background: var(--text); color: oklch(100% 0 0 / 0.55); padding: 40px 7%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; font-size: 13px; }
-  .footer-brand { display: flex; align-items: center; gap: 10px; color: var(--white); font-weight: 500; }
-  footer a { color: oklch(100% 0 0 / 0.45); text-decoration: none; transition: color 0.2s; }
-  footer a:hover { color: var(--accent); }
 
   .nav-hamburger { display: none; flex-direction: column; justify-content: center; gap: 5px; width: 40px; height: 40px; background: none; border: none; cursor: pointer; padding: 4px; z-index: 110; }
   .nav-hamburger span { display: block; width: 24px; height: 2px; background: var(--white); border-radius: 2px; transition: transform 0.3s, opacity 0.3s, background 0.3s; }
@@ -208,10 +206,6 @@
     .article-wrap { grid-template-columns: 1fr; gap: 0; padding: 64px 7% 80px; }
     .toc { display: none; }
     .more-grid { grid-template-columns: repeat(2, 1fr); }
-  }
-  @media (max-width: 860px) {
-    .nav-hamburger { display: flex; }
-    .nav-links { display: none !important; }
   }
   @media (max-width: 620px) {
     .more-grid { grid-template-columns: 1fr; }
@@ -258,12 +252,11 @@
     html { scroll-behavior: auto; }
   }
 
-  /* Fusszeilen-Links: 17 px Schrift, mit Polster 29 px Antippflaeche. */
-  footer a { display: inline-block; padding: 6px 0; margin: -6px 0; }
 
   /* Antippflaechen von Brotkrume und "Alle Themen" auf ueber 24 px. */
   .breadcrumb a, .more-link { padding: 6px 0; margin: -6px 0; }
 </style>
+<link href="../../assets/gemeinsam.css" rel="stylesheet">
 </head>
 <body>
 <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
@@ -304,7 +297,7 @@
       <span class="crumb-current">Tierphysiotherapie</span>
     </p>
     <h1>Tierphysiotherapie macht <em>Sinn.</em></h1>
-    <p class="hero-lede">Nicht erst nach der OP — sondern vorher. Wie Tierphysiotherapie deinen Hund länger beweglich, schmerzfrei und gesund hält, und woran du erkennst, dass es Zeit für einen Termin ist.</p>
+    <p class="hero-lede">Nicht erst nach der OP – sondern vorher. Wie Tierphysiotherapie deinen Hund länger beweglich, schmerzfrei und gesund hält, und woran du erkennst, dass es Zeit für einen Termin ist.</p>
     <div class="hero-meta">
       <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 6 Min. Lesezeit</span>
       <span><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Veröffentlicht · Mai 2026</span>
@@ -326,24 +319,24 @@
 
   <article>
 
-    <p class="lede-paragraph">Tierphysiotherapie wird oft erst dann gerufen, wenn schon etwas passiert ist — nach der OP, bei akuter Lahmheit, im hohen Alter. Dabei liegt ihre größte Stärke woanders: <strong>im Vorher</strong>. Regelmäßige Checks, gezieltes Muskelaufbau-Training, das frühe Erkennen von Schiefhaltungen — das alles kann Beschwerden verhindern, bevor sie chronisch werden. Prävention ist die unspektakulärste, aber wirksamste Form der Tierphysiotherapie.</p>
+    <p class="lede-paragraph">Tierphysiotherapie wird oft erst dann gerufen, wenn schon etwas passiert ist – nach der OP, bei akuter Lahmheit, im hohen Alter. Dabei liegt ihre größte Stärke woanders: <strong>im Vorher</strong>. Regelmäßige Checks, gezieltes Muskelaufbau-Training, das frühe Erkennen von Schiefhaltungen – das alles kann Beschwerden verhindern, bevor sie chronisch werden. Prävention ist die unspektakulärste, aber wirksamste Form der Tierphysiotherapie.</p>
 
     <h2 id="was">Was ist Tierphysiotherapie?</h2>
-    <p>Tierphysiotherapie umfasst Behandlungen am Bewegungsapparat — Muskeln, Gelenke, Faszien, Bänder. Sie kommt zum Einsatz <strong>zur Prävention und Mobilitätserhaltung</strong>, vor und nach Operationen, bei chronischen Erkrankungen wie Arthrose oder HD, bei Verletzungen — und bei jedem Hund, dessen Bewegungsapparat einfach gesund bleiben soll.</p>
+    <p>Tierphysiotherapie umfasst Behandlungen am Bewegungsapparat – Muskeln, Gelenke, Faszien, Bänder. Sie kommt zum Einsatz <strong>zur Prävention und Mobilitätserhaltung</strong>, vor und nach Operationen, bei chronischen Erkrankungen wie Arthrose oder HD, bei Verletzungen – und bei jedem Hund, dessen Bewegungsapparat einfach gesund bleiben soll.</p>
     <p>Methoden reichen von Massage, passiven Bewegungsübungen und Wärmeanwendungen über Lymphdrainage bis hin zu Lasertherapie, Magnetfeld und Unterwasser-Laufband. Was passend ist, entscheidet die Therapeutin gemeinsam mit dir.</p>
 
     <h2 id="wann">Wann sie sinnvoll ist</h2>
     <ul>
-      <li><strong>Präventiv — bei jedem gesunden Hund.</strong> Ein jährlicher Check deckt Schieflagen, Verspannungen und Muskelungleichgewichte auf, lange bevor sie zu Schmerzen oder Lahmheit werden. Die günstigste Investition ins lange Hundeleben.</li>
+      <li><strong>Präventiv – bei jedem gesunden Hund.</strong> Ein jährlicher Check deckt Schieflagen, Verspannungen und Muskelungleichgewichte auf, lange bevor sie zu Schmerzen oder Lahmheit werden. Die günstigste Investition ins lange Hundeleben.</li>
       <li><strong>Bei Sport- und Aktivhunden.</strong> Regelmäßige Behandlung beugt Überlastung vor und verkürzt die Regeneration nach intensivem Training.</li>
-      <li><strong>Bei wachsenden Junghunden.</strong> In der Wachstumsphase entstehen oft Schiefhaltungen — früh erkannt sind sie meist leicht zu korrigieren.</li>
-      <li><strong>Bei Senior-Hunden.</strong> Bewegung erhalten, Muskelabbau verlangsamen, Schmerzen reduzieren — idealerweise beginnt das, bevor die ersten Probleme auftauchen.</li>
+      <li><strong>Bei wachsenden Junghunden.</strong> In der Wachstumsphase entstehen oft Schiefhaltungen – früh erkannt sind sie meist leicht zu korrigieren.</li>
+      <li><strong>Bei Senior-Hunden.</strong> Bewegung erhalten, Muskelabbau verlangsamen, Schmerzen reduzieren – idealerweise beginnt das, bevor die ersten Probleme auftauchen.</li>
       <li><strong>Bei Arthrose, HD, ED oder Spondylose.</strong> Chronische Themen profitieren stark von kontinuierlicher Therapie.</li>
-      <li><strong>Nach Operationen am Bewegungsapparat.</strong> Kreuzband, Patella, Bandscheibe — Reha entscheidet oft, wie gut der Hund wieder läuft.</li>
+      <li><strong>Nach Operationen am Bewegungsapparat.</strong> Kreuzband, Patella, Bandscheibe – Reha entscheidet oft, wie gut der Hund wieder läuft.</li>
       <li><strong>Bei Lahmheit ohne klaren Befund.</strong> Manchmal liegen die Ursachen in Verspannungen, die nur ein geschultes Auge findet.</li>
     </ul>
 
-    <p class="pullquote">Der beste Zeitpunkt für Tierphysiotherapie ist nicht, wenn dein Hund anfängt zu humpeln — sondern lange davor.</p>
+    <p class="pullquote">Der beste Zeitpunkt für Tierphysiotherapie ist nicht, wenn dein Hund anfängt zu humpeln – sondern lange davor.</p>
 
     <h2 id="anzeichen">Anzeichen, die du nicht ignorieren solltest</h2>
     <p>Hunde sind Meister im Verbergen von Schmerzen. Auf diese Signale solltest du achten:</p>
@@ -353,7 +346,7 @@
       <li><strong>Treppensteigen wird vermieden, ins Auto springen klappt nicht mehr</strong></li>
       <li><strong>Aggression oder Rückzug bei Berührung an bestimmten Stellen</strong></li>
       <li><strong>Häufiges Lecken an einem Gelenk oder einer Pfote</strong></li>
-      <li><strong>"Plötzlich anders" — schon das ist ein Hinweis</strong></li>
+      <li><strong>„Plötzlich anders“ – schon das ist ein Hinweis</strong></li>
     </ul>
 
     <div class="callout">
@@ -368,14 +361,14 @@
 
     <h2 id="ablauf">Was bei einer Behandlung passiert</h2>
     <p>Ein erster Termin dauert meist 60–90 Minuten. Die Therapeutin schaut sich deinen Hund <strong>im Stand und in der Bewegung</strong> an, tastet ab, fragt dich nach Vorgeschichte und Alltag. Erst dann wird behandelt.</p>
-    <p>Folge-Termine sind kürzer (30–60 Min) und bestehen meist aus einer Mischung aus passiven Techniken (Massage, Mobilisation) und aktiven Übungen, bei denen du mitmachst — denn ein Teil der Therapie findet zwischen den Terminen <strong>bei dir zuhause</strong> statt.</p>
+    <p>Folge-Termine sind kürzer (30–60 Min) und bestehen meist aus einer Mischung aus passiven Techniken (Massage, Mobilisation) und aktiven Übungen, bei denen du mitmachst – denn ein Teil der Therapie findet zwischen den Terminen <strong>bei dir zuhause</strong> statt.</p>
 
     <h2 id="zuhause">Was du selbst zuhause tun kannst</h2>
     <p>Auch ohne Diagnose und Therapeut: Es gibt Dinge, die dem Bewegungsapparat deines Hundes guttun.</p>
     <ul>
       <li><strong>Sanfte, regelmäßige Bewegung.</strong> Lieber täglich eine halbe Stunde als ein wilder Wochenend-Marathon.</li>
-      <li><strong>Abwechslung im Untergrund.</strong> Wiese, Wald, Sand — fördert Propriozeption und Muskulatur.</li>
-      <li><strong>Auf Sprünge achten.</strong> Vom Sofa, aus dem Auto, von der Mauer — bei jungen und alten Hunden lieber sichern.</li>
+      <li><strong>Abwechslung im Untergrund.</strong> Wiese, Wald, Sand – fördert Propriozeption und Muskulatur.</li>
+      <li><strong>Auf Sprünge achten.</strong> Vom Sofa, aus dem Auto, von der Mauer – bei jungen und alten Hunden lieber sichern.</li>
       <li><strong>Rutschige Böden vermeiden.</strong> Laminat ist Gift für Hundegelenke. Teppiche, Läufer, Anti-Rutsch-Pads helfen.</li>
       <li><strong>Gewicht im Blick.</strong> Jedes Kilo zu viel landet auf den Gelenken.</li>
     </ul>
@@ -383,7 +376,7 @@
 
     <div class="empfehlung-card">
       <div class="empfehlung-logo">
-        <img src="../../assets/lena-hillenbrand-logo.webp" width="336" height="336" alt="Deine Tierphysiotherapie — Lena Hillenbrand">
+        <img src="../../assets/lena-hillenbrand-logo.webp" width="336" height="336" alt="Deine Tierphysiotherapie – Lena Hillenbrand">
       </div>
       <div class="empfehlung-body">
         <p class="empfehlung-label">Meine Empfehlung</p>
@@ -422,7 +415,7 @@
       <div class="more-card-body">
         <p class="more-card-eyebrow">Die ersten Wochen</p>
         <h3 class="more-card-title">Welpenzeit gestalten</h3>
-        <p class="more-card-teaser">Schlaf, Stubenreinheit, Bindung — was dein Welpe jetzt wirklich braucht.</p>
+        <p class="more-card-teaser">Schlaf, Stubenreinheit, Bindung – was dein Welpe jetzt wirklich braucht.</p>
       </div>
     </a>
 
@@ -448,15 +441,40 @@
 
 </main>
 
-<footer>
-  <div class="footer-brand">
-    <span>Adventure Dogs · Hundeschule Julia Doubrawa · Krumbach</span>
+<footer class="seitenfuss">
+  <div class="seitenfuss-marke">
+    <span class="seitenfuss-logo" data-einstein><img src="../../assets/logo-144.webp" width="144" height="144" alt="" loading="lazy"></span>
+    <div>
+      <p class="seitenfuss-name">Adventure Dogs</p>
+      <p>Hundeschule Julia Doubrawa<br>Krumbach &amp; Umgebung</p>
+    </div>
   </div>
-  <div style="display:flex;gap:24px;flex-wrap:wrap">
-    <a href="../../impressum/">Impressum</a>
-    <a href="../../impressum/#datenschutz">Datenschutz</a>
-    <a href="../../kontakt/">Kontakt</a>
-    <a href="../../">Startseite</a>
+  <div>
+    <p class="seitenfuss-titel" id="fuss-kontakt">Meld dich</p>
+    <ul aria-labelledby="fuss-kontakt">
+      <li><a href="tel:+491632652070">0163 2652070</a></li>
+      <li><a href="https://wa.me/491632652070" target="_blank" rel="noopener">WhatsApp</a></li>
+      <li><a href="mailto:julia@adventuredogs.training">E-Mail</a></li>
+      <li><a href="https://www.instagram.com/adventuredogs.training" target="_blank" rel="noopener">Instagram</a></li>
+      <li><a href="https://whatsapp.com/channel/0029Vb6dtpM0LKZ9QcRCBj0V" target="_blank" rel="noopener">WhatsApp-Kanal</a></li>
+    </ul>
+  </div>
+  <div>
+    <p class="seitenfuss-titel" id="fuss-seiten">Seiten</p>
+    <ul aria-labelledby="fuss-seiten">
+      <li><a href="../../angebot/">Angebot</a></li>
+      <li><a href="../../ueber-mich/">Über mich</a></li>
+      <li><a href="../../alltagstipps/">Alltagstipps</a></li>
+      <li><a href="../../kontakt/">Kontakt &amp; Anfahrt</a></li>
+      <li><a href="../../angebot/#termine">Termine buchen</a></li>
+    </ul>
+  </div>
+  <div>
+    <p class="seitenfuss-titel" id="fuss-recht">Rechtliches</p>
+    <ul aria-labelledby="fuss-recht">
+      <li><a href="../../impressum/">Impressum</a></li>
+      <li><a href="../../impressum/#datenschutz">Datenschutz</a></li>
+    </ul>
   </div>
 </footer>
 
@@ -499,5 +517,6 @@
   }
 </script>
 
+<script src="../../assets/gemeinsam.js" defer></script>
 </body>
 </html>

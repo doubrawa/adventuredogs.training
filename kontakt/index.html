@@ -2,9 +2,11 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
+<link rel="preload" as="style" href="../assets/gemeinsam.css">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Kontakt – Adventure Dogs | Julia Doubrawa</title>
-<link rel="preload" type="image/webp" as="image" href="../assets/hero-kontakt.webp" fetchpriority="high">
+<link rel="preload" type="image/webp" as="image" href="../assets/hero-kontakt.webp" media="(min-width: 601px) and (orientation: landscape), (min-width: 861px)" fetchpriority="high">
+<link rel="preload" type="image/webp" as="image" href="../assets/hero-kontakt-handy.webp" media="(max-width: 600px), (max-width: 860px) and (orientation: portrait)" fetchpriority="high">
 <meta name="description" content="Kontakt zur Hundeschule Adventure Dogs in Krumbach – Telefon, E-Mail, WhatsApp, Kontaktformular und FAQ. Schreib Julia Doubrawa direkt.">
 <script type="application/ld+json">
 {
@@ -16,7 +18,7 @@
       "name": "Wo findet das Training statt?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Das Training findet im Krumbacher Raum oder im Alltag statt — also dort, wo du und dein Hund wirklich unterwegs seid. Oder, je nach Anliegen, direkt bei euch zuhause in Krumbach, Ichenhausen, Thannhausen, Kirchheim und Babenhausen."
+        "text": "Das Training findet im Krumbacher Raum oder im Alltag statt – also dort, wo du und dein Hund wirklich unterwegs seid. Oder, je nach Anliegen, direkt bei euch zuhause in Krumbach, Ichenhausen, Thannhausen, Kirchheim und Babenhausen."
       }
     },
     {
@@ -56,7 +58,7 @@
       "name": "Was kostet das Training?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Alle Preise findest du transparent im Buchungsportal — je nachdem, welches Format du buchst (Welpenkurs, Einzelstunde, Workshop oder Event), siehst du den passenden Preis direkt bei der Buchung."
+        "text": "Alle Preise findest du transparent im Buchungsportal – je nachdem, welches Format du buchst (Welpenkurs, Einzelstunde, Workshop oder Event), siehst du den passenden Preis direkt bei der Buchung."
       }
     },
     {
@@ -64,7 +66,7 @@
       "name": "Mit welcher Methode arbeitest du?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Mein Training setzt an der Basis an: bei euch zuhause und in eurer Beziehung zueinander. Klare Regeln, Grenzen und Konsequenz geben deinem Hund Orientierung — er soll wissen, dass er sich auf dich und deine Entscheidungen verlassen kann. Eine zentrale Frage dabei: Wer übernimmt im Team wofür Verantwortung? Methodisch arbeite ich mit allen vier Quadranten der Lerntheorie — erwünschtes Verhalten wird verstärkt, unerwünschtes gehemmt. Mein Ziel ist faires Training, das dich im Alltag selbst handlungsfähig macht. So profitiert ihr nachhaltig, weit über unsere gemeinsamen Stunden hinaus."
+        "text": "Mein Training setzt an der Basis an: bei euch zuhause und in eurer Beziehung zueinander. Klare Regeln, Grenzen und Konsequenz geben deinem Hund Orientierung – er soll wissen, dass er sich auf dich und deine Entscheidungen verlassen kann. Eine zentrale Frage dabei: Wer übernimmt im Team wofür Verantwortung? Methodisch arbeite ich mit allen vier Quadranten der Lerntheorie – erwünschtes Verhalten wird verstärkt, unerwünschtes gehemmt. Mein Ziel ist faires Training, das dich im Alltag selbst handlungsfähig macht. So profitiert ihr nachhaltig, weit über unsere gemeinsamen Stunden hinaus."
       }
     },
     {
@@ -72,7 +74,7 @@
       "name": "Ab welchem Alter kann ich mit meinem Welpen kommen?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Sobald euer Welpe bei euch eingezogen ist — meist ab der 8. bis 10. Lebenswoche. Je früher ihr startet, desto entspannter wird die Prägephase. Wenn ihr noch vor der Anschaffung steht, könnt ihr auch schon vorher eine Beratung buchen — so seid ihr von Anfang an optimal vorbereitet."
+        "text": "Sobald euer Welpe bei euch eingezogen ist – meist ab der 8. bis 10. Lebenswoche. Je früher ihr startet, desto entspannter wird die Prägephase. Wenn ihr noch vor der Anschaffung steht, könnt ihr auch schon vorher eine Beratung buchen – so seid ihr von Anfang an optimal vorbereitet."
       }
     },
     {
@@ -80,7 +82,7 @@
       "name": "Hilfst du auch bei Verhaltensproblemen wie Leinenpöbeln oder Jagdverhalten?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Ja — Leinenführigkeit, Jagdkontrolle, Pöbeln an der Leine, Unsicherheit oder Aggression gehören zum Kern meiner Arbeit. Wir schauen zuerst, woher das Verhalten kommt, und arbeiten dann in kleinen Schritten daran. Für solche Themen ist meist Einzeltraining sinnvoll."
+        "text": "Ja – Leinenführigkeit, Jagdkontrolle, Pöbeln an der Leine, Unsicherheit oder Aggression gehören zum Kern meiner Arbeit. Wir schauen zuerst, woher das Verhalten kommt, und arbeiten dann in kleinen Schritten daran. Für solche Themen ist meist Einzeltraining sinnvoll."
       }
     },
     {
@@ -178,6 +180,7 @@
     position: absolute; inset: 0;
     background: url('../assets/hero-kontakt.webp') center 30% / cover no-repeat;
   }
+  @media (max-width: 600px), (max-width: 860px) and (orientation: portrait) { .hero-bg { background-image: url('../assets/hero-kontakt-handy.webp'); } }
   .hero-overlay {
     position: absolute; inset: 0;
     background: linear-gradient(to bottom,
@@ -244,7 +247,7 @@
   }
   .contact-card-icon svg { width: 20px; height: 20px; stroke: var(--white); fill: none; }
   .contact-card-label { font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-lt); margin-bottom: 3px; }
-  .contact-card-value { font-size: 15px; font-weight: 600; color: var(--blue); }
+  .contact-card-value { font-size: 15px; font-weight: 600; color: var(--blue); overflow-wrap: anywhere; }
 
   /* ── INFOMAPPE DOWNLOAD ── */
   .info-download {
@@ -347,6 +350,8 @@
   }
 
   /* success state */
+  .form-card { scroll-margin-top: 96px; }   /* Platz fuers feste Menue bei #schreiben */
+  .form-success:focus { outline: none; }
   .form-success {
     display: none; text-align: center; padding: 32px 0;
   }
@@ -461,25 +466,14 @@
   }
   .faq-item.open .faq-answer { max-height: 800px; visibility: visible; transition: max-height 0.35s ease, visibility 0s; }
 
-  /* ── FOOTER ── */
-  footer {
-    background: var(--text); color: oklch(100% 0 0 / 0.55);
-    padding: 40px 7%; display: flex; justify-content: space-between;
-    align-items: center; flex-wrap: wrap; gap: 16px; font-size: 13px;
-  }
-  .footer-brand { display: flex; align-items: center; gap: 10px; color: var(--white); font-weight: 500; }
-  footer a { color: oklch(100% 0 0 / 0.45); text-decoration: none; transition: color 0.2s; }
-  footer a:hover { color: var(--accent); }
 
   /* ── RESPONSIVE ── */
   @media (max-width: 860px) {
-    .contact-section { grid-template-columns: 1fr; gap: 48px; }
-    .form-row { grid-template-columns: 1fr; }
+    .contact-section { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+    .form-row { grid-template-columns: 1fr; gap: 0; }
     .form-card { padding: 28px 22px; }
   }
   @media (max-width: 720px) {
-    .hero { height: 78vh; min-height: 520px; padding-bottom: 50px; }
-    .hero-bg { background-position: center center; }
   }
 
   /* ── HAMBURGER ── */
@@ -516,10 +510,6 @@
     margin-top: 8px; background: var(--blue); color: var(--white) !important;
     padding: 13px 20px; border-radius: 40px; font-weight: 600 !important;
     text-align: center; border-bottom: none !important;
-  }
-  @media (max-width: 860px) {
-    .nav-hamburger { display: flex; }
-    .nav-links { display: none !important; }
   }
 
 /* fuenfter Nav-Eintrag: mittlere Breiten */
@@ -572,8 +562,6 @@
     .form-group input, .form-group textarea { font-size: 16px; }
   }
 
-  /* Fusszeilen-Links: 17 px Schrift, mit Polster 29 px Antippflaeche. */
-  footer a { display: inline-block; padding: 6px 0; margin: -6px 0; }
 
   /* FAQ ohne Deckel: bis 1100 px bleibt die eine Spalte, darueber fuellen zwei
      und ab 2200 px drei Spalten die Sektion. Vorher standen 760 px links und
@@ -591,6 +579,7 @@
     .faq-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
 </style>
+<link href="../assets/gemeinsam.css" rel="stylesheet">
 </head>
 <body>
 <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
@@ -716,7 +705,7 @@
 
   <!-- RIGHT: Form -->
   <div class="contact-form-wrap">
-    <div class="form-card">
+    <div class="form-card" id="schreiben">
       <h2 class="form-title">Ich freu mich auf deine Nachricht</h2>
       <p class="form-subtitle">Schreib mir, was dich beschäftigt. Das Erstgespräch ist kostenlos und unverbindlich – wir telefonieren kurz und schauen, was zu euch passt. Ich versuche, innerhalb von 1–2 Werktagen zu antworten; am schnellsten erreichst du mich per WhatsApp.</p>
 
@@ -741,6 +730,10 @@
           </div>
         </div>
         <div class="form-group">
+          <label for="phone">Telefon (freiwillig, falls ich dich anrufen soll)</label>
+          <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="0170 1234567">
+        </div>
+        <div class="form-group">
           <label for="message">Deine Nachricht *</label>
           <textarea id="message" name="message" placeholder="Erzähl mir von dir und deinem Hund…" required></textarea>
         </div>
@@ -763,7 +756,7 @@
         <p class="form-privacy">* Pflichtfelder. Deine Daten werden ausschließlich zur Bearbeitung deiner Anfrage verwendet.</p>
       </form>
 
-      <div class="form-success" id="formSuccess">
+      <div class="form-success" id="formSuccess" role="status" tabindex="-1">
         <div class="form-success-icon">
           <svg viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="20 6 9 17 4 12"/>
@@ -782,12 +775,12 @@
   <div class="anfahrt-head">
     <span class="section-label">Anfahrt &amp; Parken</span>
     <h2 class="section-title">Trainingsplatz</h2>
-    <p>Unser Hundeplatz liegt <strong>hinter dem Krankenhaus in der Nassauer Straße</strong>. Parken kannst du bequem am <strong>Parkplatz des Kreislehrgartens</strong> (Mindelheimer Straße) — von dort sind es nur etwa 2 Minuten zu Fuß durch den Garten zum Platz.</p>
+    <p>Unser Hundeplatz liegt <strong>hinter dem Krankenhaus in der Nassauer Straße</strong>. Parken kannst du bequem am <strong>Parkplatz des Kreislehrgartens</strong> (Mindelheimer Straße) – von dort sind es nur etwa 2 Minuten zu Fuß durch die Krankenhausanlage zum Platz.</p>
   </div>
 
   <div class="anfahrt-block">
     <div class="anfahrt-map">
-      <img src="../assets/anfahrt.gif" width="800" height="565" alt="Anfahrtsskizze zum Adventure Dogs Hundeplatz Krumbach – Parkplatz am Kreislehrgarten, Fußweg zum Trainingsplatz" loading="lazy">
+      <img src="../assets/anfahrt.webp" width="800" height="565" alt="Anfahrtsskizze zum Adventure Dogs Hundeplatz Krumbach – Parkplatz am Kreislehrgarten, Fußweg zum Trainingsplatz" loading="lazy">
     </div>
 
     <div class="anfahrt-info">
@@ -829,7 +822,7 @@
           Wo findet das Training statt?
           <svg viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
         </button>
-        <div class="faq-answer"><p>Das Training findet im Krumbacher Raum oder im Alltag statt — also dort, wo du und dein Hund wirklich unterwegs seid. Oder, je nach Anliegen, direkt bei euch zuhause in Krumbach, Ichenhausen, Thannhausen, Kirchheim und Babenhausen.</p></div>
+        <div class="faq-answer"><p>Das Training findet im Krumbacher Raum oder im Alltag statt – also dort, wo du und dein Hund wirklich unterwegs seid. Oder, je nach Anliegen, direkt bei euch zuhause in Krumbach, Ichenhausen, Thannhausen, Kirchheim und Babenhausen.</p></div>
       </div>
       <div class="faq-item">
         <button class="faq-question" aria-expanded="false">
@@ -864,28 +857,28 @@
           Was kostet das Training?
           <svg viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
         </button>
-        <div class="faq-answer"><p>Alle Preise findest du transparent im <a href="https://adventuredogs.123hundeschule.de/">Buchungsportal</a> — je nachdem, welches Format du buchst (Welpenkurs, Einzelstunde, Workshop oder Event), siehst du den passenden Preis direkt bei der Buchung.</p></div>
+        <div class="faq-answer"><p>Alle Preise findest du transparent im <a href="https://adventuredogs.123hundeschule.de/">Buchungsportal</a> – je nachdem, welches Format du buchst (Welpenkurs, Einzelstunde, Workshop oder Event), siehst du den passenden Preis direkt bei der Buchung.</p></div>
       </div>
       <div class="faq-item">
         <button class="faq-question" aria-expanded="false">
           Mit welcher Methode arbeitest du?
           <svg viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
         </button>
-        <div class="faq-answer"><p>Mein Training setzt an der Basis an: bei euch zuhause und in eurer Beziehung zueinander. Klare Regeln, Grenzen und Konsequenz geben deinem Hund Orientierung — er soll wissen, dass er sich auf dich und deine Entscheidungen verlassen kann. Eine zentrale Frage dabei: Wer übernimmt im Team wofür Verantwortung?</p><p>Methodisch arbeite ich mit allen vier Quadranten der Lerntheorie — erwünschtes Verhalten wird verstärkt, unerwünschtes gehemmt. Mein Ziel ist faires Training, das dich im Alltag selbst handlungsfähig macht. So profitiert ihr nachhaltig, weit über unsere gemeinsamen Stunden hinaus.</p></div>
+        <div class="faq-answer"><p>Mein Training setzt an der Basis an: bei euch zuhause und in eurer Beziehung zueinander. Klare Regeln, Grenzen und Konsequenz geben deinem Hund Orientierung – er soll wissen, dass er sich auf dich und deine Entscheidungen verlassen kann. Eine zentrale Frage dabei: Wer übernimmt im Team wofür Verantwortung?</p><p>Methodisch arbeite ich mit allen vier Quadranten der Lerntheorie – erwünschtes Verhalten wird verstärkt, unerwünschtes gehemmt. Mein Ziel ist faires Training, das dich im Alltag selbst handlungsfähig macht. So profitiert ihr nachhaltig, weit über unsere gemeinsamen Stunden hinaus.</p></div>
       </div>
       <div class="faq-item">
         <button class="faq-question" aria-expanded="false">
           Ab welchem Alter kann ich mit meinem Welpen kommen?
           <svg viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
         </button>
-        <div class="faq-answer"><p>Sobald euer Welpe bei euch eingezogen ist — meist ab der 8. bis 10. Lebenswoche. Je früher ihr startet, desto entspannter wird die Prägephase. Wenn ihr noch vor der Anschaffung steht, könnt ihr auch schon vorher eine Beratung buchen — so seid ihr von Anfang an optimal vorbereitet.</p></div>
+        <div class="faq-answer"><p>Sobald euer Welpe bei euch eingezogen ist – meist ab der 8. bis 10. Lebenswoche. Je früher ihr startet, desto entspannter wird die Prägephase. Wenn ihr noch vor der Anschaffung steht, könnt ihr auch schon vorher eine Beratung buchen – so seid ihr von Anfang an optimal vorbereitet.</p></div>
       </div>
       <div class="faq-item">
         <button class="faq-question" aria-expanded="false">
           Hilfst du auch bei Verhaltensproblemen wie Leinenpöbeln oder Jagdverhalten?
           <svg viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
         </button>
-        <div class="faq-answer"><p>Ja — Leinenführigkeit, Jagdkontrolle, Pöbeln an der Leine, Unsicherheit oder Aggression gehören zum Kern meiner Arbeit. Wir schauen zuerst, woher das Verhalten kommt, und arbeiten dann in kleinen Schritten daran. Für solche Themen ist meist Einzeltraining sinnvoll.</p></div>
+        <div class="faq-answer"><p>Ja – Leinenführigkeit, Jagdkontrolle, Pöbeln an der Leine, Unsicherheit oder Aggression gehören zum Kern meiner Arbeit. Wir schauen zuerst, woher das Verhalten kommt, und arbeiten dann in kleinen Schritten daran. Für solche Themen ist meist Einzeltraining sinnvoll.</p></div>
       </div>
       <div class="faq-item">
         <button class="faq-question" aria-expanded="false">
@@ -901,15 +894,40 @@
 </main>
 
 <!-- FOOTER -->
-<footer>
-  <div class="footer-brand">
-    <span>Adventure Dogs · Hundeschule Julia Doubrawa · Krumbach</span>
+<footer class="seitenfuss">
+  <div class="seitenfuss-marke">
+    <span class="seitenfuss-logo" data-einstein><img src="../assets/logo-144.webp" width="144" height="144" alt="" loading="lazy"></span>
+    <div>
+      <p class="seitenfuss-name">Adventure Dogs</p>
+      <p>Hundeschule Julia Doubrawa<br>Krumbach &amp; Umgebung</p>
+    </div>
   </div>
-  <div style="display:flex;gap:24px;flex-wrap:wrap">
-    <a href="../impressum/">Impressum</a>
-    <a href="../impressum/#datenschutz">Datenschutz</a>
-    <a href="../kontakt/">Kontakt</a>
-    <a href="../">Startseite</a>
+  <div>
+    <p class="seitenfuss-titel" id="fuss-kontakt">Meld dich</p>
+    <ul aria-labelledby="fuss-kontakt">
+      <li><a href="tel:+491632652070">0163 2652070</a></li>
+      <li><a href="https://wa.me/491632652070" target="_blank" rel="noopener">WhatsApp</a></li>
+      <li><a href="mailto:julia@adventuredogs.training">E-Mail</a></li>
+      <li><a href="https://www.instagram.com/adventuredogs.training" target="_blank" rel="noopener">Instagram</a></li>
+      <li><a href="https://whatsapp.com/channel/0029Vb6dtpM0LKZ9QcRCBj0V" target="_blank" rel="noopener">WhatsApp-Kanal</a></li>
+    </ul>
+  </div>
+  <div>
+    <p class="seitenfuss-titel" id="fuss-seiten">Seiten</p>
+    <ul aria-labelledby="fuss-seiten">
+      <li><a href="../angebot/">Angebot</a></li>
+      <li><a href="../ueber-mich/">Über mich</a></li>
+      <li><a href="../alltagstipps/">Alltagstipps</a></li>
+      <li><a href="../kontakt/">Kontakt &amp; Anfahrt</a></li>
+      <li><a href="../angebot/#termine">Termine buchen</a></li>
+    </ul>
+  </div>
+  <div>
+    <p class="seitenfuss-titel" id="fuss-recht">Rechtliches</p>
+    <ul aria-labelledby="fuss-recht">
+      <li><a href="../impressum/">Impressum</a></li>
+      <li><a href="../impressum/#datenschutz">Datenschutz</a></li>
+    </ul>
   </div>
 </footer>
 
@@ -930,6 +948,14 @@
       if (!isOpen) { item.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); }
     });
   });
+
+  // Von "Sag mir Bescheid" auf /angebot/: Die Nachricht steht schon da. Der Wert
+  // landet nur als Text im Feld, erlaubt sind Buchstaben, Ziffern und Leerzeichen.
+  const interesse = new URLSearchParams(window.location.search).get('interesse') || '';
+  if (/^[a-zäöüß0-9 -]{3,60}$/i.test(interesse)) {
+    document.getElementById('message').value =
+      'Hallo Julia, ich interessiere mich für ' + interesse + '. Sag mir gern Bescheid, wenn es einen Termin gibt.';
+  }
 
   // Form submit via Formspree
   const contactForm = document.getElementById('contactForm');
@@ -972,7 +998,12 @@
 
         if (response.ok) {
           form.style.display = 'none';
-          document.getElementById('formSuccess').style.display = 'block';
+          // Fokus auf die Bestaetigung: Sie wird vorgelesen und kommt am Handy ins Bild,
+          // statt dass mit dem Formular auch der Fokus verschwindet.
+          const erfolg = document.getElementById('formSuccess');
+          erfolg.style.display = 'block';
+          erfolg.focus({ preventScroll: true });
+          erfolg.scrollIntoView({ block: 'center' });
         } else {
           submitBtn.disabled = false;
           submitBtn.innerHTML = 'Nachricht senden <svg viewBox="0 0 24 24" width="16" height="16" stroke="white" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>';
@@ -1004,5 +1035,6 @@
     });
   }
 </script>
+<script src="../assets/gemeinsam.js" defer></script>
 </body>
 </html>

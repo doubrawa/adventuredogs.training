@@ -40,7 +40,7 @@ Vergleichen und keine Skripte, die einen Export ins Repo überführen.
 ```
 .                            Repo-Root = Site-Root (was unter / serviert wird)
 ├── index.html               Landing Page
-├── angebot/index.html       Angebot (mit Filter via ?cat=…)
+├── angebot/index.html       Angebot (Filter über #erziehung, #problem …) und alle Termine
 ├── ueber-mich/index.html    Julias Geschichte + Fortbildungen
 ├── alltagstipps/index.html  Hub, dazu 8 Artikel in Unterordnern
 ├── kontakt/index.html       Kontakt + FAQ + Formspree-Formular
@@ -52,16 +52,23 @@ Vergleichen und keine Skripte, die einen Export ins Repo überführen.
 ├── assets/
 │   ├── *.webp               alles, was im Browser gerendert wird — volle Auflösung
 │   ├── hero-*.jpg           dieselben Heroes als JPEG, 1200 px — nur für og:image
+│   ├── hero-*-handy.webp    Ausschnitte der Heroes für Handy und Tablet hochkant
+│   ├── gemeinsam.css        was auf jeder Seite gleich ist: Menü-Umschaltung, Kopfbild am Handy, Terminzeilen, Fußzeile
+│   ├── gemeinsam.js         dazu das Verhalten: Menü, vergangene Termine ausblenden, Einstein
+│   ├── einstein.js          Einstein bellt (Fußzeile und 404), wuff.wav ist der Ton dazu
 │   ├── logo-144.webp        Nav-Logo (46 px bei bis zu 3× Pixeldichte)
 │   ├── favicon-32/64.png    Tab-Icon, apple-touch-icon.png fürs Homescreen
 │   ├── logo.png             360 px — publisher.logo im JSON-LD, Druckvorlage
 │   ├── logo.svg             Vektorvorlage, wird nicht ausgeliefert
+│   ├── logo-560.webp        großes Logo auf der 404-Seite
 │   ├── fonts.css            @font-face-Deklarationen (selbst gehostet)
 │   └── fonts/*.woff2        DM Sans + Playfair Display, drei variable Fonts
 │
 ├── tools/                   Hilfsskripte (siehe unten)
 │   ├── pages.tsv            die Seitenliste — einzige Quelle für beide Sitemaps
 │   └── hooks/pre-commit     erzeugt die Sitemaps neu und prüft die Seite
+│
+├── .github/workflows/       termine.yml holt alle drei Tage die Termine
 │
 ├── CNAME                    "adventuredogs.training" — von GitHub auto-verwaltet
 ├── .nojekyll                Schaltet den Jekyll-Build aus (wir liefern fertiges HTML)
@@ -207,6 +214,37 @@ erzwingt alles.
 Löste am 08.09.2026 `generate-thumbs.ps1` ab: System.Drawing, das die
 PowerShell-Fassung benutzte, kann kein WebP schreiben.
 
+### `generate-handy-heroes.py`
+Schneidet aus den Kopfbildern die Fassungen fürs Handy (`hero-<name>-handy.webp`,
+1080 px). Dort und auf hochkant gehaltenen Tablets steht das Foto über dem Text
+statt dahinter, und dafür braucht es einen eigenen Ausschnitt: Im breiten Bild wären Julia oder Einstein angeschnitten.
+Der Ausschnitt je Bild steht oben im Skript. Neues Kopfbild? Dort eintragen, laufen
+lassen, und in der Seite die Zeilen von einer Nachbarseite übernehmen (`preload` für
+beide Fassungen, `.hero-bg` in der Media Query).
+
+### `termine-holen.py`
+Liest die Termine aus dem Buchungsportal (123hundeschule) und schreibt sie als
+gewöhnliches HTML in `angebot/index.html` (nächster Termin je Karte, ganze Liste) und
+`index.html` („Als Nächstes“). Geändert wird **nur**, was zwischen
+`<!-- TERMINE:name -->` und `<!-- /TERMINE:name -->` steht. Von Hand Geändertes
+überlebt dort den nächsten Lauf nicht.
+
+Alle drei Tage läuft es von selbst (`.github/workflows/termine.yml`), von Hand geht es
+auf GitHub unter „Actions“ → „Termine aktualisieren“ → „Run workflow“ oder lokal:
+
+```bash
+py tools/termine-holen.py --zeigen   # nur ansehen
+py tools/termine-holen.py            # in die Seiten schreiben
+```
+
+- Sieht das Portal anders aus als erwartet, bricht das Skript ab, **bevor** es etwas
+  schreibt. Der Lauf auf GitHub wird rot, und es kommt eine Mail.
+- Welche Karte welche Kurse zeigt, steht oben im Skript unter `KARTEN`. Ohne Termin
+  zeigt die Karte „Sag mir Bescheid“.
+- Reisen („Trail & Train“, „Adventure Days“) erscheinen absichtlich nur in der Liste.
+- Preise kommen nicht auf die Website, die stehen nur im Portal.
+- Was zwischen zwei Läufen vorbeigeht, blendet `gemeinsam.js` aus.
+
 ### `crop-hero.ps1` / `resize-png.ps1` (PowerShell)
 Einzelbild-Helfer. `crop-hero.ps1` beschneidet ein JPEG auf ein Seitenverhältnis und
 skaliert es; `resize-png.ps1` verkleinert PNGs unter Erhalt des Alphakanals
@@ -245,7 +283,9 @@ Danach:
 5. `git commit` — der Hook erzeugt beide Sitemaps neu (waren sie nicht aktuell,
    nimmt er sie mit in den Commit) und lässt `check-site.py` laufen.
    Bricht er ab, sagt er warum. Im Notfall: `git commit --no-verify`.
-6. `git push` — GitHub Pages veröffentlicht in ein bis drei Minuten.
+6. `git pull --rebase`, dann `git push` — GitHub Pages veröffentlicht in ein bis drei
+   Minuten. Das `pull` ist nötig, weil der Terminlauf alle drei Tage selbst nach `main`
+   schreibt.
 
 Ohne Hook (oder zur Kontrolle zwischendurch) sind es dieselben drei Aufrufe von Hand:
 
@@ -306,7 +346,7 @@ Bei Form-ID-Wechsel: im `action`-Attribut beider Seiten ändern.
 
 - `robots.txt` erlaubt alles, verweist auf beide Sitemaps.
 - `sitemap.xml` listet 14 URLs mit Prioritäten, `sitemap-images.xml` 13 Bildeinträge.
-- LocalBusiness-JSON-LD auf der Landing → Geo + Telefon + E-Mail + Service-Area
+- LocalBusiness-JSON-LD auf der Landing → Telefon + E-Mail + Service-Area
   (Krumbach, Landkreis Günzburg, Schwaben/Bayern).
 - Bei Inhalts-Updates: in Google Search Console URL-Inspection → „Indexierung
   beantragen" pusht das Update zu Google.
@@ -322,6 +362,7 @@ Bei Form-ID-Wechsel: im `action`-Attribut beider Seiten ändern.
 | Bild fehlt oder ist riesig | Liegt es in `assets/`? Ist der Pfad relativ korrekt (Unterseiten brauchen `../assets/…`)? Danach `resize-assets.ps1`. |
 | Sitemap-Datum stimmt nicht | `bash tools/generate-sitemap.sh` — es leitet `lastmod` aus git ab, bei Artikeln aus `dateModified` der Seite. |
 | Form-Mails kommen nicht an | Erste Formspree-Verifizierungs-Mail evtl. übersehen → Formspree-Dashboard prüfen. |
+| Termine auf der Seite sind veraltet | Unter den Terminen steht der Stand. Auf GitHub unter „Actions“ → „Termine aktualisieren“ nachsehen: Ist der letzte Lauf rot, steht die Ursache im Protokoll. |
 | Google indexiert eine Seite nicht | URL-Inspection in Search Console → „Live test" + „Indexierung beantragen". Kann 1-3 Tage dauern. |
 
 ---

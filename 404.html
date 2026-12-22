@@ -2,6 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
+<link rel="preload" as="style" href="/assets/gemeinsam.css">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Seite nicht gefunden – Adventure Dogs</title>
 <meta name="robots" content="noindex">
@@ -17,6 +18,7 @@
     --blue-mid: oklch(45% 0.09 225);
     --blue-dk:  oklch(26% 0.06 240);
     --cream:    oklch(97% 0.01 80);
+    --text:     oklch(22% 0.02 60);
     --accent:   oklch(62% 0.12 185);
     /* --accent traegt Flaechen, Symbole und Linien. Als Schrift- oder
        Knopffarbe reicht es nicht: 3,4 : 1 gegen Weiss, 2,7 : 1 auf --cream2.
@@ -110,14 +112,13 @@
     font-size: clamp(96px, 19vw, 200px); color: var(--white);
     text-shadow: 0 8px 40px oklch(0% 0 0 / 0.35);
   }
-  .big404 .paw0 {
-    width: clamp(82px, 16vw, 168px); height: clamp(82px, 16vw, 168px);
-    flex-shrink: 0; animation: pawBob 3.2s ease-in-out infinite;
-    position: relative; top: clamp(10px, 2vw, 24px);
+  /* Die Null ist das Logo: Einstein dreht den Kopf zu dir und bellt (einstein.js). */
+  .big404 .null {
+    position: relative; flex-shrink: 0; top: clamp(4px, 0.8vw, 10px);
+    width: clamp(112px, 24vw, 240px); height: clamp(112px, 24vw, 240px); font-size: 16px; text-shadow: none;
   }
-  .big404 .paw0 svg { width: 100%; height: 100%; fill: var(--accent); filter: drop-shadow(0 8px 26px oklch(0% 0 0 / 0.4)); }
-  @keyframes pawBob { 0%, 100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-10px) rotate(4deg); } }
-  @media (prefers-reduced-motion: reduce) { .big404 .paw0 { animation: none; } }
+  .big404 .null img { display: block; width: 100%; height: 100%; border-radius: 50%; box-shadow: 0 10px 34px oklch(0% 0 0 / 0.35); }
+  .big404 .null .einstein-wuff { left: 86%; bottom: 88%; font-size: clamp(16px, 2.4vw, 24px); color: var(--blue); text-shadow: none; }
 
   h1 {
     font-family: 'Playfair Display', serif; font-weight: 700;
@@ -152,23 +153,10 @@
     margin-top: 30px; font-size: 13.5px; color: oklch(100% 0 0 / 0.6);
     display: inline-flex; flex-wrap: wrap; gap: 6px 18px; justify-content: center;
   }
-  .quick a { color: oklch(90% 0.06 185); text-decoration: none; font-weight: 500; }
+  .quick a { color: oklch(90% 0.06 185); text-decoration: none; font-weight: 500; padding: 8px 0; }
   .quick a:hover { text-decoration: underline; }
 
-  /* ── FOOTER ── */
-  footer {
-    background: var(--blue-dk); padding: 30px 7%;
-    display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap;
-    font-size: 13px; color: oklch(100% 0 0 / 0.55);
-  }
-  footer .footer-links { display: flex; gap: 24px; flex-wrap: wrap; }
-  footer a { color: oklch(100% 0 0 / 0.5); text-decoration: none; transition: color 0.2s; }
-  footer a:hover { color: var(--accent); }
 
-  @media (max-width: 820px) {
-    .nav-links { display: none; }
-    .nav-hamburger { display: flex; }
-  }
 
 /* fuenfter Nav-Eintrag: mittlere Breiten */
 @media (min-width: 961px) and (max-width: 1120px){.nav-links{gap:18px}.nav-links a{font-size:13.5px}.nav-links .nav-cta{padding-left:15px;padding-right:15px}}
@@ -186,9 +174,8 @@
 
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
-  /* Fusszeilen-Links: 17 px Schrift, mit Polster 29 px Antippflaeche. */
-  footer a { display: inline-block; padding: 6px 0; margin: -6px 0; }
 </style>
+<link href="/assets/gemeinsam.css" rel="stylesheet">
 </head>
 <body>
 <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
@@ -236,7 +223,7 @@
     <p class="eyebrow">Fehler 404</p>
     <div class="big404">
       <span>4</span>
-      <span class="paw0"><svg viewBox="0 0 100 100"><ellipse cx="50" cy="67" rx="23" ry="19"/><ellipse cx="20" cy="47" rx="9" ry="11.5" transform="rotate(-32 20 47)"/><ellipse cx="39" cy="29" rx="9.5" ry="12" transform="rotate(-11 39 29)"/><ellipse cx="61" cy="29" rx="9.5" ry="12" transform="rotate(11 61 29)"/><ellipse cx="80" cy="47" rx="9" ry="11.5" transform="rotate(32 80 47)"/></svg></span>
+      <span class="null" id="einstein"><img src="/assets/logo-560.webp" width="560" height="560" alt="0"></span>
       <span>4</span>
     </div>
     <h1>Diese Fährte führt <em>ins Leere</em>.</h1>
@@ -255,13 +242,40 @@
 </main>
 
 <!-- FOOTER -->
-<footer>
-  <span>Adventure Dogs · Hundeschule Julia Doubrawa · Krumbach</span>
-  <div class="footer-links">
-    <a href="/impressum/">Impressum</a>
-    <a href="/impressum/#datenschutz">Datenschutz</a>
-    <a href="/kontakt/">Kontakt</a>
-    <a href="/angebot/">Angebote</a>
+<footer class="seitenfuss">
+  <div class="seitenfuss-marke">
+    <span class="seitenfuss-logo" data-einstein><img src="/assets/logo-144.webp" width="144" height="144" alt="" loading="lazy"></span>
+    <div>
+      <p class="seitenfuss-name">Adventure Dogs</p>
+      <p>Hundeschule Julia Doubrawa<br>Krumbach &amp; Umgebung</p>
+    </div>
+  </div>
+  <div>
+    <p class="seitenfuss-titel" id="fuss-kontakt">Meld dich</p>
+    <ul aria-labelledby="fuss-kontakt">
+      <li><a href="tel:+491632652070">0163 2652070</a></li>
+      <li><a href="https://wa.me/491632652070" target="_blank" rel="noopener">WhatsApp</a></li>
+      <li><a href="mailto:julia@adventuredogs.training">E-Mail</a></li>
+      <li><a href="https://www.instagram.com/adventuredogs.training" target="_blank" rel="noopener">Instagram</a></li>
+      <li><a href="https://whatsapp.com/channel/0029Vb6dtpM0LKZ9QcRCBj0V" target="_blank" rel="noopener">WhatsApp-Kanal</a></li>
+    </ul>
+  </div>
+  <div>
+    <p class="seitenfuss-titel" id="fuss-seiten">Seiten</p>
+    <ul aria-labelledby="fuss-seiten">
+      <li><a href="/angebot/">Angebot</a></li>
+      <li><a href="/ueber-mich/">Über mich</a></li>
+      <li><a href="/alltagstipps/">Alltagstipps</a></li>
+      <li><a href="/kontakt/">Kontakt &amp; Anfahrt</a></li>
+      <li><a href="/angebot/#termine">Termine buchen</a></li>
+    </ul>
+  </div>
+  <div>
+    <p class="seitenfuss-titel" id="fuss-recht">Rechtliches</p>
+    <ul aria-labelledby="fuss-recht">
+      <li><a href="/impressum/">Impressum</a></li>
+      <li><a href="/impressum/#datenschutz">Datenschutz</a></li>
+    </ul>
   </div>
 </footer>
 
@@ -283,5 +297,13 @@
   }
 </script>
 
+<script type="module">
+  // Einmal von selbst und ohne Ton. Wer Bewegung abgeschaltet hat, sieht nur das Logo.
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const { belle } = await import('/assets/einstein.js');
+    setTimeout(() => belle(document.getElementById('einstein')), 700);
+  }
+</script>
+<script src="/assets/gemeinsam.js" defer></script>
 </body>
 </html>

@@ -2,9 +2,11 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
+<link rel="preload" as="style" href="../assets/gemeinsam.css">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Buchung bestätigt – Adventure Dogs | Julia Doubrawa</title>
-<link rel="preload" type="image/webp" as="image" href="../assets/hero-gebucht.webp" fetchpriority="high">
+<link rel="preload" type="image/webp" as="image" href="../assets/hero-gebucht.webp" media="(min-width: 601px) and (orientation: landscape), (min-width: 861px)" fetchpriority="high">
+<link rel="preload" type="image/webp" as="image" href="../assets/hero-gebucht-handy.webp" media="(max-width: 600px), (max-width: 860px) and (orientation: portrait)" fetchpriority="high">
 <meta name="description" content="Buchungsbestätigung der Hundeschule Adventure Dogs in Krumbach.">
 <link rel="canonical" href="https://adventuredogs.training/gebucht/">
 <meta property="og:type" content="website">
@@ -92,6 +94,7 @@
     background: url('../assets/hero-gebucht.webp') center 40% / cover no-repeat,
                 linear-gradient(135deg, oklch(45% 0.09 225) 0%, oklch(32% 0.07 240) 60%, oklch(28% 0.06 240) 100%);
   }
+  @media (max-width: 600px), (max-width: 860px) and (orientation: portrait) { .hero-bg { background-image: url('../assets/hero-gebucht-handy.webp'); } }
   .hero-overlay {
     position: absolute; inset: 0;
     background: linear-gradient(to bottom,
@@ -186,15 +189,6 @@
   .step-text span { color: var(--text-lt); }
   .step-text a { color: var(--accent-dk); text-decoration: underline; text-underline-offset: 2px; }
 
-  /* ── FOOTER ── */
-  footer {
-    background: var(--text); color: oklch(100% 0 0 / 0.55);
-    padding: 40px 7%; display: flex; justify-content: space-between;
-    align-items: center; flex-wrap: wrap; gap: 16px; font-size: 13px;
-  }
-  .footer-brand { display: flex; align-items: center; gap: 10px; color: var(--white); font-weight: 500; }
-  footer a { color: oklch(100% 0 0 / 0.45); text-decoration: none; transition: color 0.2s; }
-  footer a:hover { color: var(--accent); }
 
   /* ── CONFETTI / CELEBRATION DOTS (decorative only) ── */
   .confetti {
@@ -251,13 +245,7 @@
     .confirm-section { grid-template-columns: 1fr; gap: 48px; padding: 72px 7%; }
     .next-card { padding: 28px 22px; }
   }
-  @media (max-width: 860px) {
-    .nav-hamburger { display: flex; }
-    .nav-links { display: none !important; }
-  }
   @media (max-width: 720px) {
-    .hero { height: 72vh; min-height: 480px; padding-bottom: 60px; }
-    .hero-bg { background-position: left 40%; }
   }
 
 /* fuenfter Nav-Eintrag: mittlere Breiten */
@@ -294,9 +282,8 @@
   .nav-logo-text, .nav-links a:not(.nav-cta) { text-shadow: 0 1px 3px oklch(0% 0 0 / 0.5); }
   nav.scrolled .nav-logo-text, nav.scrolled .nav-links a { text-shadow: none; }
 
-  /* Fusszeilen-Links: 17 px Schrift, mit Polster 29 px Antippflaeche. */
-  footer a { display: inline-block; padding: 6px 0; margin: -6px 0; }
 </style>
+<link href="../assets/gemeinsam.css" rel="stylesheet">
 </head>
 <body>
 <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
@@ -355,7 +342,7 @@
   <div class="confirm-message">
     <span class="section-label">Und jetzt?</span>
     <h2 class="confirm-title">Wir sehen uns <em>bald</em> im Training</h2>
-    <p>Du bekommst gleich eine <strong>Bestätigungs-E-Mail</strong> mit allen Details zu deinem Termin. Falls die Mail nicht innerhalb der nächsten Minuten ankommt, schau bitte auch im Spam-Ordner nach — oder melde dich kurz bei mir.</p>
+    <p>Du bekommst gleich eine <strong>Bestätigungs-E-Mail</strong> mit allen Details zu deinem Termin. Falls die Mail nicht innerhalb der nächsten Minuten ankommt, schau bitte auch im Spam-Ordner nach – oder melde dich kurz bei mir.</p>
   </div>
 
   <!-- RIGHT: Next-steps card -->
@@ -368,7 +355,7 @@
         <span class="step-num">1</span>
         <span class="step-text">
           <strong>E-Mail prüfen</strong>
-          <span>Die Bestätigung mit Termin, Ort und allen Infos kommt automatisch — meist innerhalb weniger Minuten.</span>
+          <span>Die Bestätigung mit Termin, Ort und allen Infos kommt automatisch – meist innerhalb weniger Minuten.</span>
         </span>
       </li>
       <li>
@@ -392,15 +379,40 @@
 </main>
 
 <!-- FOOTER -->
-<footer>
-  <div class="footer-brand">
-    <span>Adventure Dogs · Hundeschule Julia Doubrawa · Krumbach</span>
+<footer class="seitenfuss">
+  <div class="seitenfuss-marke">
+    <span class="seitenfuss-logo" data-einstein><img src="../assets/logo-144.webp" width="144" height="144" alt="" loading="lazy"></span>
+    <div>
+      <p class="seitenfuss-name">Adventure Dogs</p>
+      <p>Hundeschule Julia Doubrawa<br>Krumbach &amp; Umgebung</p>
+    </div>
   </div>
-  <div style="display:flex;gap:24px;flex-wrap:wrap">
-    <a href="../impressum/">Impressum</a>
-    <a href="../impressum/#datenschutz">Datenschutz</a>
-    <a href="../kontakt/">Kontakt</a>
-    <a href="../">Startseite</a>
+  <div>
+    <p class="seitenfuss-titel" id="fuss-kontakt">Meld dich</p>
+    <ul aria-labelledby="fuss-kontakt">
+      <li><a href="tel:+491632652070">0163 2652070</a></li>
+      <li><a href="https://wa.me/491632652070" target="_blank" rel="noopener">WhatsApp</a></li>
+      <li><a href="mailto:julia@adventuredogs.training">E-Mail</a></li>
+      <li><a href="https://www.instagram.com/adventuredogs.training" target="_blank" rel="noopener">Instagram</a></li>
+      <li><a href="https://whatsapp.com/channel/0029Vb6dtpM0LKZ9QcRCBj0V" target="_blank" rel="noopener">WhatsApp-Kanal</a></li>
+    </ul>
+  </div>
+  <div>
+    <p class="seitenfuss-titel" id="fuss-seiten">Seiten</p>
+    <ul aria-labelledby="fuss-seiten">
+      <li><a href="../angebot/">Angebot</a></li>
+      <li><a href="../ueber-mich/">Über mich</a></li>
+      <li><a href="../alltagstipps/">Alltagstipps</a></li>
+      <li><a href="../kontakt/">Kontakt &amp; Anfahrt</a></li>
+      <li><a href="../angebot/#termine">Termine buchen</a></li>
+    </ul>
+  </div>
+  <div>
+    <p class="seitenfuss-titel" id="fuss-recht">Rechtliches</p>
+    <ul aria-labelledby="fuss-recht">
+      <li><a href="../impressum/">Impressum</a></li>
+      <li><a href="../impressum/#datenschutz">Datenschutz</a></li>
+    </ul>
   </div>
 </footer>
 
@@ -449,5 +461,6 @@
   })();
 </script>
 
+<script src="../assets/gemeinsam.js" defer></script>
 </body>
 </html>

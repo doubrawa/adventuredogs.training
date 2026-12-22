@@ -2,9 +2,11 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
+<link rel="preload" as="style" href="../../assets/gemeinsam.css">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Welpenzeit gestalten – Alltagstipps | Adventure Dogs</title>
-<link rel="preload" type="image/webp" as="image" href="../../assets/hero-welpenzeit.webp" fetchpriority="high">
+<link rel="preload" type="image/webp" as="image" href="../../assets/hero-welpenzeit.webp" media="(min-width: 601px) and (orientation: landscape), (min-width: 861px)" fetchpriority="high">
+<link rel="preload" type="image/webp" as="image" href="../../assets/hero-welpenzeit-handy.webp" media="(max-width: 600px), (max-width: 860px) and (orientation: portrait)" fetchpriority="high">
 <meta name="description" content="Die ersten Wochen mit Welpe: Schlaf, Stubenreinheit, Bindung und Sozialisierung. Tipps von Hundetrainerin Julia Doubrawa aus Krumbach.">
 <script type="application/ld+json">
 {
@@ -127,6 +129,7 @@
     position: absolute; inset: 0;
     background: url('../../assets/hero-welpenzeit.webp') 63% 30% / cover no-repeat;
   }
+  @media (max-width: 600px), (max-width: 860px) and (orientation: portrait) { .hero-bg { background-image: url('../../assets/hero-welpenzeit-handy.webp'); } }
   /* Das Welpenfoto (Shooting 11/2026) ist heller als die anderen Heroes:
      weisse Decke, cremefarbener Welpe. Mit dem Verlauf allein, wie ihn die
      anderen Artikel haben, kam "gestalten." bei 1024 bis 1440 px nur auf 2 bis
@@ -245,7 +248,6 @@
     content: ''; display: block; width: 36px; height: 3px;
     background: var(--accent); margin-bottom: 14px;
   }
-  article h2:first-of-type { margin-top: 0; }
   article p { color: var(--text-lt); }
   article p strong { color: var(--text); font-weight: 600; }
   article a { color: var(--accent-dk); text-decoration: underline; text-underline-offset: 3px; }
@@ -403,15 +405,6 @@
     font-size: 14px; color: var(--text-lt); line-height: 1.6; font-weight: 300;
   }
 
-  /* ── FOOTER ── */
-  footer {
-    background: var(--text); color: oklch(100% 0 0 / 0.55);
-    padding: 40px 7%; display: flex; justify-content: space-between;
-    align-items: center; flex-wrap: wrap; gap: 16px; font-size: 13px;
-  }
-  .footer-brand { display: flex; align-items: center; gap: 10px; color: var(--white); font-weight: 500; }
-  footer a { color: oklch(100% 0 0 / 0.45); text-decoration: none; transition: color 0.2s; }
-  footer a:hover { color: var(--accent); }
 
   /* ── HAMBURGER ── */
   .nav-hamburger {
@@ -454,10 +447,6 @@
     .article-wrap { grid-template-columns: 1fr; gap: 0; padding: 64px 7% 80px; }
     .toc { display: none; }
     .more-grid { grid-template-columns: repeat(2, 1fr); }
-  }
-  @media (max-width: 860px) {
-    .nav-hamburger { display: flex; }
-    .nav-links { display: none !important; }
   }
   @media (max-width: 620px) {
     .more-grid { grid-template-columns: 1fr; }
@@ -502,12 +491,11 @@
     html { scroll-behavior: auto; }
   }
 
-  /* Fusszeilen-Links: 17 px Schrift, mit Polster 29 px Antippflaeche. */
-  footer a { display: inline-block; padding: 6px 0; margin: -6px 0; }
 
   /* Antippflaechen von Brotkrume und "Alle Themen" auf ueber 24 px. */
   .breadcrumb a, .more-link { padding: 6px 0; margin: -6px 0; }
 </style>
+<link href="../../assets/gemeinsam.css" rel="stylesheet">
 </head>
 <body>
 <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
@@ -551,7 +539,7 @@
       <span class="crumb-current">Welpenzeit</span>
     </p>
     <h1>Welpenzeit <em>gestalten.</em></h1>
-    <p class="hero-lede">Die ersten Wochen im neuen Zuhause: Schlaf, Stubenreinheit, Bindung — was dein Welpe jetzt wirklich braucht, und worauf du getrost verzichten kannst.</p>
+    <p class="hero-lede">Die ersten Wochen im neuen Zuhause: Schlaf, Stubenreinheit, Bindung – was dein Welpe jetzt wirklich braucht, und worauf du getrost verzichten kannst.</p>
     <div class="hero-meta">
       <span>
         <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
@@ -573,7 +561,7 @@
     <p class="toc-label">In diesem Artikel</p>
     <ul>
       <li><a href="#ankommen" class="active">Die ersten Tage</a></li>
-      <li><a href="#schlaf">Schlaf — viel mehr als du denkst</a></li>
+      <li><a href="#schlaf">Schlaf – viel mehr als du denkst</a></li>
       <li><a href="#stubenreinheit">Stubenreinheit ohne Druck</a></li>
       <li><a href="#bindung">Bindung durch Verlässlichkeit</a></li>
       <li><a href="#sozialisierung">Sozialisierung mit Augenmaß</a></li>
@@ -583,11 +571,11 @@
 
   <article>
 
-    <p class="lede-paragraph">Ein Welpe zieht ein, und plötzlich steht die Welt Kopf — auf die schönste Weise. Die ersten Wochen sind prägend, aber sie müssen nicht perfekt sein. Sie dürfen ruhig, ehrlich und ein bisschen chaotisch sein. Wichtig ist nur, dass dein Welpe sich sicher fühlt — und dass du ihm Raum gibst, in seinem eigenen Tempo anzukommen.</p>
+    <p class="lede-paragraph">Ein Welpe zieht ein, und plötzlich steht die Welt Kopf – auf die schönste Weise. Die ersten Wochen sind prägend, aber sie müssen nicht perfekt sein. Sie dürfen ruhig, ehrlich und ein bisschen chaotisch sein. Wichtig ist nur, dass dein Welpe sich sicher fühlt – und dass du ihm Raum gibst, in seinem eigenen Tempo anzukommen.</p>
 
     <h2 id="ankommen">Die ersten Tage zuhause</h2>
     <p>Vergiss die Vorstellung, dass dein Welpe sofort glücklich, neugierig und verspielt durch die Wohnung tobt. Manche Welpen brauchen Stunden, manche Tage, um zur Ruhe zu kommen. Was alle gemeinsam haben: Sie kommen aus einer Welt voller Geschwister, Geräusche und Gerüche in eine Welt, die sie nicht kennen.</p>
-    <p>Halte die ersten Tage <strong>bewusst klein</strong>. Kein großer Besuch, keine langen Spaziergänge, keine Vorstellrunde bei der ganzen Familie. Stattdessen: ein ruhiger Platz zum Schlafen, regelmäßige kurze Gartenrunden, viel Nähe — und sehr viel Geduld.</p>
+    <p>Halte die ersten Tage <strong>bewusst klein</strong>. Kein großer Besuch, keine langen Spaziergänge, keine Vorstellrunde bei der ganzen Familie. Stattdessen: ein ruhiger Platz zum Schlafen, regelmäßige kurze Gartenrunden, viel Nähe – und sehr viel Geduld.</p>
 
     <div class="callout">
       <div class="callout-icon">
@@ -595,32 +583,32 @@
       </div>
       <div class="callout-body">
         <p class="callout-title">Faustregel</p>
-        <p class="callout-text">In den ersten 3–4 Tagen verbringst du am besten möglichst viel Zeit zuhause. Dein Welpe lernt jetzt, dass dieses neue Zuhause sein Zuhause ist — und das geht nur, wenn ihr beide da seid.</p>
+        <p class="callout-text">In den ersten 3–4 Tagen verbringst du am besten möglichst viel Zeit zuhause. Dein Welpe lernt jetzt, dass dieses neue Zuhause sein Zuhause ist – und das geht nur, wenn ihr beide da seid.</p>
       </div>
     </div>
 
-    <h2 id="schlaf">Schlaf — viel mehr, als du denkst</h2>
-    <p>Welpen brauchen <strong>18 bis 20 Stunden Schlaf am Tag</strong>. Klingt viel? Ist es auch. Und es ist einer der häufigsten Gründe, warum Welpen scheinbar "schwierig" werden: Sie sind übermüdet.</p>
-    <p>Übermüdete Welpen beißen mehr, hören schlechter und reagieren auf jeden Reiz mit hochgefahrenem System. Wenn dein Welpe gerade unleidlich wirkt, frag dich zuerst nicht „Was muss er lernen?", sondern „Wann hat er zuletzt richtig geschlafen?"</p>
+    <h2 id="schlaf">Schlaf – viel mehr, als du denkst</h2>
+    <p>Welpen brauchen <strong>18 bis 20 Stunden Schlaf am Tag</strong>. Klingt viel? Ist es auch. Und es ist einer der häufigsten Gründe, warum Welpen scheinbar „schwierig“ werden: Sie sind übermüdet.</p>
+    <p>Übermüdete Welpen beißen mehr, hören schlechter und reagieren auf jeden Reiz mit hochgefahrenem System. Wenn dein Welpe gerade unleidlich wirkt, frag dich zuerst nicht „Was muss er lernen?“, sondern „Wann hat er zuletzt richtig geschlafen?“</p>
 
     <p class="pullquote">Ein müder Welpe ist kein bockiger Welpe. Er ist ein erschöpftes kleines Wesen, das nicht mehr weiß, wie es runterkommen soll.</p>
 
-    <p>Schaffe feste Schlafinseln: einen Korb im Wohnbereich, einen ruhigen Platz im Schlafzimmer, vielleicht eine geöffnete Box. Und beobachte das Wechselspiel — auf 30–60 Minuten Aktivität folgt fast immer eine längere Schlafphase. Wer dieses Muster respektiert, hat schon halb gewonnen.</p>
+    <p>Schaffe feste Schlafinseln: einen Korb im Wohnbereich, einen ruhigen Platz im Schlafzimmer, vielleicht eine geöffnete Box. Und beobachte das Wechselspiel – auf 30–60 Minuten Aktivität folgt fast immer eine längere Schlafphase. Wer dieses Muster respektiert, hat schon halb gewonnen.</p>
 
     <h2 id="stubenreinheit">Stubenreinheit ohne Druck</h2>
-    <p>Stubenreinheit ist keine Frage von Disziplin, sondern von <strong>Wiederholung und Timing</strong>. Dein Welpe kann seine Blase noch nicht lange halten — Faustregel: Lebensalter in Monaten = etwa Stunden, die er „aushält". Ein 8-Wochen-Welpe muss also alle 1–2 Stunden raus.</p>
+    <p>Stubenreinheit ist keine Frage von Disziplin, sondern von <strong>Wiederholung und Timing</strong>. Dein Welpe kann seine Blase noch nicht lange halten – Faustregel: Lebensalter in Monaten = etwa Stunden, die er „aushält“. Ein 8-Wochen-Welpe muss also alle 1–2 Stunden raus.</p>
     <p>Geh mit ihm raus:</p>
     <ul>
-      <li><strong>nach dem Schlafen</strong> — fast immer der erste Trigger</li>
-      <li><strong>nach dem Fressen und Trinken</strong> — meistens innerhalb 10–20 Minuten</li>
-      <li><strong>nach dem Spielen</strong> — Aufregung wirkt direkt auf die Blase</li>
+      <li><strong>nach dem Schlafen</strong> – fast immer der erste Trigger</li>
+      <li><strong>nach dem Fressen und Trinken</strong> – meistens innerhalb 10–20 Minuten</li>
+      <li><strong>nach dem Spielen</strong> – Aufregung wirkt direkt auf die Blase</li>
       <li><strong>bevor du selbst aus dem Haus gehst</strong></li>
     </ul>
-    <p>Wenn etwas daneben geht — und das wird passieren — bleib ruhig. Schimpfen verwirrt nur. Wisch es weg, geh sofort raus, lobe, wenn er draußen löst. Punkt.</p>
+    <p>Wenn etwas daneben geht – und das wird passieren – bleib ruhig. Schimpfen verwirrt nur. Wisch es weg, geh sofort raus, lobe, wenn er draußen löst. Punkt.</p>
 
     <h2 id="bindung">Bindung durch Verlässlichkeit</h2>
     <p>Bindung entsteht nicht durch Leckerlis oder Streicheleinheiten allein. Sie entsteht dadurch, dass dein Welpe <strong>auf dich zählen</strong> kann. Wenn er unsicher ist, bist du da. Wenn er Hunger hat, kommt Essen. Wenn er müde ist, darf er schlafen. Wenn er Angst hat, schickst du ihn nicht weiter.</p>
-    <p>Das klingt banal, ist aber das Fundament. Die Tricks und Übungen können warten — die Beziehung kann es nicht.</p>
+    <p>Das klingt banal, ist aber das Fundament. Die Tricks und Übungen können warten – die Beziehung kann es nicht.</p>
 
     <div class="callout">
       <div class="callout-icon">
@@ -628,13 +616,13 @@
       </div>
       <div class="callout-body">
         <p class="callout-title">Kleines Ritual</p>
-        <p class="callout-text">Setz dich täglich für ein paar Minuten ohne Aufgabe zu deinem Welpen. Nicht trainieren, nicht erziehen — einfach da sein. Das ist Bindungsarbeit in Reinform.</p>
+        <p class="callout-text">Setz dich täglich für ein paar Minuten ohne Aufgabe zu deinem Welpen. Nicht trainieren, nicht erziehen – einfach da sein. Das ist Bindungsarbeit in Reinform.</p>
       </div>
     </div>
 
     <h2 id="sozialisierung">Sozialisierung mit Augenmaß</h2>
-    <p>Zwischen der 8. und 16. Lebenswoche liegt die sogenannte sensible Phase: Was dein Welpe jetzt kennenlernt, prägt ihn fürs Leben. <strong>Aber:</strong> Sozialisierung heißt nicht „möglichst viel". Sie heißt „möglichst <em>vielfältig</em> und <em>positiv</em>".</p>
-    <p>Lieber drei kurze Begegnungen, bei denen dein Welpe in Ruhe beobachten darf, als ein wilder Hundespielplatz mit zehn anderen Welpen. Lieber einmal entspannt am Bahnhof sitzen und schauen, als eine ganze Fußgängerzone durchqueren. Die Qualität schlägt die Quantität — immer.</p>
+    <p>Zwischen der 8. und 16. Lebenswoche liegt die sogenannte sensible Phase: Was dein Welpe jetzt kennenlernt, prägt ihn fürs Leben. <strong>Aber:</strong> Sozialisierung heißt nicht „möglichst viel“. Sie heißt „möglichst <em>vielfältig</em> und <em>positiv</em>“.</p>
+    <p>Lieber drei kurze Begegnungen, bei denen dein Welpe in Ruhe beobachten darf, als ein wilder Hundespielplatz mit zehn anderen Welpen. Lieber einmal entspannt am Bahnhof sitzen und schauen, als eine ganze Fußgängerzone durchqueren. Die Qualität schlägt die Quantität – immer.</p>
 
     <h2 id="weniger">Was du jetzt nicht brauchst</h2>
     <p>Ein paar Dinge dürfen ruhig <strong>weg</strong>:</p>
@@ -642,7 +630,7 @@
       <li><strong>Den Druck, jetzt alles richtig zu machen.</strong> Welpenzeit ist Lernzeit für euch beide.</li>
       <li><strong>Online-Vergleiche.</strong> Andere Welpen sind nicht dein Welpe. Punkt.</li>
       <li><strong>Komplizierte Trainingspläne.</strong> Ruhe, Routine und Verlässlichkeit sind im ersten Vierteljahr wichtiger als Sitz, Platz, Bleib.</li>
-      <li><strong>Die Idee, dass es dein Welpe „schon wissen müsste".</strong> Er weiß noch fast nichts — und das ist okay.</li>
+      <li><strong>Die Idee, dass es dein Welpe „schon wissen müsste“.</strong> Er weiß noch fast nichts – und das ist okay.</li>
     </ul>
     <p>Wenn du diese vier Dinge loslässt, bleibt Raum für das Wesentliche: gemeinsam ankommen, einander kennenlernen, Vertrauen aufbauen. Alles andere folgt von selbst.</p>
 
@@ -650,7 +638,7 @@
     <div class="closing-cta">
       <p class="closing-cta-label">Praxis statt Lesen</p>
       <h3>Welpenkurs in Krumbach</h3>
-      <p>Wenn du den Start gemeinsam gestalten möchtest — mit anderen jungen Hunden und ohne Stress — komm in unseren Welpenkurs. Ich begleite euch durch die ersten Monate, in eurem Tempo.</p>
+      <p>Wenn du den Start gemeinsam gestalten möchtest – mit anderen jungen Hunden und ohne Stress – komm in unseren Welpenkurs. Ich begleite euch durch die ersten Monate, in eurem Tempo.</p>
       <a href="https://adventuredogs.123hundeschule.de/gruppen/53-welpengruppe" target="_blank" rel="noopener">Zum Welpenkurs
         <svg viewBox="0 0 24 24"><path d="M5 12h14"/><polyline points="12 5 19 12 12 19"/></svg>
       </a>
@@ -691,7 +679,7 @@
       <div class="more-card-body">
         <p class="more-card-eyebrow">Schritt für Schritt</p>
         <h3 class="more-card-title">Alleinbleiben lernen</h3>
-        <p class="more-card-teaser">Vom Schatten zur Selbstständigkeit — dass Alleinsein okay ist.</p>
+        <p class="more-card-teaser">Vom Schatten zur Selbstständigkeit – dass Alleinsein okay ist.</p>
       </div>
     </a>
 
@@ -712,15 +700,40 @@
 </main>
 
 <!-- FOOTER -->
-<footer>
-  <div class="footer-brand">
-    <span>Adventure Dogs · Hundeschule Julia Doubrawa · Krumbach</span>
+<footer class="seitenfuss">
+  <div class="seitenfuss-marke">
+    <span class="seitenfuss-logo" data-einstein><img src="../../assets/logo-144.webp" width="144" height="144" alt="" loading="lazy"></span>
+    <div>
+      <p class="seitenfuss-name">Adventure Dogs</p>
+      <p>Hundeschule Julia Doubrawa<br>Krumbach &amp; Umgebung</p>
+    </div>
   </div>
-  <div style="display:flex;gap:24px;flex-wrap:wrap">
-    <a href="../../impressum/">Impressum</a>
-    <a href="../../impressum/#datenschutz">Datenschutz</a>
-    <a href="../../kontakt/">Kontakt</a>
-    <a href="../../">Startseite</a>
+  <div>
+    <p class="seitenfuss-titel" id="fuss-kontakt">Meld dich</p>
+    <ul aria-labelledby="fuss-kontakt">
+      <li><a href="tel:+491632652070">0163 2652070</a></li>
+      <li><a href="https://wa.me/491632652070" target="_blank" rel="noopener">WhatsApp</a></li>
+      <li><a href="mailto:julia@adventuredogs.training">E-Mail</a></li>
+      <li><a href="https://www.instagram.com/adventuredogs.training" target="_blank" rel="noopener">Instagram</a></li>
+      <li><a href="https://whatsapp.com/channel/0029Vb6dtpM0LKZ9QcRCBj0V" target="_blank" rel="noopener">WhatsApp-Kanal</a></li>
+    </ul>
+  </div>
+  <div>
+    <p class="seitenfuss-titel" id="fuss-seiten">Seiten</p>
+    <ul aria-labelledby="fuss-seiten">
+      <li><a href="../../angebot/">Angebot</a></li>
+      <li><a href="../../ueber-mich/">Über mich</a></li>
+      <li><a href="../../alltagstipps/">Alltagstipps</a></li>
+      <li><a href="../../kontakt/">Kontakt &amp; Anfahrt</a></li>
+      <li><a href="../../angebot/#termine">Termine buchen</a></li>
+    </ul>
+  </div>
+  <div>
+    <p class="seitenfuss-titel" id="fuss-recht">Rechtliches</p>
+    <ul aria-labelledby="fuss-recht">
+      <li><a href="../../impressum/">Impressum</a></li>
+      <li><a href="../../impressum/#datenschutz">Datenschutz</a></li>
+    </ul>
   </div>
 </footer>
 
@@ -765,5 +778,6 @@
   }
 </script>
 
+<script src="../../assets/gemeinsam.js" defer></script>
 </body>
 </html>

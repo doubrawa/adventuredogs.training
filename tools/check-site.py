@@ -332,6 +332,8 @@ def pruefe_sitemaps(pages):
                 datei = e.text.split('/assets/', 1)[1]
                 if not os.path.exists(os.path.join(WURZEL, 'assets', datei.replace('/', os.sep))):
                     melde_fehler('Sitemap', '%s listet assets/%s - existiert nicht' % (name, datei))
+                if not datei.lower().endswith(('.webp', '.jpg', '.jpeg', '.png', '.gif', '.svg')):
+                    melde_fehler('Sitemap', '%s listet assets/%s - das ist kein Bild' % (name, datei))
 
 
 # ---------------------------------------------------------------------- 5. Bilder
@@ -357,6 +359,11 @@ def bildverwendung():
         # Rolle: og:image, JSON-LD, <link rel="icon">, ein <a href> auf das
         # PDF. Eng gefasste Muster wuerden hier zuverlaessig danebengreifen.
         irgendwo.update(m.group(1) for m in re.finditer(r'assets/([A-Za-z0-9._%-]+)', text))
+    # Skripte und Stile in assets/ verweisen auf ihre Nachbarn ohne den Ordner:
+    # einstein.js holt wuff.wav, fonts.css die Schriften.
+    for name in glob.glob(os.path.join(WURZEL, 'assets', '*.js')) + glob.glob(os.path.join(WURZEL, 'assets', '*.css')):
+        text = open(name, encoding='utf-8').read()
+        irgendwo.update(m.group(1) for m in re.finditer(r'[\'"](?:\./)?([A-Za-z0-9_-]+\.[a-z0-9]{2,5})[\'"]', text))
     return gerendert, irgendwo
 
 
@@ -440,6 +447,9 @@ def pruefe_gewicht(pages):
             continue
         text = open(pfad, encoding='utf-8', errors='ignore').read()
         assets = set(re.findall(r'assets/([A-Za-z0-9._%-]+\.(?:jpg|jpeg|png|webp|svg|gif))', text, re.I))
+        # Handy- und grosse Fassung eines Kopfbilds laedt nie derselbe Besucher:
+        # gemeinsam.css schaltet um, die preload-Zeilen ebenso.
+        assets -= {a for a in assets if a.endswith('-handy.webp') and a.replace('-handy', '') in assets}
         gewicht = os.path.getsize(pfad) + schriften
         for a in assets:
             ap = os.path.join(WURZEL, 'assets', a)
