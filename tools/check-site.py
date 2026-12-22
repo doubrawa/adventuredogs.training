@@ -359,11 +359,6 @@ def bildverwendung():
         # Rolle: og:image, JSON-LD, <link rel="icon">, ein <a href> auf das
         # PDF. Eng gefasste Muster wuerden hier zuverlaessig danebengreifen.
         irgendwo.update(m.group(1) for m in re.finditer(r'assets/([A-Za-z0-9._%-]+)', text))
-    # Skripte und Stile in assets/ verweisen auf ihre Nachbarn ohne den Ordner:
-    # einstein.js holt wuff.wav, fonts.css die Schriften.
-    for name in glob.glob(os.path.join(WURZEL, 'assets', '*.js')) + glob.glob(os.path.join(WURZEL, 'assets', '*.css')):
-        text = open(name, encoding='utf-8').read()
-        irgendwo.update(m.group(1) for m in re.finditer(r'[\'"](?:\./)?([A-Za-z0-9_-]+\.[a-z0-9]{2,5})[\'"]', text))
     return gerendert, irgendwo
 
 

@@ -40,24 +40,3 @@ document.addEventListener('click', e => {
     liste.replaceWith(leer);
   });
 })();
-
-/* ── EINSTEIN ──
-   Ein Tipp aufs Logo in der Fußzeile, und er bellt. Zeichnung und Ton liegen in
-   einstein.js und wuff.wav und werden erst dann geladen. */
-(function () {
-  let ton = null;
-  document.querySelectorAll('.seitenfuss-logo[data-einstein]').forEach(logo => {
-    const knopf = document.createElement('button');
-    knopf.type = 'button';
-    knopf.className = logo.className;
-    knopf.setAttribute('aria-label', 'Einstein bellen lassen');
-    knopf.append(...logo.childNodes);
-    logo.replaceWith(knopf);
-    knopf.addEventListener('click', () => {
-      /* Muss im Klick selbst passieren, sonst erlaubt Safari keinen Ton. */
-      const Klang = window.AudioContext || window.webkitAudioContext;
-      if (Klang) { ton ||= new Klang(); ton.resume(); }
-      import('./einstein.js').then(m => m.belle(knopf, { ton }));
-    });
-  });
-})();

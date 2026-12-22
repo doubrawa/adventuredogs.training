@@ -54,13 +54,11 @@ Vergleichen und keine Skripte, die einen Export ins Repo überführen.
 │   ├── hero-*.jpg           dieselben Heroes als JPEG, 1200 px — nur für og:image
 │   ├── hero-*-handy.webp    Ausschnitte der Heroes für Handy und Tablet hochkant
 │   ├── gemeinsam.css        was auf jeder Seite gleich ist: Menü-Umschaltung, Kopfbild am Handy, Terminzeilen, Fußzeile
-│   ├── gemeinsam.js         dazu das Verhalten: Menü, vergangene Termine ausblenden, Einstein
-│   ├── einstein.js          Einstein bellt (Fußzeile und 404), wuff.wav ist der Ton dazu
+│   ├── gemeinsam.js         dazu das Verhalten: Menü, vergangene Termine ausblenden
 │   ├── logo-144.webp        Nav-Logo (46 px bei bis zu 3× Pixeldichte)
 │   ├── favicon-32/64.png    Tab-Icon, apple-touch-icon.png fürs Homescreen
 │   ├── logo.png             360 px — publisher.logo im JSON-LD, Druckvorlage
 │   ├── logo.svg             Vektorvorlage, wird nicht ausgeliefert
-│   ├── logo-560.webp        großes Logo auf der 404-Seite
 │   ├── fonts.css            @font-face-Deklarationen (selbst gehostet)
 │   └── fonts/*.woff2        DM Sans + Playfair Display, drei variable Fonts
 │

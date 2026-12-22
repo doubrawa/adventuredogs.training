@@ -112,13 +112,14 @@
     font-size: clamp(96px, 19vw, 200px); color: var(--white);
     text-shadow: 0 8px 40px oklch(0% 0 0 / 0.35);
   }
-  /* Die Null ist das Logo: Einstein dreht den Kopf zu dir und bellt (einstein.js). */
-  .big404 .null {
-    position: relative; flex-shrink: 0; top: clamp(4px, 0.8vw, 10px);
-    width: clamp(112px, 24vw, 240px); height: clamp(112px, 24vw, 240px); font-size: 16px; text-shadow: none;
+  .big404 .paw0 {
+    width: clamp(82px, 16vw, 168px); height: clamp(82px, 16vw, 168px);
+    flex-shrink: 0; animation: pawBob 3.2s ease-in-out infinite;
+    position: relative; top: clamp(10px, 2vw, 24px);
   }
-  .big404 .null img { display: block; width: 100%; height: 100%; border-radius: 50%; box-shadow: 0 10px 34px oklch(0% 0 0 / 0.35); }
-  .big404 .null .einstein-wuff { left: 86%; bottom: 88%; font-size: clamp(16px, 2.4vw, 24px); color: var(--blue); text-shadow: none; }
+  .big404 .paw0 svg { width: 100%; height: 100%; fill: var(--accent); filter: drop-shadow(0 8px 26px oklch(0% 0 0 / 0.4)); }
+  @keyframes pawBob { 0%, 100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-10px) rotate(4deg); } }
+  @media (prefers-reduced-motion: reduce) { .big404 .paw0 { animation: none; } }
 
   h1 {
     font-family: 'Playfair Display', serif; font-weight: 700;
@@ -223,7 +224,7 @@
     <p class="eyebrow">Fehler 404</p>
     <div class="big404">
       <span>4</span>
-      <span class="null" id="einstein"><img src="/assets/logo-560.webp" width="560" height="560" alt="0"></span>
+      <span class="paw0"><svg viewBox="0 0 100 100" role="img" aria-label="0"><ellipse cx="50" cy="67" rx="23" ry="19"/><ellipse cx="20" cy="47" rx="9" ry="11.5" transform="rotate(-32 20 47)"/><ellipse cx="39" cy="29" rx="9.5" ry="12" transform="rotate(-11 39 29)"/><ellipse cx="61" cy="29" rx="9.5" ry="12" transform="rotate(11 61 29)"/><ellipse cx="80" cy="47" rx="9" ry="11.5" transform="rotate(32 80 47)"/></svg></span>
       <span>4</span>
     </div>
     <h1>Diese Fährte führt <em>ins Leere</em>.</h1>
@@ -244,7 +245,7 @@
 <!-- FOOTER -->
 <footer class="seitenfuss">
   <div class="seitenfuss-marke">
-    <span class="seitenfuss-logo" data-einstein><img src="/assets/logo-144.webp" width="144" height="144" alt="" loading="lazy"></span>
+    <span class="seitenfuss-logo"><img src="/assets/logo-144.webp" width="144" height="144" alt="" loading="lazy"></span>
     <div>
       <p class="seitenfuss-name">Adventure Dogs</p>
       <p>Hundeschule Julia Doubrawa<br>Krumbach &amp; Umgebung</p>
@@ -297,13 +298,6 @@
   }
 </script>
 
-<script type="module">
-  // Einmal von selbst und ohne Ton. Wer Bewegung abgeschaltet hat, sieht nur das Logo.
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const { belle } = await import('/assets/einstein.js');
-    setTimeout(() => belle(document.getElementById('einstein')), 700);
-  }
-</script>
 <script src="/assets/gemeinsam.js" defer></script>
 </body>
 </html>
