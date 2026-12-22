@@ -1,0 +1,333 @@
+/* Figuren – Farben der Zeichnungen und die Folien, die auf ihnen aufbauen.
+
+   Gehört zu figuren.js und lädt nur mit, wenn eine Seite Zeichnungen hat
+   (Kurs.ladeFiguren). Alle Farben kommen aus den Variablen in lernseite.css;
+   Zwischentöne sind Mischungen daraus. */
+
+/* ── Hund ─────────────────────────────────────────────────────────────── */
+.kh-fell { fill: var(--earth); }
+.kh-fern { fill: color-mix(in oklch, var(--earth) 74%, var(--text)); }
+.kh-weiss { fill: var(--white); }
+.kh-weiss-fern { fill: color-mix(in oklch, var(--white) 80%, var(--earth)); }
+.kh-dunkel { fill: var(--text); }
+.kh-band { fill: var(--accent-btn); }
+.kh-zunge { fill: color-mix(in oklch, var(--ampel-rot) 52%, var(--white)); }
+.kh-schwanz { fill: none; stroke: var(--earth); stroke-width: 6.6; stroke-linecap: round; }
+.kh-falte { fill: none; stroke: var(--text); stroke-opacity: 0.2; stroke-width: 1.5; stroke-linecap: round; }
+.kh-rand { stroke: var(--earth); stroke-width: 0.9; }
+.kh-schatten { fill: var(--blue); opacity: 0.13; }
+/* Weicher Schein statt harter Fläche: Hier arbeitet gerade etwas */
+.kh-muskel { fill: var(--accent-lt); opacity: 0; filter: blur(2.6px); }
+/* „Blick auf“: Pfotenringe, Rückenlinie und Gewicht liegen immer bereit und werden nur eingeblendet */
+.kh-last { fill: var(--blue-mid); opacity: 0; transition: opacity 0.35s; }
+.kh-ring { fill: none; stroke: var(--accent-btn); stroke-width: 1.8; opacity: 0; transition: opacity 0.35s; }
+.kh-linie { fill: none; stroke: var(--accent-btn); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; opacity: 0; transition: opacity 0.35s, stroke 0.35s; }
+.zeigt-gewicht .kh-last { opacity: 0.5; }
+.zeigt-pfoten .kh-ring, .zeigt-vorderpfoten .kh-ring.vorn, .zeigt-hinterpfoten .kh-ring.hinten { opacity: 1; }
+.zeigt-ruecken .kh-linie { opacity: 1; }
+.zeigt-ruecken.ruecken-haengt .kh-linie { stroke: var(--ampel-rot); }
+
+/* ── Mensch und Hände ─────────────────────────────────────────────────── */
+.me-vorn, .me-hinten, .me-aermel, .me-band { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.me-vorn { stroke: var(--blue); }
+.me-hinten { stroke: var(--blue-mid); }
+.me-hinten-flaeche { fill: var(--blue-mid); }
+.me-aermel { stroke: var(--accent-btn); }
+.me-hemd { fill: var(--accent-btn); }
+.me-flaeche { fill: var(--blue); }
+.me-haar { fill: color-mix(in oklch, var(--earth) 82%, var(--text)); }
+.me-band { stroke: var(--accent-lt); stroke-width: 3; }
+.ha-haut { fill: var(--blue); }
+.ha-aermel { fill: var(--accent-btn); }
+.ha-keks { fill: color-mix(in oklch, var(--earth) 80%, var(--cream)); }
+.leine { fill: none; stroke: var(--blue); stroke-linecap: round; }
+.leine.straff { stroke: var(--ampel-rot); stroke-width: 2; }
+
+/* ── Draußen ──────────────────────────────────────────────────────────── */
+.la-himmel { fill: color-mix(in oklch, var(--blue-lt) 62%, var(--white)); }
+.la-sonne { fill: var(--white); }
+.la-hof { fill: var(--white); opacity: 0.45; }
+.la-berg { fill: color-mix(in oklch, var(--blue-mid) 30%, var(--blue-lt)); }
+.la-schnee { fill: var(--white); opacity: 0.8; }
+.la-huegel { fill: color-mix(in oklch, var(--accent-dk) 34%, var(--blue-lt)); }
+.la-tanne { fill: color-mix(in oklch, var(--accent-dk) 72%, var(--blue-lt)); }
+.la-wiese { fill: var(--accent-lt); }
+.la-weg { fill: var(--cream2); }
+.la-gras { fill: none; stroke: var(--accent-dk); stroke-width: 2.4; stroke-linecap: round; }
+.la-bluete { fill: var(--white); }
+.la-mitte { fill: var(--earth); }
+
+/* ── Übungsraum ───────────────────────────────────────────────────────── */
+.ra-wand { fill: color-mix(in oklab, var(--blue-lt) 46%, var(--cream)); }
+.ra-boden { fill: color-mix(in oklch, var(--earth) 15%, var(--cream2)); }
+.ra-diele { fill: none; stroke: color-mix(in oklch, var(--earth) 26%, var(--cream2)); stroke-width: 2; }
+.ra-leiste { fill: var(--white); opacity: 0.8; }
+.ra-rahmen { fill: none; stroke: var(--white); stroke-width: 8; stroke-linejoin: round; }
+.ra-sprosse { fill: color-mix(in oklch, var(--earth) 38%, var(--cream)); }
+.ra-holm { fill: color-mix(in oklch, var(--earth) 52%, var(--cream)); }
+.ra-ball { fill: color-mix(in oklch, var(--accent) 55%, var(--accent-lt)); }
+.ra-matte { fill: color-mix(in oklch, var(--blue-mid) 62%, var(--blue-lt)); }
+.ra-matte-kante { fill: var(--blue-mid); }
+.ra-matte-naht { fill: none; stroke: var(--blue-lt); stroke-opacity: 0.5; stroke-width: 1.4; }
+
+/* ── Gerät ────────────────────────────────────────────────────────────── */
+.st-holz { fill: var(--white); }
+.st-ring { fill: var(--blue-mid); }
+.st-keil { fill: var(--blue); }
+.st-schatten { fill: var(--blue); opacity: 0.16; }
+.pl-seite { fill: var(--blue); }
+.pl-matte { fill: color-mix(in oklch, var(--accent) 60%, var(--blue-mid)); }
+.pl-noppe { fill: var(--blue-lt); }
+.pl-flach { fill: var(--blue); }
+.ug-weg { fill: var(--cream2); }
+.ug-matte { fill: color-mix(in oklch, var(--blue-mid) 62%, var(--blue-lt)); }
+.ug-wiese { fill: color-mix(in oklch, var(--accent) 45%, var(--accent-lt)); }
+.ug-holz { fill: color-mix(in oklch, var(--earth) 48%, var(--cream)); }
+.ug-span { fill: none; stroke: var(--earth); stroke-width: 1.7; stroke-linecap: round; }
+.ki-rand { fill: color-mix(in oklch, var(--accent) 60%, var(--blue-mid)); }
+.ki-innen { fill: var(--accent-lt); }
+.gi-fels { fill: color-mix(in oklch, var(--blue-mid) 58%, var(--blue-lt)); }
+.gi-kante { fill: none; stroke: var(--accent-lt); stroke-width: 9; stroke-linecap: round; }
+.ro-stange { fill: none; stroke: var(--blue); stroke-width: 4; stroke-linecap: round; }
+.ro-vorne { fill: color-mix(in oklch, var(--accent-dk) 24%, var(--accent-lt)); }
+.ro-tanne { fill: color-mix(in oklch, var(--accent-dk) 78%, var(--accent-lt)); }
+.ro-weg { fill: none; stroke: var(--cream); stroke-width: 11; stroke-linecap: round; }
+.ro-geschafft { fill: none; stroke: var(--accent-btn); stroke-width: 11; stroke-linecap: round; }
+.hu-brett { fill: color-mix(in oklch, var(--earth) 45%, var(--cream)); }
+.hu-fuss { fill: none; stroke: var(--blue); stroke-width: 3.6; stroke-linecap: round; }
+.pl-target { fill: var(--blue); }
+.pl-target-innen { fill: var(--accent-lt); }
+.pl-rinde { fill: color-mix(in oklch, var(--earth) 58%, var(--text)); }
+.pl-schnitt { fill: color-mix(in oklch, var(--earth) 36%, var(--cream)); }
+.pl-jahrring { fill: none; stroke: color-mix(in oklch, var(--earth) 74%, var(--cream)); stroke-width: 0.9; }
+
+/* ── Zeichen ──────────────────────────────────────────────────────────── */
+.ma circle { fill: var(--accent-btn); stroke: var(--white); stroke-width: 3; }
+.ma.nein circle { fill: var(--ampel-rot); }
+.ma path { fill: none; stroke: var(--white); stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
+.ma.weg { opacity: 0; }
+.pf { fill: none; stroke: var(--blue); stroke-linecap: round; stroke-linejoin: round; }
+.pf.falsch { stroke: var(--ampel-rot); }
+.kl line { stroke: var(--accent-btn); stroke-width: 3.4; stroke-linecap: round; }
+.zone { fill: var(--white); fill-opacity: 0.22; stroke: var(--white); stroke-width: 1.3; stroke-dasharray: 3.4 2.8; }
+.zone.falsch { fill: var(--ampel-rot); fill-opacity: 0.4; stroke: var(--ampel-rot); stroke-dasharray: none; }
+.zone-linie { fill: none; stroke: var(--ampel-rot); stroke-width: 5; stroke-opacity: 0.6; stroke-linecap: round; }
+.druck { fill: var(--accent-lt); fill-opacity: 0.3; stroke: var(--accent-lt); stroke-width: 1.8; }
+.wucht { fill: none; stroke: var(--ampel-rot); stroke-width: 2; stroke-linecap: round; }
+.schleif { fill: none; stroke: var(--ampel-rot); stroke-width: 2; stroke-linecap: round; stroke-opacity: 0.7; }
+.bahn { fill: none; stroke: var(--white); stroke-width: 3; stroke-opacity: 0.8; stroke-dasharray: 9 8; stroke-linecap: round; }
+.bahn.falsch { stroke: var(--ampel-rot); stroke-opacity: 1; stroke-dasharray: none; }
+.mk-aussen { fill: var(--blue); }
+.mk-innen { fill: var(--accent-lt); }
+.auge { fill: var(--white); stroke: var(--blue); stroke-width: 2.6; stroke-linejoin: round; }
+.auge-innen { fill: var(--blue); }
+.bahn.zack { stroke-linejoin: round; }
+.bahn.hoch { stroke: var(--accent-btn); stroke-width: 2.2; stroke-opacity: 1; stroke-dasharray: 5 4; }
+.sucher { fill: none; stroke: var(--white); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.hy-gehaeuse { fill: var(--text); }
+.hy-linse { fill: none; stroke: var(--accent-lt); stroke-width: 1.8; stroke-linecap: round; }
+.licht { fill: none; stroke: var(--white); stroke-width: 4; stroke-linecap: round; }
+.zz { fill: none; stroke: var(--blue-mid); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.achse { fill: none; stroke: var(--white); stroke-width: 1.6; stroke-dasharray: 5 5; }
+.bl-flaeche { fill: var(--white); }
+.bl-punkte { fill: none; stroke: var(--blue); stroke-width: 3.4; stroke-linecap: round; }
+
+/* ── Rahmen und Bedienung ─────────────────────────────────────────────── */
+[data-figur] { position: relative; margin: 0; overflow: hidden; background: var(--blue-lt); }
+[data-figur] > svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.figur-leiste {
+  position: absolute; left: 50%; bottom: clamp(10px, 2vh, 20px); transform: translateX(-50%);
+  display: flex; align-items: center; gap: 4px; padding: 5px;
+  border-radius: 999px; background: var(--white); box-shadow: 0 3px 14px oklch(32% 0.07 240 / 0.18);
+  font-size: 15px; white-space: nowrap;
+}
+.figur-leiste span { padding: 0 4px 0 12px; font-weight: 500; color: var(--text-lt); }
+.figur-leiste button {
+  min-height: 40px; padding: 6px 14px; border: 0; border-radius: 999px; background: transparent;
+  font-weight: 600; color: var(--blue); transition: background-color 0.2s, color 0.2s;
+}
+.figur-leiste button:hover { background: var(--blau-flaeche); }
+.figur-leiste button[aria-pressed="true"] { background: var(--blue); color: var(--white); }
+.figur-leiste .nur-symbol { display: grid; place-items: center; width: 40px; padding: 0; background: var(--accent-btn); color: var(--white); }
+.figur-leiste .nur-symbol:hover { background: var(--accent-dk); }
+.figur-leiste .symbol { width: 19px; height: 19px; }
+
+/* Bild ohne Leiste: Die ganze Fläche hält an. Das Zeichen zeigt sich unter der Maus, bei
+   Tastaturfokus und solange die Bewegung steht. */
+.figur-halt { position: absolute; inset: 0; display: grid; place-items: end; width: 100%; padding: 12px; border: 0; border-radius: inherit; background: transparent; cursor: pointer; }
+.figur-halt .symbol { box-sizing: content-box; width: 18px; height: 18px; padding: 10px; border-radius: 50%; background: var(--white); color: var(--accent-btn); box-shadow: 0 2px 10px oklch(32% 0.07 240 / 0.2); opacity: 0; transition: opacity 0.2s; }
+.figur-halt:focus-visible { outline-offset: -4px; }
+.figur-halt:focus-visible .symbol, .figur-halt.steht .symbol { opacity: 1; }
+@media (hover: hover) { .figur-halt:hover .symbol { opacity: 1; } }
+.abschluss-bild .figur-halt { place-items: end center; }
+
+/* ── Folie „Übung“: Text links, die Zeichnung füllt die ganze rechte Seite ─ */
+.vorfuehrung {
+  flex: 1 1 auto;
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 9fr); gap: clamp(24px, 3.6vw, 72px);
+  margin: calc(-1 * var(--rand-y)) calc(-1 * var(--rand-x)) calc(-1 * var(--rand-y)) 0;
+}
+.vorfuehrung-text { display: flex; flex-direction: column; justify-content: center; gap: clamp(10px, 1.9vh, 26px); padding: 12px 0; }
+.vorfuehrung-text .schritt-marke { display: flex; align-items: center; gap: 8px; }
+.vorfuehrung-text .schritt-marke .symbol { width: 18px; height: 18px; }
+.vorfuehrung > [data-figur] { min-height: clamp(300px, 56vh, 900px); }
+.schritt .vorfuehrung h2 { font-size: clamp(30px, calc(var(--s) * 3.7), 72px); }
+
+/* Anleitung, die mit der Zeichnung mitläuft */
+.mitlauf { display: flex; flex-direction: column; gap: 2px; margin: 0 0 0 -12px; padding: 0; list-style: none; counter-reset: mit; }
+.mitlauf li { counter-increment: mit; }
+.mitlauf button {
+  display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 12px; align-items: start; width: 100%;
+  padding: 9px 12px; border: 0; border-radius: 12px; background: transparent; text-align: left;
+  font-size: clamp(17px, calc(var(--s) * 1.4), 24px); line-height: 1.38; color: var(--text); text-wrap: pretty;
+  transition: background-color 0.3s;
+}
+.mitlauf button::before {
+  content: counter(mit); display: grid; place-items: center; width: 32px; height: 32px; margin-top: -2px;
+  border-radius: 50%; background: var(--blue-lt); color: var(--blue); font-size: 16px; font-weight: 600;
+  transition: background-color 0.3s, color 0.3s;
+}
+.mitlauf button:hover { background: var(--blau-flaeche); }
+.mitlauf .laeuft button { background: var(--white); box-shadow: 0 2px 14px oklch(32% 0.07 240 / 0.09); }
+.mitlauf .laeuft button::before { background: var(--accent-btn); color: var(--white); }
+
+.eckdaten { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 16px; margin: 0; font-size: clamp(15px, calc(var(--s) * 1.15), 19px); line-height: 1.45; }
+.eckdaten dt { font-weight: 600; color: var(--blue); }
+.eckdaten dd { margin: 0; text-wrap: pretty; }
+/* Untereinander, wenn die Einträge ganze Sätze sind (Trainer-Detail) */
+.eckdaten.gestapelt { display: block; font-size: clamp(16px, calc(var(--s) * 1.3), 22px); }
+.eckdaten.gestapelt dd + dt { margin-top: 12px; }
+
+/* Qualitätscheck zum Antippen */
+.pruefung { display: flex; flex-direction: column; gap: 6px; margin: 0 0 0 -12px; padding: 0; list-style: none; }
+.pruefung button {
+  display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 12px; align-items: center; width: 100%;
+  padding: 9px 12px; border: 0; border-radius: 12px; background: transparent; text-align: left;
+  font-size: clamp(17px, calc(var(--s) * 1.5), 25px); line-height: 1.35; text-wrap: pretty; transition: background-color 0.3s;
+}
+.pruefung .symbol { width: 32px; height: 32px; padding: 7px; border-radius: 50%; stroke-width: 3; background: var(--ja-flaeche); color: var(--accent-dk); }
+.pruefung .nicht .symbol { background: var(--nein-flaeche); color: var(--earth-dk); }
+.pruefung .frage .symbol { stroke-width: 2; background: var(--blue-lt); color: var(--blue); }
+.pruefung button:hover { background: var(--blau-flaeche); }
+.pruefung button[aria-pressed="true"] { background: var(--white); box-shadow: 0 2px 14px oklch(32% 0.07 240 / 0.09); font-weight: 600; }
+.pruefung button[aria-pressed="true"] .symbol { background: var(--accent-btn); color: var(--white); }
+.pruefung .nicht button[aria-pressed="true"] .symbol { background: var(--ampel-rot); }
+.pruefung .frage button[aria-pressed="true"] .symbol { background: var(--blue); }
+.pruefung b { font-weight: 600; color: var(--blue); }
+.pruefung small { display: block; margin-top: 2px; font-size: 0.86em; font-weight: 400; line-height: 1.4; }
+/* Kleine Zeile darunter: Tipp zum Antippen, Hinweis auf das kommende Video */
+.tipp { display: flex; gap: 8px; margin: 0; font-size: 15px; line-height: 1.45; color: var(--text-lt); text-wrap: pretty; }
+.tipp .symbol { width: 18px; height: 18px; margin-top: 2px; }
+
+/* Bilderreihe: Stufen, Ampel, Stationen – zwei bis vier Bilder nebeneinander */
+.bild-stufen { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.4vw, 24px); margin: 0; padding: 0; list-style: none; }
+.bild-stufen.zwei { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.bild-stufen.vier { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.bild-stufen li { display: flex; flex-direction: column; gap: 12px; }
+.bild-stufen [data-figur] { aspect-ratio: 4 / 3; border-radius: 18px; max-height: 40vh; width: 100%; }
+.bild-stufen.zwei [data-figur] { aspect-ratio: 16 / 10; }
+.bild-stufen p { margin: 0; font-size: clamp(16px, calc(var(--s) * 1.35), 24px); line-height: 1.4; text-wrap: pretty; }
+.bild-stufen .stufe { display: flex; align-items: baseline; gap: 12px; font-size: clamp(18px, calc(var(--s) * 1.65), 28px); font-weight: 600; line-height: 1.25; color: var(--blue); }
+.bild-stufen .stufe span { font-family: 'Playfair Display', Georgia, serif; font-variant-numeric: lining-nums; font-size: 1.5em; font-weight: 900; line-height: 1; color: var(--accent); }
+.bild-stufen .stufe + p { margin-top: -6px; }
+.fuss-zeilen { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px clamp(20px, 3vw, 56px); margin: 0; font-size: clamp(16px, calc(var(--s) * 1.3), 22px); line-height: 1.45; }
+.fuss-zeilen p { margin: 0; text-wrap: pretty; }
+.fuss-zeilen strong { font-weight: 600; color: var(--accent-dk); }
+
+/* Ampel am Hund: Die Farbe sitzt als Wort am Satz, nicht nur im Bild */
+.ampel-bilder p { font-size: clamp(16px, calc(var(--s) * 1.45), 24px); font-weight: 500; }
+.ampel-bilder b { display: inline-block; margin-right: 8px; padding: 2px 12px; border-radius: 999px; background: var(--ampel-gruen); color: var(--white); font-size: 0.86em; font-weight: 600; letter-spacing: 0.02em; }
+.ampel-bilder .gelb b { background: var(--ampel-gelb); color: var(--text); }
+.ampel-bilder .rot b { background: var(--ampel-rot); }
+.ampel-bilder p + p { font-weight: 600; color: var(--blue); margin-top: -4px; }
+/* Ausführliche Ampel: zwei Absätze je Farbe und ein langer Untertitel, also niedrigere Bilder */
+@media (min-width: 761px) and (min-aspect-ratio: 1/1) { .ampel-bilder:has(p + p) [data-figur] { max-height: 27vh; } }
+
+/* Richtig und falsch nebeneinander */
+.vergleich { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 1.4vw, 24px); }
+.vergleich figure { border-radius: 18px; aspect-ratio: 16 / 9.2; max-height: 42vh; width: 100%; }
+.vergleich > div { display: flex; flex-direction: column; gap: 12px; }
+.vergleich p { margin: 0; font-size: clamp(17px, calc(var(--s) * 1.45), 24px); line-height: 1.4; text-wrap: pretty; }
+.vergleich strong { color: var(--accent-dk); }
+.vergleich .nicht strong { color: var(--ampel-rot); }
+
+/* Aussage auf Navy mit Bild */
+.tafel.mit-bild { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(20px, 3vw, 64px); align-items: center; padding: 0; overflow: hidden; }
+.tafel.mit-bild .tafel-worte { display: flex; flex-direction: column; gap: clamp(14px, 2.4vh, 32px); padding: clamp(24px, min(4.6vw, 6vh), 88px); padding-right: 0; }
+.tafel.mit-bild h2 { font-size: clamp(36px, calc(var(--s) * 5.2), 104px); }
+.tafel.mit-bild .lead { font-size: clamp(18px, calc(var(--s) * 1.6), 30px); }
+.tafel.mit-bild .tafel-zitat { font-size: clamp(19px, calc(var(--s) * 1.8), 34px); }
+.tafel.mit-bild [data-figur] { align-self: stretch; min-height: 300px; }
+
+/* Merke und Abschluss mit Hund */
+.merke-liste.schlicht { gap: clamp(12px, 2vh, 24px); }
+.merke-liste.schlicht li { padding: 0; background: none; box-shadow: none; align-items: baseline; }
+.merke-liste.schlicht .merke-nr { width: 0.6em; font-size: clamp(34px, calc(var(--s) * 3.6), 68px); }
+.merke-liste.schlicht .merke-text { font-size: clamp(18px, calc(var(--s) * 1.7), 32px); text-wrap: pretty; }
+.abschluss-bild { width: clamp(128px, 21vh, 260px); aspect-ratio: 1; border-radius: 50%; }
+
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  .vorfuehrung { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 14px; margin: calc(-1 * var(--rand-y)) calc(-1 * var(--rand-x)) 0; }
+  /* Höhe nach dem Fenster, damit Bild und Schritte zusammen zu sehen sind, auch mit der
+     Adressleiste von Safari. Die Zeichnung zeigt trotzdem immer ihren ganzen Ausschnitt. */
+  .vorfuehrung > [data-figur] { flex: none; min-height: 0; height: clamp(140px, 24vh, 260px); }
+  /* Die Leiste hängt am unteren Bildrand, damit sie die Pfoten nicht verdeckt */
+  .vorfuehrung > [data-regler] { overflow: visible; margin-bottom: 20px; }
+  .vorfuehrung-text { padding: 0 var(--rand-x); gap: 7px; }
+  .schritt .vorfuehrung h2 { font-size: 27px; }
+  .mitlauf button { grid-template-columns: 28px minmax(0, 1fr); padding: 4px 10px; font-size: 16px; }
+  .mitlauf button::before { width: 27px; height: 27px; font-size: 14px; }
+  .pruefung { gap: 2px; }
+  .pruefung button { font-size: 16px; padding: 6px 10px; }
+  .pruefung .symbol { width: 28px; height: 28px; padding: 6px; }
+  .eckdaten { font-size: 15px; }
+  .eckdaten.gestapelt { font-size: 16px; }
+  .tipp { font-size: 14px; }
+  .figur-leiste { bottom: -21px; font-size: 14px; }
+  .figur-leiste span { display: none; }
+  .figur-leiste button { min-height: 36px; padding: 5px 11px; }
+  .figur-leiste .nur-symbol { width: 36px; }
+  .bild-stufen, .bild-stufen.zwei, .bild-stufen.vier { grid-template-columns: 1fr; gap: 10px; }
+  .bild-stufen li { display: grid; grid-template-columns: 44% minmax(0, 1fr); grid-auto-rows: min-content; align-items: center; align-content: center; column-gap: 14px; row-gap: 2px; }
+  .bild-stufen [data-figur], .bild-stufen.zwei [data-figur] { grid-row: 1 / span 3; aspect-ratio: 16 / 10; max-height: none; border-radius: 14px; }
+  .bild-stufen.vier [data-figur] { aspect-ratio: 16 / 9; }
+  .bild-stufen p { grid-column: 2; font-size: 15px; line-height: 1.35; }
+  .bild-stufen .stufe { flex-direction: column; gap: 2px; font-size: 17px; }
+  .bild-stufen.vier .stufe { flex-direction: row; gap: 8px; }
+  .bild-stufen .stufe + p, .ampel-bilder p + p { margin-top: 0; }
+  .fuss-zeilen { grid-template-columns: 1fr; font-size: 15px; }
+  .vergleich { grid-template-columns: 1fr; gap: 10px; }
+  .vergleich figure { max-height: 15vh; }
+  .vergleich > div { gap: 4px; }
+  .vergleich p { font-size: 16px; }
+  .tafel.mit-bild { display: flex; flex-direction: column-reverse; justify-content: flex-end; align-items: stretch; }
+  .tafel.mit-bild { gap: 16px; }
+  .tafel.mit-bild .tafel-worte { gap: 11px; padding: 0 22px 22px; }
+  .tafel.mit-bild h2 { font-size: 32px; }
+  .tafel.mit-bild .lead, .tafel.mit-bild .tafel-zitat { font-size: 17px; line-height: 1.45; }
+  .tafel.mit-bild [data-figur] { flex: none; min-height: 0; height: clamp(130px, 22vh, 240px); }
+  .titel-foto[data-figur] { aspect-ratio: 16 / 9; }
+  .abschluss-bild { width: 132px; }
+  .merke-liste.schlicht .merke-text { font-size: 17px; }
+}
+
+/* Tablet hochkant: Platz ist da, also größere Schrift */
+@media (min-width: 761px) and (max-aspect-ratio: 1/1) {
+  .schritt .vorfuehrung h2, .tafel.mit-bild h2 { font-size: 40px; }
+  .vorfuehrung > [data-figur] { height: auto; aspect-ratio: 580 / 318; max-height: 29vh; }
+  .tafel.mit-bild [data-figur] { height: auto; aspect-ratio: 16 / 9; max-height: 34vh; }
+  .tafel.mit-bild .tafel-worte { gap: 18px; padding: 8px 40px 40px; }
+  .tafel.mit-bild .lead, .tafel.mit-bild .tafel-zitat { font-size: 22px; }
+  .vergleich figure { max-height: 24vh; }
+  .vergleich p { font-size: 20px; }
+  .vorfuehrung-text { gap: 14px; padding-top: 10px; }
+  .mitlauf button, .pruefung button { font-size: 20px; padding: 7px 12px; grid-template-columns: 38px minmax(0, 1fr); }
+  .mitlauf button::before { width: 34px; height: 34px; font-size: 17px; }
+  .pruefung .symbol { width: 34px; height: 34px; }
+  .eckdaten { font-size: 18px; }
+  .bild-stufen li { grid-template-columns: 35% minmax(0, 1fr); column-gap: 24px; }
+  .bild-stufen p { font-size: 19px; }
+  .bild-stufen .stufe { font-size: 24px; }
+  .fuss-zeilen { font-size: 19px; }
+  .merke-liste.schlicht .merke-text { font-size: 23px; }
+}

@@ -74,7 +74,7 @@
     return { karte: karte, fertig: offen && stand.fertig, offen: offen };
   }
 
-  function uebersicht(kurs) {
+  async function uebersicht(kurs) {
     const ablage = $('module');
     ablage.textContent = '';
     let offen = 0;
@@ -98,6 +98,8 @@
     });
     $('uebersicht-stand').textContent = fertig + ' von ' + offen + ' Lektionen abgeschlossen';
     Kurs.verlinke(document);
+    /* Kurse mit Stationen binden tour.js ein: Karte über der Liste */
+    if (window.Tour) await window.Tour.zeige(kurs, fortschritt);
     zeige('uebersicht');
     if (Kurs.aufnahme) {
       Kurs.ladeAufnahme()
@@ -163,7 +165,7 @@
       if (weiterZumZiel()) return;
       const kurs = await Kurs.ladeKurs();
       if (!kurs) throw new Error('Kurs nach dem Anmelden nicht geladen');
-      uebersicht(kurs);
+      await uebersicht(kurs);
       $('uebersicht-titel').tabIndex = -1;
       $('uebersicht-titel').focus();
     } catch (e) {
@@ -202,7 +204,7 @@
       const kurs = await Kurs.ladeKurs();
       if (kurs) {
         if (weiterZumZiel()) return;
-        uebersicht(kurs);
+        await uebersicht(kurs);
         return;
       }
     } catch (e) {

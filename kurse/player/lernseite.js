@@ -418,7 +418,8 @@
             rm.classList.toggle('richtig', richtig);
             rm.classList.toggle('falsch', !richtig);
             rm.querySelector('.urteil').textContent = richtig ? 'Genau.' : 'Nicht ganz.';
-            rm.querySelector('.urteil-symbol use').setAttribute('href', richtig ? '#i-haken' : '#i-info');
+            // ohne Kreis: Das Zeichen steht hier schon in einem gefüllten Kreis
+            rm.querySelector('.urteil-symbol use').setAttribute('href', richtig ? '#i-haken' : '#i-info-ohne');
           }
         });
         const fertig = index >= faelle.length;

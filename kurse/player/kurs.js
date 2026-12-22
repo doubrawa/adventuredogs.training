@@ -385,6 +385,18 @@
   /* „3-Schritte-Plan“ nicht nach „3-“ umbrechen: Strich hinter einer Ziffer
      wird zum geschützten Bindestrich (U+2011) */
   function ohneUmbruch(text) { return String(text).replace(/(\d)-/g, '$1' + String.fromCharCode(0x2011)); }
+  /* „Sitz – Steh – Sitz“: Gedankenstrich, Mittelpunkt und Pfeil bleiben am Wort davor, sonst
+     beginnt eine Zeile mit ihnen. Sprechtexte bleiben, wie sie sind – der Aufnahmemodus
+     vergleicht ihren Wortlaut. */
+  function bindeStriche(wurzel) {
+    const lauf = document.createTreeWalker(wurzel, NodeFilter.SHOW_TEXT);
+    while (lauf.nextNode()) {
+      const text = lauf.currentNode;
+      if (/ [–·→]/.test(text.data) && !text.parentElement.closest('.sprechtext, style, textarea')) {
+        text.data = text.data.replace(/ ([–·→])/g, String.fromCharCode(0xa0) + '$1');
+      }
+    }
+  }
   /* Fehlerkasten: Überschrift, Erklärung und der Weg zurück zur Übersicht */
   function fuelleFehler(kasten, titel, text) {
     kasten.textContent = '';
@@ -428,20 +440,51 @@
     return mitTeilen('./', teile);
   }
 
-  /* ── Aufnahmemodus ─────────────────────────────────────────────────────── */
-  /* Lädt aufnahme.js (einmal) und liefert window.Aufnahme */
+  /* ── Bei Bedarf nachladen ──────────────────────────────────────────────── */
+  function lade(element, was) {
+    return new Promise(function (ok, fehler) {
+      element.onload = ok;
+      element.onerror = function () { element.remove(); fehler(new Error(was + ' ließ sich nicht laden')); };
+      document.head.appendChild(element);
+    });
+  }
+  function ladeSkript(adresse, was) {
+    const skript = document.createElement('script');
+    skript.src = adresse;
+    return lade(skript, was);
+  }
+  function ladeStil(name) {
+    const stil = document.createElement('link');
+    stil.rel = 'stylesheet';
+    stil.href = new URL(name, ABSPIELER).href;
+    return lade(stil, name);
+  }
+
+  /* Aufnahmemodus: aufnahme.js (einmal), liefert window.Aufnahme */
   let aufnahmeLaden = null;
   function ladeAufnahme() {
     if (!aufnahmeLaden) {
-      aufnahmeLaden = new Promise(function (ok, fehler) {
-        const skript = document.createElement('script');
-        skript.src = new URL('aufnahme.js', ABSPIELER).href;
-        skript.onload = function () { ok(window.Aufnahme); };
-        skript.onerror = function () { fehler(new Error('aufnahme.js ließ sich nicht laden')); };
-        document.head.appendChild(skript);
-      });
+      aufnahmeLaden = ladeSkript(new URL('aufnahme.js', ABSPIELER).href, 'aufnahme.js').then(function () { return window.Aufnahme; });
     }
     return aufnahmeLaden;
+  }
+
+  /* Zeichnungen (einmal), liefert window.Figuren. Hund, Mensch und Bühne gehören zum
+     Abspieler: figuren.js, figuren.css. Was der Kurs damit zeigt, ist Kursinhalt: szenen.js
+     im Kursordner, online verschlüsselt wie Ton und Text. */
+  let figurenLaden = null;
+  async function szenenAdresse(kurs) {
+    if (klartext) return new URL('szenen.js', QUELLE).href;
+    if (!kurs.szenen) throw new Error('Der Kurs hat keine Szenen');
+    return URL.createObjectURL(new Blob([await ladeDatei(kurs.schluessel, kurs.szenen)], { type: 'text/javascript' }));
+  }
+  function ladeFiguren(kurs) {
+    if (!figurenLaden) {
+      figurenLaden = Promise.all([
+        szenenAdresse(kurs), ladeStil('figuren.css'), ladeSkript(new URL('figuren.js', ABSPIELER).href, 'figuren.js')
+      ]).then(function (geladen) { return ladeSkript(geladen[0], 'szenen.js'); }).then(function () { return window.Figuren; });
+    }
+    return figurenLaden;
   }
 
   window.Kurs = {
@@ -452,6 +495,7 @@
     aufnahmeWert: aufnahmeWert,
     ABSPIELER: ABSPIELER.href,
     ladeAufnahme: ladeAufnahme,
+    ladeFiguren: ladeFiguren,
     PRAEFIX: PRAEFIX,
     verfuegbar: verfuegbar,
     normalisiere: normalisiere,
@@ -472,6 +516,7 @@
     element: element,
     symbol: symbol,
     ohneUmbruch: ohneUmbruch,
+    bindeStriche: bindeStriche,
     fuelleFehler: fuelleFehler,
     verlinke: verlinke,
     beiRueckkehr: beiRueckkehr,

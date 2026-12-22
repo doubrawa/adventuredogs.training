@@ -94,7 +94,12 @@
       const weiter = function () { fertig += 1; balken.value = fertig; };
       /* Inhalt und Dateien gleichzeitig holen: Die Namen der Dateien stehen schon im Kursaufbau */
       const geladen = await Promise.all([
-        Kurs.ladeArtikel(kurs, lektion).then(function (a) { weiter(); return a; }),
+        Kurs.ladeArtikel(kurs, lektion).then(async function (a) {
+          weiter();
+          /* Zeichnungen gleich mitladen, damit sie mit ihrer Folie da sind */
+          if (a && a.querySelector('[data-figur]')) await Kurs.ladeFiguren(kurs);
+          return a;
+        }),
         Kurs.dateien(kurs, lektion, null, weiter)
       ]);
       artikel = geladen[0];
@@ -108,6 +113,8 @@
     try {
       einsetzen(artikel, lektion, liste);
       window.Lernseite.starte(document.body.dataset.lektion);
+      Kurs.bindeStriche(buehne);   // nach dem Start: Dann stehen auch die Vorlagen schon auf den Folien
+      if (window.Figuren) window.Figuren.starte(buehne);
     } catch (e) {
       console.error(e);
       fehler('Die Lektion ließ sich nicht starten', 'Lade die Seite bitte neu. Bleibt es dabei, schreib Julia kurz, welche Lektion es war.');

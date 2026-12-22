@@ -118,9 +118,11 @@ button { cursor: pointer; }
 
 /* ── Bühne und Schritte ───────────────────────────────────────────────── */
 .buehne {
+  --rand-x: clamp(16px, 5vw, 96px);
+  --rand-y: clamp(16px, 3vh, 48px);
   flex: 1 0 auto;
   display: flex; flex-direction: column;
-  padding: clamp(16px, 3vh, 48px) clamp(16px, 5vw, 96px);
+  padding: var(--rand-y) var(--rand-x);
 }
 .schritt {
   display: none;
@@ -185,7 +187,7 @@ button { cursor: pointer; }
   margin: -6px 0 0; font-size: clamp(18px, calc(var(--s) * 1.6), 28px);
   font-weight: 500; color: var(--earth-dk);
 }
-.titel h1 { font-size: clamp(38px, calc(var(--s) * 5.2), 96px); font-weight: 900; line-height: 1.04; }
+.titel h1 { font-size: clamp(38px, calc(var(--s) * 5.2), 96px); font-weight: 900; line-height: 1.04; overflow-wrap: break-word; }
 .titel-regel { width: 72px; height: 4px; border-radius: 2px; background: var(--accent); }
 .titel-fakten {
   display: flex; flex-wrap: wrap; gap: 10px 22px;
@@ -301,6 +303,7 @@ button { cursor: pointer; }
   display: inline-block; padding: 0.2em 0.85em; border-radius: 999px;
   font-size: clamp(12px, calc(var(--s) * 1.1), 20px); font-weight: 600; line-height: 1.3;
   letter-spacing: 0.08em; text-transform: uppercase; color: var(--white);
+  background: var(--blue-mid);   /* ohne Farbklasse: sonst stünde Weiß auf Weiß */
 }
 .chip-ja { background: var(--accent-btn); }
 .chip-nein { background: var(--earth); }
@@ -324,7 +327,7 @@ button { cursor: pointer; }
 .beispiel-text { display: flex; flex-direction: column; gap: 18px; }
 .platzhalter-foto {
   display: grid; place-items: center; align-content: center; gap: 12px;
-  aspect-ratio: 4 / 3; padding: 24px;
+  aspect-ratio: 4 / 3; margin: 0; padding: 24px;
   border: 3px dashed var(--blue-mid); border-radius: 22px; background: var(--cream2);
   text-align: center; font-weight: 600; color: var(--blue-mid);
 }
@@ -340,7 +343,7 @@ button { cursor: pointer; }
   flex: 1 0 auto;
   display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
   gap: clamp(14px, 2.4vh, 32px);
-  padding: clamp(24px, min(6vw, 7vh), 96px);
+  padding: clamp(24px, min(6vw, 6.2vh), 96px);
   border-radius: 24px; background: var(--blue); color: var(--white);
 }
 .tafel .schritt-marke { color: var(--accent-lt); }
@@ -630,6 +633,7 @@ button { cursor: pointer; }
   text-align: left;
 }
 .naechste p { margin: 0; }
+.naechste .knopf { flex: none; margin-left: auto; }
 .naechste .klein { font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-lt); }
 .naechste strong { display: block; font-family: 'Playfair Display', Georgia, serif; font-size: 20px; color: var(--blue); }
 .naechste .bald {
@@ -711,6 +715,10 @@ button { cursor: pointer; }
 /* ── Baustein: Mehrfachauswahl ────────────────────────────────────────── */
 .auswahl { display: flex; flex-direction: column; gap: 14px; width: 100%; max-width: 1040px; }
 .auswahl-optionen { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 10px; }
+/* Vier Antworten als 2 × 2: Mit drei Spalten stand die vierte allein in der zweiten Zeile */
+@media (min-width: 641px) {
+  .auswahl-optionen:has(> :nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 .option {
   position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 6px;
   padding: 14px 16px; border: 2px solid var(--blue-lt); border-radius: var(--r-lg);
@@ -803,61 +811,9 @@ button { cursor: pointer; }
 .glied.falsch { border-color: var(--earth); background: var(--nein-flaeche); }
 .glied.falsch .glied-nr { border: 0; background: var(--earth); color: var(--white); }
 
-/* ── Baustein: Trainingskarte (Übungen mit Ziel, Check, Stufen) ───────── */
-/* Kopf einer Übung: Ziel und Material als Felder nebeneinander (dl mit div je Paar) */
-.tk-fakten {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
-  gap: clamp(10px, 1.4vw, 18px); width: 100%; margin: 0;
-}
-.tk-fakt {
-  display: flex; align-items: flex-start; gap: 12px;
-  padding: 12px 16px; border: 2px solid var(--blue-lt); border-radius: var(--r-lg); background: var(--white);
-}
-.tk-fakt > .symbol { width: 22px; height: 22px; margin-top: 2px; color: var(--accent-dk); }
-.tk-fakt dt {
-  font-size: 12px; font-weight: 600; line-height: 1.3; letter-spacing: 0.16em;
-  text-transform: uppercase; color: var(--accent-dk);
-}
-.tk-fakt dd { margin: 2px 0 0; font-size: clamp(15px, calc(var(--s) * 1.3), 21px); line-height: 1.4; }
-/* Anleitung in kurzen Schritten neben dem Video-Platzhalter */
-.tk-schritte { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; counter-reset: tk; }
-.tk-schritte li {
-  display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 12px; align-items: start;
-  font-size: clamp(15px, calc(var(--s) * 1.3), 21px); line-height: 1.4; counter-increment: tk;
-}
-.tk-schritte li::before {
-  content: counter(tk); display: grid; place-items: center; width: 28px; height: 28px; margin-top: 1px;
-  border-radius: 50%; background: var(--blue); color: var(--white); font-size: 14px; font-weight: 600;
-}
-/* Video-Platzhalter: Hier kommt später die Vorführung hin (16 : 9, niedrig genug für den Laptop) */
-.platzhalter-foto.video { aspect-ratio: 16 / 9; width: 100%; max-height: calc(100dvh - 400px); padding: 16px; }
-.platzhalter-foto.video p { margin: 0; max-width: 30ch; font-size: clamp(14px, calc(var(--s) * 1.2), 19px); line-height: 1.35; }
-/* Am Handy nur eine schmale Zeile, sonst läuft der Hörschritt unter die Leiste */
-@media (max-width: 720px) {
-  .platzhalter-foto.video {
-    aspect-ratio: auto; grid-auto-flow: column; justify-content: start; gap: 12px;
-    padding: 10px 14px; border-width: 2px; border-radius: var(--r-lg); text-align: left;
-  }
-  .platzhalter-foto.video .symbol { width: 26px; height: 26px; }
-}
-/* Qualitätscheck: Kreuz für das, was nicht passieren soll, Haken für das Ziel */
-.check-liste {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
-  gap: 10px; width: 100%; margin: 0; padding: 0; list-style: none;
-}
-.check-liste li {
-  display: flex; align-items: flex-start; gap: 12px;
-  padding: 12px 16px; border: 2px solid var(--blue-lt); border-radius: var(--r-lg); background: var(--white);
-  font-size: clamp(15px, calc(var(--s) * 1.35), 22px); line-height: 1.4; text-wrap: pretty;
-}
-.check-liste .symbol { width: 22px; height: 22px; margin-top: 2px; }
-.check-liste .nicht { border-color: var(--earth-hell); background: var(--nein-flaeche); }
-.check-liste .nicht .symbol { color: var(--earth); }
-.check-liste .ja { border-color: var(--accent); background: var(--ja-flaeche); }
-.check-liste .ja .symbol { color: var(--accent-dk); }
-
 /* ── Baustein: Trainingsampel ─────────────────────────────────────────── */
-/* Grün, Gelb, Rot in echten Ampelfarben (--ampel-*, siehe :root). Bis 15.12.2026
+/* Als Tabelle auf dem Druckblatt; auf den Folien steht die Ampel am Hund (figuren.css).
+   Grün, Gelb, Rot in echten Ampelfarben (--ampel-*, siehe :root). Bis 15.12.2026
    waren es Türkis und zwei Erdtöne; das Wort trägt die Bedeutung weiter mit –
    an der Farbe allein hängt nichts. */
 .ampel { display: flex; flex-direction: column; gap: 10px; width: 100%; margin: 0; padding: 0; list-style: none; }
@@ -879,9 +835,6 @@ button { cursor: pointer; }
 .rot .ampel-punkt { background: var(--ampel-rot); }
 .ampel-beobachtung, .ampel-entscheidung { font-size: clamp(15px, calc(var(--s) * 1.3), 21px); line-height: 1.4; text-wrap: pretty; }
 .ampel-entscheidung { font-weight: 600; color: var(--blue); }
-/* Kurzfassung als Erinnerung in den Übungslektionen: drei Signale in einer Reihe */
-.ampel.kurz { flex-direction: row; flex-wrap: wrap; }
-.ampel.kurz .ampel-zeile { flex: 1 1 220px; grid-template-columns: 1fr; gap: 4px; }
 @media (max-width: 760px) {
   .ampel { gap: 8px; }
   .ampel-zeile { grid-template-columns: 1fr; gap: 2px; padding: 8px 12px; }
@@ -1152,6 +1105,15 @@ body[data-art="uebung"].ton-fertig .untertitel { display: none; }
   }
   .titel { grid-template-columns: 1fr; gap: 24px; }
   .titel-foto { order: -1; aspect-ratio: 16 / 10; max-height: none; justify-self: stretch; }
+  .titel h1 { font-size: 34px; }
+  /* Der Startknopf steht am Handy fest am unteren Rand, dort, wo in der Lektion „Weiter“
+     sitzt. Im Fluss lag er bei 390 × 664 in allen Lektionen unter dem Bildrand. */
+  .titel-knoepfe {
+    position: sticky; bottom: 0; z-index: 20; align-self: stretch;
+    margin: 0 calc(-1 * var(--rand-x)); padding: 18px var(--rand-x) calc(12px + env(safe-area-inset-bottom));
+    background: linear-gradient(to top, var(--cream) 76%, transparent);
+  }
+  .titel-knoepfe .knopf { flex: 1 1 auto; padding-inline: 18px; }
   .titel-foto img { object-position: 48% 36%; }
   .beispiel { grid-template-columns: 1fr; }
   .vorschau-marke { display: none; }
@@ -1203,11 +1165,6 @@ body[data-art="uebung"].ton-fertig .untertitel { display: none; }
   .platzhalter-liste { gap: 8px; }
   .platzhalter-liste li { padding: 9px 14px; font-size: 15px; }
   .beispiel { gap: 16px; }
-  /* Qualitätscheck enger: Mit drei Punkten und drei Karten darunter („Check und
-     Stufen“) lief der Schritt bei 390 × 844 sonst unter die Leiste */
-  .check-liste { gap: 8px; }
-  .check-liste li { gap: 10px; padding: 9px 14px; }
-  .check-liste .symbol { width: 20px; height: 20px; }
   /* Abschluss am Handy kompakt: Mit langem Titel der nächsten Lektion und
      drei Knöpfen lief er sonst knapp unter die Leiste. */
   .abschluss { gap: 12px; }

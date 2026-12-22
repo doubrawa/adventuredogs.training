@@ -13,6 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="Adventure Fit">
 <link rel="stylesheet" href="../../assets/fonts.css">
 <link rel="stylesheet" href="../player/lernseite.css">
+<link rel="stylesheet" href="../player/tour.css">
 </head>
 <body data-art="seite">
 
@@ -62,13 +63,32 @@
     </figure>
   </section>
 
-  <section class="uebersicht" id="uebersicht" hidden aria-labelledby="uebersicht-titel">
+  <section class="uebersicht mit-tour" id="uebersicht" hidden aria-labelledby="uebersicht-titel">
+    <!-- Die Tour füllt tour.js: Karte, Stationen und die Woche, in der ihr steht -->
+    <div class="tour" id="tour">
+      <div class="tour-kopf">
+        <div class="tour-karte" id="tour-karte"><div class="tour-blatt"></div></div>
+        <div class="tour-text">
+          <p class="schritt-marke">Onlinekurs · 8 Wochen</p>
+          <h1 id="uebersicht-titel">Adventure Fit</h1>
+          <p class="lead">Alles ist offen. Die Wochen sind eine Empfehlung, kein Pflichtpensum.</p>
+          <a class="knopf knopf-primaer knopf-gross" id="tour-weiter" href="#module">Weiter</a>
+        </div>
+        <ol class="stationen" id="stationen" aria-label="Die acht Wochen"></ol>
+      </div>
+      <section class="woche" aria-labelledby="woche-titel">
+        <div class="woche-text">
+          <p class="schritt-marke" id="woche-marke"></p>
+          <h2 id="woche-titel"></h2>
+          <div class="woche-stand" id="woche-stand"></div>
+          <a class="knopf knopf-geist" id="woche-notiz" href="#module" hidden><svg class="symbol" aria-hidden="true"><use href="#i-drucker"/></svg>Wochennotiz</a>
+        </div>
+        <div class="woche-karten" id="woche-karten"></div>
+      </section>
+    </div>
     <div class="uebersicht-kopf">
-      <p class="schritt-marke">Onlinekurs · 8 Wochen</p>
-      <h1 id="uebersicht-titel">Adventure Fit</h1>
-      <div class="titel-regel"></div>
-      <p class="lead">Schön, dass ihr dabei seid. Hier findet ihr alle Lektionen, Woche für Woche. Alles ist sofort offen; die Wochen sind eine Empfehlung, kein Pflichtpensum. Dein Fortschritt bleibt auf diesem Gerät gespeichert.</p>
-      <p class="lokal-hinweis"><svg class="symbol" aria-hidden="true"><use href="#i-schloss"/></svg>Gut zu wissen: Auf iPhone und iPad im Browser und in Safari am Mac verschwinden Fortschritt, Einträge und der gemerkte Code, wenn du den Kurs sieben Tage lang nicht öffnest, in einem privaten Fenster schon beim Schließen. Am Mac bleiben sie in Chrome, Edge oder Firefox erhalten. Druck dein Arbeitsheft außerdem ab und zu aus oder speichere es als PDF.</p>
+      <h2>Alle Lektionen</h2>
+      <p class="lokal-hinweis"><svg class="symbol" aria-hidden="true"><use href="#i-schloss"/></svg>Gut zu wissen: Dein Fortschritt bleibt auf diesem Gerät gespeichert. Auf iPhone und iPad im Browser und in Safari am Mac verschwinden Fortschritt, Einträge und der gemerkte Code, wenn du den Kurs sieben Tage lang nicht öffnest, in einem privaten Fenster schon beim Schließen. Am Mac bleiben sie in Chrome, Edge oder Firefox erhalten. Druck dein Arbeitsheft außerdem ab und zu aus oder speichere es als PDF.</p>
       <p class="uebersicht-stand" id="uebersicht-stand"></p>
       <a class="knopf knopf-geist" href="arbeitsheft/" data-zum-arbeitsheft><svg class="symbol" aria-hidden="true"><use href="#i-drucker"/></svg>Mein Arbeitsheft</a>
     </div>
@@ -86,6 +106,7 @@
 </footer>
 
 <script src="../player/kurs.js"></script>
+<script src="../player/tour.js"></script>
 <script src="../player/zugang.js"></script>
 </body>
 </html>
