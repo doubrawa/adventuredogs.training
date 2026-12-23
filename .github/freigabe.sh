@@ -18,10 +18,12 @@ ABLAGE=${RUNNER_TEMP:-$(mktemp -d)}
 
 ist_auf_main() { git cat-file -e origin/main:welpenkurs/index.html 2>/dev/null; }
 
+# Die angehaengte Zahl umgeht den Zwischenspeicher, sonst kaeme bis zu zehn Minuten
+# lang noch die alte Antwort.
 ist_online() {
   local seite stand alle=0
   for seite in $NEU; do
-    stand=$(curl -s -o /dev/null -m 20 -w '%{http_code}' "$ADRESSE/$seite" || true)
+    stand=$(curl -s -o /dev/null -m 20 -w '%{http_code}' "$ADRESSE/$seite?frei=$RANDOM$RANDOM" || true)
     [ "$stand" = 200 ] || { echo "  noch nicht online: /$seite ($stand)"; alle=1; }
   done
   return $alle
@@ -83,8 +85,13 @@ warte_auf_website() {
   exit 1
 }
 
+# Wann die Website zuletzt ausgeliefert wurde. Der Stand aus "pages/builds/latest"
+# taugt dafuer nicht: Ueberschneiden sich zwei Bauten, bleibt er auf "errored"
+# stehen, obwohl der zweite durchgelaufen ist (23.12.2026).
+ausgeliefert() { curl -sI -m 20 "$ADRESSE/?frei=$RANDOM$RANDOM" | tr -d '\r' | sed -n 's/^[Ll]ast-[Mm]odified: //p' || true; }
+
 probe() {
-  local leer zweig="probe-${GITHUB_RUN_ID:-lokal}" stand runde
+  local leer zweig="probe-${GITHUB_RUN_ID:-lokal}" vorher nachher runde
   git fetch --quiet origin main
   if ist_auf_main; then echo "Steht schon auf main, nichts zu proben."; return; fi
   hole_fassung
@@ -95,14 +102,18 @@ probe() {
   git push --quiet origin "$leer:refs/heads/$zweig"
   git push --quiet origin --delete "$zweig"
   echo "Schreibrecht: ja."
+  vorher=$(ausgeliefert)
   baue_seite
   for runde in $(seq 1 20); do
     sleep 12
-    stand=$(gh api "repos/$GITHUB_REPOSITORY/pages/builds/latest" --jq .status)
-    [ "$stand" != built ] || break
+    nachher=$(ausgeliefert)
+    if [ -n "$nachher" ] && [ "$nachher" != "$vorher" ]; then
+      echo "Seitenbau: ja, Website neu ausgeliefert ($nachher)."
+      return
+    fi
   done
-  echo "Seitenbau: $stand."
-  [ "$stand" = built ]
+  echo "ABBRUCH: Die Website wurde nicht neu ausgeliefert (zuletzt $vorher)."
+  exit 1
 }
 
 git config user.name  'github-actions[bot]'
