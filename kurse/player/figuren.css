@@ -594,12 +594,13 @@
   .vorfuehrung { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 14px; margin: calc(-1 * var(--rand-y)) calc(-1 * var(--rand-x)) 0; }
   /* Höhe nach dem Fenster, damit Bild und Schritte zusammen zu sehen sind, auch mit der
      Adressleiste von Safari. Bleibt unter dem Text Platz, wächst das Bild hinein. Die
-     Zeichnung zeigt immer ihren ganzen Ausschnitt. */
-  .vorfuehrung > [data-figur] { flex: 1 0 auto; min-height: 0; height: clamp(140px, 24vh, 260px); max-height: 40vh; }
+     Zeichnung zeigt immer ihren ganzen Ausschnitt. --bildmass verkleinert die Höhe beim Lesen,
+     weil dort der Text groß in der Leiste steht (lernseite.css). */
+  .vorfuehrung > [data-figur] { flex: 1 0 auto; min-height: 0; height: calc(var(--bildmass, 1) * clamp(140px, 24vh, 260px)); max-height: 40vh; }
   /* Steht viel daneben, gibt das Bild ein Stück Höhe ab */
-  .vorfuehrung:has(.anleitung, .merke-liste) > [data-figur] { height: clamp(130px, 21.5vh, 240px); }
-  .vorfuehrung:has(.mitlauf > :nth-child(7), .pruefung > :nth-child(7), .eng, .aufbau > :nth-child(4), [data-vorlage] > .lead) > [data-figur] { height: clamp(116px, 19vh, 220px); }
-  .vorfuehrung:has(.aufbau ~ .fazit) > [data-figur], .vorfuehrung.halb > [data-figur] { height: clamp(100px, 15vh, 200px); }
+  .vorfuehrung:has(.anleitung, .merke-liste) > [data-figur] { height: calc(var(--bildmass, 1) * clamp(130px, 21.5vh, 240px)); }
+  .vorfuehrung:has(.mitlauf > :nth-child(7), .pruefung > :nth-child(7), .eng, .aufbau > :nth-child(4), [data-vorlage] > .lead) > [data-figur] { height: calc(var(--bildmass, 1) * clamp(116px, 19vh, 220px)); }
+  .vorfuehrung:has(.aufbau ~ .fazit) > [data-figur], .vorfuehrung.halb > [data-figur] { height: calc(var(--bildmass, 1) * clamp(100px, 15vh, 200px)); }
   .halb .baum-pfeil { height: 22px; }
   .halb .baum-gabel { height: 32px; }
   .halb .karte-warnung { font-size: 13px; }
@@ -659,7 +660,7 @@
   .tafel.mit-bild .tafel-worte { gap: 11px; padding: 0 22px 22px; }
   .tafel.mit-bild h2 { font-size: 32px; }
   .tafel.mit-bild .lead, .tafel.mit-bild .tafel-zitat { font-size: 17px; line-height: 1.45; }
-  .tafel.mit-bild [data-figur] { flex: 1 0 auto; min-height: 0; height: clamp(130px, 22vh, 240px); max-height: 40vh; }
+  .tafel.mit-bild [data-figur] { flex: 1 0 auto; min-height: 0; height: calc(var(--bildmass, 1) * clamp(130px, 22vh, 240px)); max-height: 40vh; }
   .titel-foto[data-figur] { aspect-ratio: 16 / 9; }
   .abschluss-bild { width: 132px; }
   .merke-liste.schlicht .merke-text { font-size: 17px; }

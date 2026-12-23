@@ -30,6 +30,7 @@
   <symbol id="i-kamera" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3.5"/></symbol>
   <symbol id="i-drucker" viewBox="0 0 24 24"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7" rx="1"/></symbol>
   <symbol id="i-text" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7 15h4M14 15h3M7 11h2M12 11h5"/></symbol>
+  <symbol id="i-buch" viewBox="0 0 24 24"><path d="M12 7v13M3 5h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5v13h-6a3 3 0 0 0-3 2 3 3 0 0 0-3-2H3z"/></symbol>
   <symbol id="i-uhr" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 7v5l3 2"/></symbol>
   <symbol id="i-kopfhoerer" viewBox="0 0 24 24"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></symbol>
   <symbol id="i-hand" viewBox="0 0 24 24"><path d="M18 11V6a2 2 0 0 0-4 0M14 10V4a2 2 0 0 0-4 0v2M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-6-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></symbol>
@@ -73,13 +74,13 @@
   <p class="untertitel" id="untertitel"></p>
   <div class="steuerung" id="steuerung">
     <button type="button" class="rund st-zurueck" id="zurueck" aria-label="Zurück"><svg class="symbol" aria-hidden="true"><use href="#i-links"/></svg></button>
-    <button type="button" class="rund st-spielen" id="spielen" aria-label="Abspielen"><svg class="symbol voll als-spielen" aria-hidden="true"><use href="#i-spielen"/></svg><svg class="symbol voll als-pause" aria-hidden="true"><use href="#i-pause"/></svg></button>
+    <button type="button" class="rund st-spielen" id="spielen" aria-label="Abspielen"><svg class="symbol voll als-spielen" aria-hidden="true"><use href="#i-spielen"/></svg><svg class="symbol voll als-pause" aria-hidden="true"><use href="#i-pause"/></svg><svg class="symbol als-anhoeren" aria-hidden="true"><use href="#i-kopfhoerer"/></svg></button>
     <div class="st-zeit">
       <span id="zeit-jetzt">0:00</span>
       <input type="range" id="regler" min="0" max="0" step="0.1" value="0" aria-label="Stelle in der Aufnahme">
       <span id="zeit-gesamt">0:00</span>
     </div>
-    <button type="button" class="rund st-text" id="text-schalter" aria-pressed="true" aria-label="Untertitel"><svg class="symbol" aria-hidden="true"><use href="#i-text"/></svg></button>
+    <button type="button" class="rund st-text" id="text-schalter" aria-pressed="true"><svg class="symbol" aria-hidden="true"><use href="#i-text"/></svg><span>Text</span></button>
     <button type="button" class="rund st-optionen" id="optionen-knopf" popovertarget="optionen" aria-expanded="false" aria-label="Einstellungen"><svg class="symbol" aria-hidden="true"><use href="#i-optionen"/></svg></button>
     <button type="button" class="knopf knopf-primaer st-weiter" id="weiter">Weiter<svg class="symbol" aria-hidden="true"><use href="#i-rechts"/></svg></button>
   </div>

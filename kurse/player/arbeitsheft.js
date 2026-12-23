@@ -100,7 +100,7 @@
   /* Im Abspieler beginnt jede Regel mit body[data-lektion="<id>"]
      (pruefen.mjs mahnt alles andere an). Hier trägt das .ah-blatt diese
      Kennung. Was nicht so beginnt oder am Zustand von body hängt
-     (body[…][data-art=…], body[…].ohne-text), bleibt draußen, ebenso
+     (body[…][data-art=…], body[…][data-modus=…]), bleibt draußen, ebenso
      @keyframes und Ähnliches. @media print gilt im Heft auch auf dem
      Bildschirm, wie die Gestaltung der Blätter. */
   function lektionsStile(text, kennung) {

@@ -78,7 +78,7 @@
   /* Jeder Kurs hat seinen eigenen Bereich; alle Schlüssel beginnen mit
      adk-kurs:<kurs>:
        code, schluessel, hinweis   Zugang (siehe unten, als Text)
-       einstellungen:<name>        Tempo, Untertitel, automatisch weiter – für den ganzen Kurs
+       einstellungen:<name>        Tempo, Anhören oder Lesen (modus), automatisch weiter – für den ganzen Kurs
        <lektion>:<name>            Fortschritt (schritt, anzahl, fertig) und Übungsstände
        <lektion>:feld:<name>       Eingaben einer Lektion
        kurs:feld:<name>            kursweite Eingaben (data-feld="kurs:<name>")

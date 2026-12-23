@@ -11,7 +11,8 @@
      uebung     Mitmachen; wartet, bis man selbst auf „Weiter“ tippt
      abschluss  letzter Schritt
    data-ton nennt die Aufnahme, <p class="sprechtext"> den Text dazu. Derselbe
-   Text läuft als Untertitel mit; die Platzhalterstimme liest ihn ebenfalls.
+   Text steht unten in der Leiste; die Platzhalterstimme liest ihn ebenfalls.
+   Wer lernt, wählt zwischen Anhören, Lesen und Beidem (body[data-modus]).
    Sprechen in einem Kurs mehrere, nennt data-sprecher="Lena" am Sprechtext,
    wer spricht: Der Name steht dann vor dem Untertitel.
 
@@ -30,7 +31,7 @@
     const body = doc.body;
     const Kurs = window.Kurs;
     const speicher = Kurs.ablage(lektion + ':');          // Fortschritt und Übungsstände dieser Lektion
-    const einstellungen = Kurs.ablage('einstellungen:');  // Tempo, Untertitel, automatisch weiter: für den ganzen Kurs
+    const einstellungen = Kurs.ablage('einstellungen:');  // Tempo, Anhören oder Lesen, automatisch weiter: für den ganzen Kurs
     const geraet = Kurs.ablage('');                       // Felder, Schlüssel über Kurs.feldSchluessel
 
     if (new URLSearchParams(location.search).has('pruefen')) doc.documentElement.classList.add('pruefen');
@@ -120,7 +121,7 @@
     }
     function setzeSpielt(an) {
       knopfSpielen.classList.toggle('spielt', an);
-      knopfSpielen.setAttribute('aria-label', an ? 'Pause' : 'Abspielen');
+      knopfSpielen.setAttribute('aria-label', liest() ? 'Anhören' : an ? 'Pause' : 'Abspielen');
     }
     function spiele() {
       const versuch = ton.play();
@@ -166,8 +167,11 @@
       zeitGesamt.textContent = '';
     });
 
+    function anhalten() { wiedergabe = false; clearTimeout(weiterTimer); ton.pause(); }
+
     knopfSpielen.addEventListener('click', function () {
       clearTimeout(weiterTimer);
+      if (liest()) { waehleModus('beides'); return; }
       if (!ton.getAttribute('src')) return;
       if (ton.paused) { wiedergabe = true; spiele(); } else { wiedergabe = false; ton.pause(); }
     });
@@ -231,14 +235,78 @@
     }
     zeigeOptionen();
 
-    /* ── Untertitel ein/aus ────────────────────────────────────────────────── */
-    function setzeText(an) {
-      body.classList.toggle('ohne-text', !an);
-      knopfText.setAttribute('aria-pressed', String(an));
-      einstellungen.schreiben('text', an);
+    /* ── Anhören, lesen oder beides ────────────────────────────────────────── */
+    /* Eine Wahl für den ganzen Kurs, auf dem Deckblatt über dem Startknopf und in den
+       Einstellungen. In der Leiste schaltet „Text“ den Text aus und ein; beim Lesen
+       steht statt der Abspieltaste der Kopfhörer da und holt den Ton zurück. */
+    const MODI = [
+      { name: 'anhoeren', wort: 'Anhören', symbole: ['i-kopfhoerer'] },
+      { name: 'lesen', wort: 'Lesen', symbole: ['i-buch'] },
+      { name: 'beides', wort: 'Beides', symbole: ['i-kopfhoerer', 'i-buch'] }
+    ];
+    function liest() { return body.dataset.modus === 'lesen'; }
+    function zeigeModus(name) {
+      body.dataset.modus = name;
+      knopfText.setAttribute('aria-pressed', String(name !== 'anhoeren'));
+      doc.querySelectorAll('.modus-wahl input').forEach(function (k) { k.checked = k.value === name; });
+      setzeSpielt(!ton.paused);
     }
-    knopfText.addEventListener('click', function () { setzeText(body.classList.contains('ohne-text')); });
-    setzeText(einstellungen.lesen('text', true) !== false);
+    function waehleModus(name) {
+      const lasVorher = liest();
+      einstellungen.schreiben('modus', name);
+      zeigeModus(name);
+      if (liest()) {
+        anhalten();
+        body.classList.remove('ton-fertig');   // sonst bliebe der Text einer Übung nach dem Ton weg
+      } else if (lasVorher && ton.getAttribute('src')) {
+        wiedergabe = true;
+        spiele();
+      }
+      if (knopfOptionen.getAttribute('aria-expanded') === 'true') platziereOptionen();
+    }
+    /* gruppe hält die Knöpfe einer Auswahl zusammen; davon gibt es zwei auf der Seite */
+    function baueModusWahl(gruppe) {
+      const feld = doc.createElement('fieldset');
+      const frage = doc.createElement('legend');
+      const reihe = doc.createElement('div');
+      feld.className = 'wahl modus-wahl';
+      frage.textContent = 'Anhören oder lesen?';
+      reihe.className = 'wahl-optionen';
+      MODI.forEach(function (m) {
+        const zeile = doc.createElement('label');
+        const knopf = doc.createElement('input');
+        const wort = doc.createElement('span');
+        knopf.type = 'radio';
+        knopf.name = gruppe;
+        knopf.value = m.name;
+        knopf.addEventListener('change', function () { waehleModus(m.name); });
+        m.symbole.forEach(function (s) { wort.appendChild(Kurs.symbol(s)); });
+        wort.append(m.wort);
+        zeile.append(knopf, wort);
+        reihe.appendChild(zeile);
+      });
+      feld.append(frage, reihe);
+      return feld;
+    }
+    function baueDeckblattWahl() {
+      const knoepfe = doc.querySelector('.titel-knoepfe');
+      if (!knoepfe) return;
+      const hinweis = doc.createElement('p');
+      hinweis.className = 'titel-hinweis';
+      hinweis.textContent = 'Ändern kannst du das jederzeit unten in der Leiste, auch das Tempo.';
+      knoepfe.prepend(baueModusWahl('modus-deckblatt'));
+      knoepfe.append(hinweis);
+    }
+    knopfText.addEventListener('click', function () { waehleModus(body.dataset.modus === 'beides' ? 'anhoeren' : 'beides'); });
+    /* Beim Einsprechen gibt es nichts zu wählen: Den Text zeigt dort die Aufnahmeleiste */
+    if (Kurs.aufnahme) {
+      zeigeModus('beides');
+    } else {
+      baueDeckblattWahl();
+      optionen.prepend(baueModusWahl('modus-einstellungen'));
+      const gemerkt = einstellungen.lesen('modus', 'beides');
+      zeigeModus(MODI.some(function (m) { return m.name === gemerkt; }) ? gemerkt : 'beides');
+    }
 
     /* ── Schritt zeigen ────────────────────────────────────────────────────── */
     function zeige(n) {
@@ -294,7 +362,7 @@
     knopfWeiter.addEventListener('click', function () { zeige(aktuell + 1); });
     knopfZurueck.addEventListener('click', function () { zeige(aktuell - 1); });
     doc.querySelectorAll('[data-start]').forEach(function (b) {
-      b.addEventListener('click', function () { wiedergabe = true; zeige(Number(b.dataset.start) || 1); });
+      b.addEventListener('click', function () { wiedergabe = !liest(); zeige(Number(b.dataset.start) || 1); });
     });
     doc.querySelectorAll('[data-gehe]').forEach(function (b) {
       b.addEventListener('click', function () { zeige(Number(b.dataset.gehe)); });
@@ -304,7 +372,7 @@
       if (ev.target.closest('input, textarea, select, [contenteditable]')) return;
       if (ev.key === 'ArrowRight') { ev.preventDefault(); zeige(aktuell + 1); }
       else if (ev.key === 'ArrowLeft') { ev.preventDefault(); zeige(aktuell - 1); }
-      else if ((ev.key === ' ' || ev.key === 'k') && !ev.target.closest('button, a, summary')) {
+      else if ((ev.key === ' ' || ev.key === 'k') && !liest() && !ev.target.closest('button, a, summary')) {   // beim Lesen blättert die Leertaste
         ev.preventDefault();
         knopfSpielen.click();
       }
@@ -744,7 +812,7 @@
       schritte: schritte,
       aktuell: function () { return aktuell; },
       zeige: zeige,
-      anhalten: function () { wiedergabe = false; clearTimeout(weiterTimer); ton.pause(); },
+      anhalten: anhalten,
       tonNeu: function (schritt) { if (schritte[aktuell] === schritt) ladeTon(schritt); }
     };
 

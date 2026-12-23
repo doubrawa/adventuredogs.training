@@ -206,6 +206,14 @@ button { cursor: pointer; }
 .titel-ziel strong { font-weight: 600; color: var(--blue); }
 .titel-knoepfe { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 6px; }
 .titel-hinweis { margin: 0; max-width: 52ch; font-size: 14px; color: var(--text-lt); }
+/* Anhören, lesen oder beides (lernseite.js): eine Zeile über dem Startknopf, der Hinweis dazu rechts
+   daneben, damit das Deckblatt nicht höher wird. Noch einmal steht die Auswahl in den Einstellungen. */
+.titel-knoepfe .modus-wahl { flex: 1 0 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-bottom: 4px; }
+.titel-knoepfe .modus-wahl legend { float: left; margin: 0; }   /* erst damit ordnet sich die Frage in die Zeile ein */
+.titel-knoepfe .titel-hinweis { flex: 1 1 200px; max-width: 36ch; line-height: 1.4; }
+#fortsetzen:not([hidden]) ~ .titel-hinweis { display: none; }   /* Wer schon mittendrin ist, kennt die Leiste */
+.modus-wahl span { gap: 8px; }
+.modus-wahl .symbol { width: 18px; height: 18px; }
 .titel-foto {
   width: 100%; aspect-ratio: 4 / 5; max-height: calc(100dvh - 220px);
   margin: 0; justify-self: end; overflow: hidden;
@@ -1000,7 +1008,7 @@ body[data-art="titel"] .dock { display: none; }
   text-align: center; font-size: clamp(16px, 1.15vw, 20px); line-height: 1.45;
   text-wrap: balance;
 }
-.untertitel:empty, body.ohne-text .untertitel { display: none; }
+.untertitel:empty, body[data-modus="anhoeren"] .untertitel { display: none; }
 /* Sprechen in einem Kurs mehrere (data-sprecher), steht der Name vor dem Untertitel */
 .sprecher-name {
   display: inline-block; margin-right: 6px; padding: 1px 9px; border-radius: 999px; vertical-align: 0.12em;
@@ -1048,6 +1056,29 @@ body[data-art="uebung"].ton-fertig .untertitel { display: none; }
 .st-zeit input[type="range"] { flex: 1; min-width: 60px; margin: 0; accent-color: var(--accent-btn); cursor: pointer; }
 .ohne-ton .st-spielen, .ohne-ton .st-zeit { opacity: 0.35; pointer-events: none; }
 .st-weiter { padding: 10px 20px 10px 24px; }
+.st-text { display: flex; justify-content: center; gap: 8px; width: auto; padding: 0 16px 0 13px; border-radius: 999px; font-size: 15px; font-weight: 600; }
+
+/* Lesen: kein Ton, dafür steht der Text groß in der Leiste. Auf breiten Schirmen zwischen „Zurück“
+   und „Weiter“, so braucht er kaum mehr Höhe als Untertitel und Zeitleiste; sonst über den Knöpfen. */
+.st-spielen .als-anhoeren { display: none; }
+body[data-modus="lesen"] :is(.st-zeit, .st-text, .st-spielen .symbol.voll) { display: none; }
+body[data-modus="lesen"] .st-spielen { width: 44px; height: 44px; border: 1.5px solid var(--blue-lt); background: var(--white); color: var(--blue); }
+body[data-modus="lesen"] .st-spielen .als-anhoeren { display: block; width: 20px; height: 20px; }
+body[data-modus="lesen"] .untertitel {
+  max-width: 80ch; text-align: left; text-wrap: pretty;
+  font-size: clamp(18px, 1.45vw, 27px); line-height: 1.5;
+}
+@media (min-width: 1001px) {
+  /* :where hält das Gewicht klein: Auf dem Deckblatt und bei Fehlern bleibt die Leiste ausgeblendet */
+  :where(body[data-modus="lesen"]) .dock {
+    display: grid; align-items: center; gap: 14px;
+    grid-template-columns: auto minmax(0, 1fr) auto auto auto;
+    grid-template-areas: "zurueck lesetext spielen optionen weiter";
+    padding-inline: max(clamp(12px, 4vw, 48px), calc((100% - 1280px) / 2));
+  }
+  body[data-modus="lesen"] .steuerung { display: contents; }
+  body[data-modus="lesen"] .untertitel { grid-area: lesetext; width: 100%; margin-block: 4px; }   /* volle Breite: Der Text beginnt auf jeder Folie an derselben Kante */
+}
 
 .optionen {
   position: fixed; inset: auto; margin: 0;
@@ -1060,6 +1091,15 @@ body[data-art="uebung"].ton-fertig .untertitel { display: none; }
   .optionen { display: none; }
 }
 .optionen-titel { margin: 0 0 8px; font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-lt); }
+.optionen .modus-wahl { margin-bottom: 16px; }
+.optionen .modus-wahl legend { font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-lt); }
+.optionen .modus-wahl .wahl-optionen { flex-wrap: nowrap; gap: 6px; }
+.optionen .modus-wahl label { flex: 1; }
+.optionen .modus-wahl span { flex: 1; justify-content: center; min-height: 40px; padding: 0; border-radius: 10px; font-size: 15px; font-weight: 600; color: var(--blue); }
+.optionen .modus-wahl input:checked + span { color: var(--white); }
+.optionen .modus-wahl .symbol { display: none; }
+/* Tempo und Weiterblättern gehören zum Ton */
+body[data-modus="lesen"] .optionen :is(.optionen-titel, .tempo-wahl, .schalter) { display: none; }
 .tempo-wahl { display: flex; gap: 6px; margin-bottom: 16px; }
 .tempo-wahl button {
   flex: 1; min-height: 40px; padding: 0;
@@ -1111,9 +1151,17 @@ body[data-art="uebung"].ton-fertig .untertitel { display: none; }
   .titel-knoepfe {
     position: sticky; bottom: 0; z-index: 20; align-self: stretch;
     margin: 0 calc(-1 * var(--rand-x)); padding: 18px var(--rand-x) calc(12px + env(safe-area-inset-bottom));
-    background: linear-gradient(to top, var(--cream) 76%, transparent);
+    background: linear-gradient(to top, var(--cream) calc(100% - 16px), transparent);
   }
   .titel-knoepfe .knopf { flex: 1 1 auto; padding-inline: 18px; }
+  /* Die Auswahl steht mit dem Startknopf fest unten: drei gleich breite Knöpfe, die Frage nur zum Vorlesen */
+  .titel-knoepfe .modus-wahl { display: block; margin: 0; }
+  .titel-knoepfe .titel-hinweis { display: none; }
+  .titel-knoepfe .modus-wahl legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .titel-knoepfe .modus-wahl .wahl-optionen { flex-wrap: nowrap; gap: 8px; }
+  .titel-knoepfe .modus-wahl label { flex: 1 1 0; }
+  .titel-knoepfe .modus-wahl span { flex: 1; justify-content: center; padding-inline: 8px; }
+  .titel-knoepfe .modus-wahl .symbol { display: none; }
   .titel-foto img { object-position: 48% 36%; }
   .beispiel { grid-template-columns: 1fr; }
   .vorschau-marke { display: none; }
@@ -1129,12 +1177,20 @@ body[data-art="uebung"].ton-fertig .untertitel { display: none; }
   }
   .st-spielen { justify-self: center; }
   .st-weiter { padding: 10px 16px 10px 20px; }
+  .st-text { width: 44px; padding: 0; }
+  .st-text span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   /* Höchstens vier Zeilen Untertitel am Handy, der Rest scrollt in der Leiste:
      Lange Sprechtexte machten die Leiste sonst so hoch, dass Inhalt darunter lag. */
   .untertitel {
     max-height: calc(4 * 1.4em); margin-bottom: 8px; overflow-y: auto; overscroll-behavior: contain;
     font-size: 15px; line-height: 1.4;
   }
+  /* Beim Lesen fällt die Zeitleiste weg, dafür stehen mehr und größere Zeilen da. Die Zeichnungen
+     fangen kleiner an und wachsen, wo Platz bleibt. */
+  body[data-modus="lesen"] { --bildmass: 0.68; }
+  body[data-modus="lesen"] .untertitel { max-height: min(42dvh, calc(10 * 1.5em)); font-size: 17px; line-height: 1.5; }
+  body[data-modus="lesen"] .steuerung { grid-template-columns: auto auto auto minmax(0, 1fr); grid-template-areas: "zurueck spielen optionen weiter"; }
+  body[data-modus="lesen"] .st-weiter { justify-self: end; }
   /* Kopf am Handy kompakt: Die Höhe gehört der Bühne */
   .kopf { padding-top: 8px; padding-bottom: 10px; }
   .kopf-logo { width: 34px; height: 34px; }
