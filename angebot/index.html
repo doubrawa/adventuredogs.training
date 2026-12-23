@@ -455,6 +455,32 @@
   .offer-card.highlight .offer-body p { font-size: 15px; }
 
 
+  /* ── GUTSCHEIN ── rechts eine Karte aus dem Einzeltrainingsfoto, das weiter
+     oben auf der Seite ohnehin geladen ist. */
+  .gutschein {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 120px); align-items: center;
+    padding: 80px 7%; background: var(--cream2); scroll-margin-top: 60px;
+  }
+  .gutschein-text { max-width: 620px; }
+  .gutschein h2 { font-family: 'Playfair Display', serif; font-size: clamp(26px, 3vw, 40px); font-weight: 700; line-height: 1.15; color: var(--blue); margin-bottom: 14px; }
+  .gutschein-text p { font-size: clamp(16px, 1vw, 20px); line-height: 1.7; font-weight: 300; color: var(--text-lt); margin-bottom: 14px; }
+  .gutschein-text .btn-primary { margin-top: 10px; }
+  .gutschein-karte {
+    display: grid; grid-template-columns: 38% minmax(0, 1fr); width: 100%; max-width: clamp(480px, 34vw, 760px); aspect-ratio: 1.6; overflow: hidden; justify-self: end; container-type: inline-size;
+    background: var(--white); border-radius: var(--r-lg); box-shadow: var(--shadow); rotate: -1.5deg;
+  }
+  .gutschein-karte img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .gutschein-karte > img { object-position: 72% 50%; }
+  .gutschein-karte div { display: flex; flex-direction: column; justify-content: center; padding: 5cqw 6cqw; border-left: 2px dashed var(--cream2); }
+  .gutschein-karte div img { width: clamp(36px, 9cqw, 64px); height: auto; margin-bottom: 2.4cqw; }
+  .gutschein-karte strong { font-family: 'Playfair Display', serif; font-size: clamp(22px, 6cqw, 42px); font-weight: 700; line-height: 1.1; color: var(--blue); }
+  .gutschein-karte span { font-size: clamp(13px, 2.7cqw, 18px); line-height: 1.5; color: var(--text-lt); }
+  .gutschein-karte .gutschein-zeile { margin-top: 2.4cqw; padding-bottom: 0.6cqw; border-bottom: 1px dotted var(--text-lt); font-size: clamp(12px, 2.4cqw, 16px); }
+  @media (max-width: 860px) {
+    .gutschein { grid-template-columns: 1fr; padding: 60px 7%; }
+    .gutschein-karte { justify-self: start; max-width: 520px; }
+  }
+
   /* ── CTA BANNER ── */
   .cta-banner {
     background: linear-gradient(135deg, var(--blue) 0%, var(--blue-mid) 100%);
@@ -1221,6 +1247,29 @@
     </div>
   </section>
 
+  <!-- GUTSCHEIN -->
+  <section class="gutschein" id="gutschein">
+    <div class="gutschein-text">
+      <p class="termine-eyebrow">Zum Verschenken</p>
+      <h2>Gutschein verschenken</h2>
+      <p>Zum Einzug des neuen Hundes oder einfach so: Ein Gutschein fürs Einzeltraining passt immer, denn wir üben genau das, was die beiden gerade brauchen.</p>
+      <p>Im Buchungsportal suchst du ein Motiv aus, trägst ein, von wem und für wen der Gutschein ist, und bezahlst ihn gleich dort.</p>
+      <a href="https://adventuredogs.123hundeschule.de/gutscheine" class="btn-primary">Gutschein aussuchen
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+      </a>
+    </div>
+    <div class="gutschein-karte" aria-hidden="true">
+      <img src="../assets/service-einzeltraining.webp" width="1080" height="1080" alt="" loading="lazy">
+      <div>
+        <img src="../assets/logo-144.webp" width="144" height="144" alt="" loading="lazy">
+        <strong>Gutschein</strong>
+        <span>für ein Einzeltraining</span>
+        <span class="gutschein-zeile">Für</span>
+        <span class="gutschein-zeile">Von</span>
+      </div>
+    </div>
+  </section>
+
   <!-- CTA BANNER -->
   <div class="cta-banner">
     <h2>Nicht sicher, was zu euch passt?</h2>
@@ -1261,6 +1310,7 @@
       <li><a href="../alltagstipps/">Alltagstipps</a></li>
       <li><a href="../kontakt/">Kontakt &amp; Anfahrt</a></li>
       <li><a href="../angebot/#termine">Termine buchen</a></li>
+      <li><a href="../angebot/#gutschein">Gutscheine</a></li>
     </ul>
   </div>
   <div>
