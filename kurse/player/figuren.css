@@ -170,7 +170,8 @@
 .mo-fuge { fill: none; stroke: var(--blue-lt); stroke-width: 2.8; stroke-linecap: round; }
 .mo-box { fill: var(--blue); }
 .mo-ton { fill: var(--blue-mid); }
-.mo-note { fill: var(--blue); stroke: var(--blue); stroke-width: 1.7; stroke-linecap: round; }
+/* Heller Rand: Die Noten steigen auch vor dem dunklen Fenster auf */
+.mo-note { fill: var(--accent-btn); stroke: var(--white); stroke-width: 2.4; stroke-linejoin: round; paint-order: stroke; }
 .mo-hoehle { fill: var(--blue-mid); }
 .mo-hoehle-innen { fill: color-mix(in oklch, var(--blue) 82%, var(--blue-mid)); }
 .mo-kissen { fill: var(--accent-lt); }

@@ -160,6 +160,8 @@ window.Szenenbau = (function (F) {
   /* ── Möbel ────────────────────────────────────────────────────────────── */
   /* Maße in Zentimetern wie Hund und Mensch, x = linke Kante oder Mitte (m). Boden y = 0;
      was an der Wand steht, steht etwas höher. */
+  /* Zwei Achtel mit Balken: Hals, Balken, Hals, Kopf, Kopf */
+  const NOTE = 'M-1.5 0 V-11.6 H0.2 V0 Z M-1.5 -12 L7.2 -14.5 V-10.7 L-1.5 -8.2 Z M5.5 -13.6 H7.2 V-3 H5.5 Z M0.2 0 a3 2.4 0 1 1 -6 0 a3 2.4 0 1 1 6 0 Z M7.2 -3 a3 2.4 0 1 1 -6 0 a3 2.4 0 1 1 6 0 Z';
   const MOEBEL = {
     teppich: function (e, m, breit) { el('ellipse', { class: 'mo-teppich', cx: m, cy: 4, rx: breit / 2, ry: 11 }, e); },
     bild: function (e, x, y) {
@@ -203,12 +205,12 @@ window.Szenenbau = (function (F) {
       el('path', { class: 'mo-schrank', d: 'M' + x + ' -62 H' + (x + 104) + ' V-8 H' + x + ' Z' }, e);
       el('path', { class: 'mo-fuge', d: 'M' + (x + 52) + ' -60 V-10 M' + (x + 42) + ' -42 h-6 M' + (x + 62) + ' -42 h6' }, e);
     },
-    /* Lautsprecher; spielt(t, an) lässt Noten steigen */
+    /* Lautsprecher; spielt(t, an) lässt Noten steigen, an: 0..1 */
     musik: function (e, x, y) {
       el('rect', { class: 'mo-box', x: x, y: y - 24, width: 38, height: 24, rx: 4 }, e);
       el('circle', { class: 'mo-ton', cx: x + 12, cy: y - 12, r: 6 }, e);
       el('circle', { class: 'mo-ton', cx: x + 28, cy: y - 12, r: 4 }, e);
-      const noten = [0, 1, 2].map(function () { return el('path', { class: 'mo-note', d: 'M0 0 V-11 L7 -13 V-3 M0 0 a2.9 2.4 0 1 1 -5.8 0 a2.9 2.4 0 1 1 5.8 0 M7 -3 a2.9 2.4 0 1 1 -5.8 0 a2.9 2.4 0 1 1 5.8 0' }, e); });
+      const noten = [0, 1, 2].map(function () { return el('path', { class: 'mo-note', d: NOTE }, e); });
       return function (t, an) {
         noten.forEach(function (n, i) {
           const u = rest(t * 0.36 + i / 3, 1);
