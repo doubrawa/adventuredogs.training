@@ -14,7 +14,8 @@ Kopfzeile am Handy zeigt. Oben bleibt Luft, weil dort Logo und Menue liegen.
 
 Die Startseite ist eine Ausnahme: Ihr Bild ist ein <img>, der Ausschnitt
 entsteht dort ueber object-position. Sie bekommt das ganze Bild, nur kleiner,
-und waehlt es ueber srcset.
+und waehlt es ueber srcset. Auch Alleinbleiben hat ein <img> mit srcset, dort
+aber mit eigenem Ausschnitt wie die uebrigen Seiten.
 
 Idempotent wie generate-thumbs.py: gebaut wird nur, was fehlt oder aelter ist
 als seine Quelle. --force erzwingt alles.

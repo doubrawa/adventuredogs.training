@@ -55,7 +55,7 @@
     --accent-lt: oklch(80% 0.09 185);
     --white:    #fff;
     --r-lg:     14px;
-    --shadow:   0 4px 32px oklch(0% 0 0 / 0.10);
+    --shadow:   0 4px 32px rgb(0 0 0 / 0.10);
   }
 
   html { scroll-behavior: smooth; }
@@ -69,9 +69,9 @@
     transition: background 0.3s, box-shadow 0.3s;
   }
   nav.site-nav.scrolled {
-    background: oklch(97% 0.01 80 / 0.96);
+    background: rgb(249 244 238 / 0.96);
     backdrop-filter: blur(12px);
-    box-shadow: 0 1px 20px oklch(0% 0 0 / 0.07);
+    box-shadow: 0 1px 20px rgb(0 0 0 / 0.07);
   }
   .nav-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
   .nav-logo img { width: 46px; height: 46px; }
@@ -81,7 +81,7 @@
   }
   nav.site-nav.scrolled .nav-logo-text { color: var(--blue); }
   .nav-links { display: flex; gap: 30px; list-style: none; }
-  .nav-links a { text-decoration: none; font-size: 13.5px; font-weight: 500; color: oklch(100% 0 0 / 0.88); transition: color 0.2s; }
+  .nav-links a { text-decoration: none; font-size: 13.5px; font-weight: 500; color: rgb(255 255 255 / 0.88); transition: color 0.2s; }
   nav.site-nav.scrolled .nav-links a { color: var(--text); }
   .nav-links a:hover, .nav-links a.active { color: var(--white); font-weight: 700; }
   nav.site-nav.scrolled .nav-links a:hover, nav.site-nav.scrolled .nav-links a.active { color: var(--text); font-weight: 700; }
@@ -106,17 +106,17 @@
   .hero-overlay {
     position: absolute; inset: 0;
     background: linear-gradient(to bottom,
-      oklch(0% 0 0 / 0.2) 0%,
-      oklch(0% 0 0 / 0.05) 35%,
-      oklch(0% 0 0 / 0.6) 75%,
-      oklch(0% 0 0 / 0.78) 100%
+      rgb(0 0 0 / 0.2) 0%,
+      rgb(0 0 0 / 0.05) 35%,
+      rgb(0 0 0 / 0.6) 75%,
+      rgb(0 0 0 / 0.78) 100%
     );
   }
   .hero-content { position: relative; z-index: 2; padding: 0 7%; max-width: 920px; }
   .hero-eyebrow {
     font-size: 11px; font-weight: 600; letter-spacing: 0.18em;
     text-transform: uppercase; color: var(--white); margin-bottom: 14px;
-    text-shadow: 0 0 3px oklch(0% 0 0 / 0.8), 0 0 10px oklch(0% 0 0 / 0.7), 0 0 24px oklch(0% 0 0 / 0.6);
+    text-shadow: 0 0 3px rgb(0 0 0 / 0.8), 0 0 10px rgb(0 0 0 / 0.7), 0 0 24px rgb(0 0 0 / 0.6);
   }
   .hero h1 {
     font-family: 'Playfair Display', serif;
@@ -125,7 +125,7 @@
   }
   .hero h1 em { font-style: italic; color: oklch(90% 0.06 185); }
   .hero-sub {
-    font-size: clamp(15px, 1.8vw, 18px); color: oklch(100% 0 0 / 0.85);
+    font-size: clamp(15px, 1.8vw, 18px); color: rgb(255 255 255 / 0.85);
     max-width: 640px; line-height: 1.7; font-weight: 300;
   }
 
@@ -172,11 +172,11 @@
     text-decoration: none;
     color: inherit;
     display: flex; flex-direction: column;
-    box-shadow: 0 2px 14px oklch(0% 0 0 / 0.06);
+    box-shadow: 0 2px 14px rgb(0 0 0 / 0.06);
     transition: transform 0.25s ease, box-shadow 0.25s ease;
     position: relative;
   }
-  .card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px oklch(0% 0 0 / 0.12); }
+  .card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgb(0 0 0 / 0.12); }
   .card:hover .card-img { transform: scale(1.04); }
   .card:hover .card-cta { gap: 14px; color: var(--accent-dk); }
 
@@ -194,7 +194,7 @@
   .card-num {
     position: absolute; top: 16px; left: 16px;
     width: 32px; height: 32px; border-radius: 50%;
-    background: oklch(0% 0 0 / 0.4); backdrop-filter: blur(6px);
+    background: rgb(0 0 0 / 0.4); backdrop-filter: blur(6px);
     color: var(--white); display: flex; align-items: center; justify-content: center;
     font-family: 'Playfair Display', serif; font-size: 14px; font-weight: 700; font-style: italic;
     z-index: 2;
@@ -251,16 +251,16 @@
   .nav-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
   .nav-mobile {
     display: none; position: fixed; top: 80px; left: 0; right: 0;
-    background: oklch(97% 0.01 80 / 0.98); backdrop-filter: blur(16px);
+    background: rgb(249 244 238 / 0.98); backdrop-filter: blur(16px);
     padding: 20px clamp(22px, 4vw, 52px) 28px; flex-direction: column; gap: 4px;
-    box-shadow: 0 8px 32px oklch(0% 0 0 / 0.10); z-index: 99;
-    border-top: 1px solid oklch(0% 0 0 / 0.06);
+    box-shadow: 0 8px 32px rgb(0 0 0 / 0.10); z-index: 99;
+    border-top: 1px solid rgb(0 0 0 / 0.06);
   }
   .nav-mobile.open { display: flex; }
   .nav-mobile a {
     text-decoration: none; font-size: 16px; font-weight: 500;
     color: var(--text); padding: 12px 0;
-    border-bottom: 1px solid oklch(0% 0 0 / 0.06); transition: color 0.2s;
+    border-bottom: 1px solid rgb(0 0 0 / 0.06); transition: color 0.2s;
   }
   .nav-mobile a:last-child { border-bottom: none; }
   .nav-mobile a:hover { color: var(--accent-dk); }
@@ -293,11 +293,11 @@
   nav.site-nav::before {
     content: ''; position: absolute; top: 0; left: 0; right: 0; height: 150px;
     z-index: -1; pointer-events: none;
-    background: linear-gradient(to bottom, oklch(0% 0 0 / 0.5) 0%, oklch(0% 0 0 / 0.38) 45%, oklch(0% 0 0 / 0) 100%);
+    background: linear-gradient(to bottom, rgb(0 0 0 / 0.5) 0%, rgb(0 0 0 / 0.38) 45%, rgb(0 0 0 / 0) 100%);
     transition: opacity 0.3s;
   }
   nav.site-nav.scrolled::before, nav.site-nav:has(.nav-hamburger.open)::before { opacity: 0; }
-  .nav-logo-text, .nav-links a:not(.nav-cta) { text-shadow: 0 1px 3px oklch(0% 0 0 / 0.5); }
+  .nav-logo-text, .nav-links a:not(.nav-cta) { text-shadow: 0 1px 3px rgb(0 0 0 / 0.5); }
   nav.site-nav.scrolled .nav-logo-text, nav.site-nav.scrolled .nav-links a { text-shadow: none; }
 
   /* Sprunglink fuer Tastatur und Screenreader: liegt ausserhalb des Bilds,

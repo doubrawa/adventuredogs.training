@@ -45,7 +45,7 @@
     --accent-lt: oklch(80% 0.09 185);
     --white:    #fff;
     --r-lg:     14px;
-    --shadow:   0 4px 32px oklch(0% 0 0 / 0.10);
+    --shadow:   0 4px 32px rgb(0 0 0 / 0.10);
   }
 
   html { scroll-behavior: smooth; }
@@ -71,9 +71,9 @@
     transition: background 0.3s, box-shadow 0.3s;
   }
   nav.scrolled {
-    background: oklch(97% 0.01 80 / 0.96);
+    background: rgb(249 244 238 / 0.96);
     backdrop-filter: blur(12px);
-    box-shadow: 0 1px 20px oklch(0% 0 0 / 0.07);
+    box-shadow: 0 1px 20px rgb(0 0 0 / 0.07);
   }
   .nav-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
   .nav-logo img { width: 46px; height: 46px; }
@@ -83,7 +83,7 @@
   }
   nav.scrolled .nav-logo-text { color: var(--blue); }
   .nav-links { display: flex; gap: 30px; list-style: none; }
-  .nav-links a { text-decoration: none; font-size: 13.5px; font-weight: 500; color: oklch(100% 0 0 / 0.88); transition: color 0.2s; }
+  .nav-links a { text-decoration: none; font-size: 13.5px; font-weight: 500; color: rgb(255 255 255 / 0.88); transition: color 0.2s; }
   nav.scrolled .nav-links a { color: var(--text); }
   .nav-links a:hover { color: var(--white); font-weight: 700; }
   nav.scrolled .nav-links a:hover { color: var(--text); font-weight: 700; }
@@ -114,7 +114,7 @@
   .audio-hero p {
     margin-top: 16px; max-width: 62ch;
     font-size: clamp(16px, 1.05vw, 20px); font-weight: 300; line-height: 1.62;
-    color: oklch(100% 0 0 / 0.85);
+    color: rgb(255 255 255 / 0.85);
   }
 
   .section-label {
@@ -145,7 +145,7 @@
     display: inline-flex; align-items: center; gap: 8px;
     padding: 13px 24px; border-radius: 40px;
     text-decoration: none; font-size: 14px; font-weight: 600;
-    background: transparent; color: var(--blue); border: 1.5px solid oklch(32% 0.07 240 / 0.25);
+    background: transparent; color: var(--blue); border: 1.5px solid rgb(4 55 83 / 0.25);
     transition: background 0.2s, border-color 0.2s, transform 0.15s;
   }
   .btn-ghost:hover { background: var(--white); border-color: var(--blue); transform: translateY(-1px); }
@@ -168,10 +168,10 @@
     flex: 0 0 auto; width: 78px; height: 78px; border-radius: 50%; border: none; cursor: pointer;
     background: var(--accent); color: var(--white);
     display: flex; align-items: center; justify-content: center;
-    box-shadow: 0 4px 20px oklch(62% 0.12 185 / 0.32);
+    box-shadow: 0 4px 20px rgb(0 157 144 / 0.32);
     transition: transform 0.15s, box-shadow 0.2s;
   }
-  .play-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 28px oklch(62% 0.12 185 / 0.42); }
+  .play-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgb(0 157 144 / 0.42); }
   .play-btn:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
   .play-btn svg { width: 27px; height: 27px; fill: currentColor; }
   .play-btn .icon-play { margin-left: 3px; }   /* Dreieck optisch mittig */
@@ -205,16 +205,16 @@
   .nav-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
   .nav-mobile {
     display: none; position: fixed; top: 80px; left: 0; right: 0;
-    background: oklch(97% 0.01 80 / 0.98); backdrop-filter: blur(16px);
+    background: rgb(249 244 238 / 0.98); backdrop-filter: blur(16px);
     padding: 20px clamp(22px, 4vw, 52px) 28px; flex-direction: column; gap: 4px;
-    box-shadow: 0 8px 32px oklch(0% 0 0 / 0.10); z-index: 99;
-    border-top: 1px solid oklch(0% 0 0 / 0.06);
+    box-shadow: 0 8px 32px rgb(0 0 0 / 0.10); z-index: 99;
+    border-top: 1px solid rgb(0 0 0 / 0.06);
   }
   .nav-mobile.open { display: flex; }
   .nav-mobile a {
     text-decoration: none; font-size: 16px; font-weight: 500;
     color: var(--text); padding: 12px 0;
-    border-bottom: 1px solid oklch(0% 0 0 / 0.06); transition: color 0.2s;
+    border-bottom: 1px solid rgb(0 0 0 / 0.06); transition: color 0.2s;
   }
   .nav-mobile a:last-child { border-bottom: none; }
   .nav-mobile a:hover { color: var(--accent-dk); }

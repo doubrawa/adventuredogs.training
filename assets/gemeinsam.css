@@ -5,7 +5,11 @@
    wurde: Das Menü schaltete deshalb je nach Seite bei 820, 860 oder 960 px um.
 
    Eingebunden NACH dem <style>-Block, damit diese Regeln bei gleicher Gewichtung
-   gelten. Farben kommen aus den :root-Variablen der Seite. */
+   gelten. Farben kommen aus den :root-Variablen der Seite.
+
+   Halbtransparente Farben stehen überall als rgb(… / a), nicht als oklch(… / a):
+   Die Erweiterung Dark Reader macht aus oklch mit Deckkraft eine deckende Fläche,
+   dann verschwinden die Kopfbilder hinter ihrem Verlauf. */
 
 /* ── MENÜ ──
    Überall ab 960 px abwärts das ausklappbare Menü. Mit sechs Einträgen passt die
@@ -20,11 +24,11 @@
    auf hellen Stellen (Wolken, Fenster, Schnee) stellenweise auf 2 : 1. Am Handy
    steht der Text auf Navy und braucht ihn nicht. */
 @media (min-width: 601px) and (orientation: landscape), (min-width: 861px) {
-  .hero h1, .page-hero h1 { text-shadow: 0 1px 4px oklch(0% 0 0 / 0.45), 0 2px 24px oklch(0% 0 0 / 0.55); }
-  .hero-sub, .hero-lede, .hero-meta, .page-hero-content > p:last-child { text-shadow: 0 1px 3px oklch(0% 0 0 / 0.65), 0 1px 16px oklch(0% 0 0 / 0.55); }
+  .hero h1, .page-hero h1 { text-shadow: 0 1px 4px rgb(0 0 0 / 0.45), 0 2px 24px rgb(0 0 0 / 0.55); }
+  .hero-sub, .hero-lede, .hero-meta, .page-hero-content > p:last-child { text-shadow: 0 1px 3px rgb(0 0 0 / 0.65), 0 1px 16px rgb(0 0 0 / 0.55); }
   .hero-eyebrow, .page-hero-eyebrow, .breadcrumb {
     color: var(--white);
-    text-shadow: 0 0 2px oklch(0% 0 0 / 0.9), 0 0 5px oklch(0% 0 0 / 0.8), 0 0 12px oklch(0% 0 0 / 0.75), 0 0 26px oklch(0% 0 0 / 0.6);
+    text-shadow: 0 0 2px rgb(0 0 0 / 0.9), 0 0 5px rgb(0 0 0 / 0.8), 0 0 12px rgb(0 0 0 / 0.75), 0 0 26px rgb(0 0 0 / 0.6);
   }
 }
 
@@ -55,8 +59,8 @@
   .hero-overlay, .page-hero::before {
     inset: 0 0 auto; height: var(--kopfbild);
     background: linear-gradient(to bottom,
-      oklch(0% 0 0 / 0.42) 0%, oklch(0% 0 0 / 0) 30%,
-      oklch(32% 0.07 240 / 0) 86%, var(--blue) 100%);
+      rgb(0 0 0 / 0.42) 0%, rgb(0 0 0 / 0) 30%,
+      rgb(4 55 83 / 0) 86%, var(--blue) 100%);
   }
   .hero-content, .page-hero-content {
     max-width: none; padding: 24px var(--rand-handy, 7%) 0;
@@ -90,7 +94,7 @@
   display: grid; grid-template-columns: minmax(250px, 1.5fr) repeat(3, minmax(140px, 1fr));
   gap: 40px clamp(28px, 4.5vw, 110px); align-items: start;
   padding: 60px 7% 52px;
-  background: var(--text); color: oklch(100% 0 0 / 0.72);
+  background: var(--text); color: rgb(255 255 255 / 0.72);
   font-size: 15px; line-height: 1.5;
 }
 .seitenfuss-marke { display: flex; align-items: center; gap: 18px; }

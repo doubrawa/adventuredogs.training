@@ -206,7 +206,7 @@
     --accent-lt: oklch(80% 0.09 185);
     --white:    #fff;
     --r-lg:     14px;
-    --shadow:   0 4px 32px oklch(0% 0 0 / 0.10);
+    --shadow:   0 4px 32px rgb(0 0 0 / 0.10);
   }
 
   html { scroll-behavior: smooth; }
@@ -220,9 +220,9 @@
     transition: background 0.3s, box-shadow 0.3s;
   }
   nav.scrolled {
-    background: oklch(97% 0.01 80 / 0.96);
+    background: rgb(249 244 238 / 0.96);
     backdrop-filter: blur(12px);
-    box-shadow: 0 1px 20px oklch(0% 0 0 / 0.07);
+    box-shadow: 0 1px 20px rgb(0 0 0 / 0.07);
   }
   .nav-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
   .nav-logo img { width: 46px; height: 46px; }
@@ -232,7 +232,7 @@
   }
   nav.scrolled .nav-logo-text { color: var(--blue); }
   .nav-links { display: flex; gap: 30px; list-style: none; }
-  .nav-links a { text-decoration: none; font-size: 13.5px; font-weight: 500; color: oklch(100% 0 0 / 0.88); transition: color 0.2s; }
+  .nav-links a { text-decoration: none; font-size: 13.5px; font-weight: 500; color: rgb(255 255 255 / 0.88); transition: color 0.2s; }
   nav.scrolled .nav-links a { color: var(--text); }
   .nav-links a:hover, .nav-links a.active { color: var(--white); font-weight: 700; }
   nav.scrolled .nav-links a:hover, nav.scrolled .nav-links a.active { color: var(--text); font-weight: 700; }
@@ -260,10 +260,10 @@
     content: '';
     position: absolute; inset: 0;
     background: linear-gradient(to bottom,
-      oklch(0% 0 0 / 0.2) 0%,
-      oklch(0% 0 0 / 0.05) 35%,
-      oklch(0% 0 0 / 0.6) 75%,
-      oklch(0% 0 0 / 0.75) 100%
+      rgb(0 0 0 / 0.2) 0%,
+      rgb(0 0 0 / 0.05) 35%,
+      rgb(0 0 0 / 0.6) 75%,
+      rgb(0 0 0 / 0.75) 100%
     );
     z-index: 0;
   }
@@ -272,7 +272,7 @@
   .page-hero-eyebrow {
     font-size: 11px; font-weight: 600; letter-spacing: 0.18em;
     text-transform: uppercase; color: var(--white); margin-bottom: 14px;
-    text-shadow: 0 0 3px oklch(0% 0 0 / 0.8), 0 0 10px oklch(0% 0 0 / 0.7), 0 0 24px oklch(0% 0 0 / 0.6);
+    text-shadow: 0 0 3px rgb(0 0 0 / 0.8), 0 0 10px rgb(0 0 0 / 0.7), 0 0 24px rgb(0 0 0 / 0.6);
   }
   .page-hero h1 {
     font-family: 'Playfair Display', serif;
@@ -281,7 +281,7 @@
   }
   .page-hero h1 em { font-style: italic; color: oklch(90% 0.06 185); }
   .page-hero p:not(.page-hero-eyebrow) {
-    font-size: clamp(15px, 1.8vw, 18px); color: oklch(100% 0 0 / 0.72);
+    font-size: clamp(15px, 1.8vw, 18px); color: rgb(255 255 255 / 0.72);
     max-width: 540px; line-height: 1.65; font-weight: 300;
   }
 
@@ -306,22 +306,22 @@
   }
   .filter-btn {
     background: var(--white);
-    border: 1px solid oklch(0% 0 0 / 0.06);
+    border: 1px solid rgb(0 0 0 / 0.06);
     border-radius: 14px; padding: 20px 14px;
     display: flex; flex-direction: column; align-items: center; gap: 10px;
     cursor: pointer; transition: all 0.2s; text-align: center;
     font-family: 'DM Sans', sans-serif;
     color: var(--text);
-    box-shadow: 0 2px 8px oklch(0% 0 0 / 0.05);
+    box-shadow: 0 2px 8px rgb(0 0 0 / 0.05);
   }
   .filter-btn:hover {
     border-color: var(--accent);
     transform: translateY(-2px);
-    box-shadow: 0 6px 18px oklch(0% 0 0 / 0.10);
+    box-shadow: 0 6px 18px rgb(0 0 0 / 0.10);
   }
   .filter-btn.active {
     background: var(--blue); border-color: var(--blue); color: var(--white);
-    box-shadow: 0 6px 18px oklch(32% 0.07 240 / 0.25);
+    box-shadow: 0 6px 18px rgb(4 55 83 / 0.25);
   }
   .filter-icon {
     width: 36px; height: 36px;
@@ -357,7 +357,7 @@
     display: flex; flex-direction: column;
     transition: transform 0.22s, box-shadow 0.22s;
   }
-  .offer-card:hover { transform: translateY(-5px); box-shadow: 0 16px 48px oklch(0% 0 0 / 0.13); }
+  .offer-card:hover { transform: translateY(-5px); box-shadow: 0 16px 48px rgb(0 0 0 / 0.13); }
 
   .offer-img {
     width: 100%; position: relative; overflow: hidden;
@@ -369,7 +369,7 @@
   }
   .offer-img-overlay {
     position: absolute; inset: 0;
-    background: linear-gradient(to bottom, transparent 50%, oklch(0% 0 0 / 0.3) 100%);
+    background: linear-gradient(to bottom, transparent 50%, rgb(0 0 0 / 0.3) 100%);
   }
   .offer-tags {
     position: absolute; top: 14px; left: 14px; right: 14px;
@@ -419,10 +419,10 @@
     text-decoration: none; font-size: 13px; font-weight: 600;
     padding: 10px 20px; border-radius: 40px;
     transition: transform 0.15s, box-shadow 0.15s;
-    box-shadow: 0 3px 14px oklch(62% 0.12 185 / 0.3);
+    box-shadow: 0 3px 14px rgb(0 157 144 / 0.3);
     white-space: nowrap;
   }
-  .btn-book:hover { transform: translateY(-1px); box-shadow: 0 6px 20px oklch(62% 0.12 185 / 0.4); }
+  .btn-book:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgb(0 157 144 / 0.4); }
   .btn-book svg { width: 13px; height: 13px; }
 
   /* Naechster Termin links vom Knopf. Sichtbar ist der erste der Reihe, der
@@ -467,7 +467,7 @@
     color: var(--white); line-height: 1.15; margin-bottom: 14px;
   }
   .cta-banner p {
-    color: oklch(100% 0 0 / 0.7); font-size: 16px; font-weight: 300;
+    color: rgb(255 255 255 / 0.7); font-size: 16px; font-weight: 300;
     max-width: 440px; margin: 0 auto 32px; line-height: 1.65;
   }
   .btn-primary {
@@ -476,9 +476,9 @@
     text-decoration: none; font-size: 15px; font-weight: 600;
     padding: 14px 30px; border-radius: 40px;
     transition: transform 0.18s, box-shadow 0.18s;
-    box-shadow: 0 4px 20px oklch(62% 0.12 185 / 0.35);
+    box-shadow: 0 4px 20px rgb(0 157 144 / 0.35);
   }
-  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 28px oklch(62% 0.12 185 / 0.45); }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgb(0 157 144 / 0.45); }
 
   /* ── TERMINLISTE ── */
   /* Karte wie das CTA-Banner und die Angebotskarten: gleiche linke Kante,
@@ -526,7 +526,7 @@
   .termine-tabs button {
     font-family: inherit; font-size: 14px; font-weight: 500;
     background: var(--white); color: var(--text);
-    border: 1px solid oklch(0% 0 0 / 0.1); border-radius: 40px;
+    border: 1px solid rgb(0 0 0 / 0.1); border-radius: 40px;
     padding: 11px 18px; cursor: pointer; transition: background 0.15s, color 0.15s;
   }
   .termine-tabs button[aria-pressed="true"] { background: var(--blue); color: var(--white); border-color: var(--blue); font-weight: 600; }
@@ -550,7 +550,7 @@
   .ist-voll .termin-tag { background: var(--cream2); color: var(--text-lt); }
   .gruppe-termine { list-style: none; margin: 0; padding: 0 18px 16px; font-size: 14px; line-height: 1.5; color: var(--text); }
   .gruppe-termine li { display: flex; flex-wrap: wrap; gap: 0 10px; padding: 5px 0; }
-  .gruppe-termine li + li { border-top: 1px dotted oklch(0% 0 0 / 0.14); }
+  .gruppe-termine li + li { border-top: 1px dotted rgb(0 0 0 / 0.14); }
   .gruppe-termine time { min-width: 116px; font-weight: 500; }
   .gruppe-termine em { margin-left: auto; font-style: normal; font-size: 13px; }
   .gruppe-termine .ist-voll { color: var(--text-lt); }
@@ -612,19 +612,19 @@
   .nav-mobile {
     display: none;
     position: fixed; top: 80px; left: 0; right: 0;
-    background: oklch(97% 0.01 80 / 0.98);
+    background: rgb(249 244 238 / 0.98);
     backdrop-filter: blur(16px);
     padding: 20px clamp(22px, 4vw, 52px) 28px;
     flex-direction: column; gap: 4px;
-    box-shadow: 0 8px 32px oklch(0% 0 0 / 0.10);
+    box-shadow: 0 8px 32px rgb(0 0 0 / 0.10);
     z-index: 99;
-    border-top: 1px solid oklch(0% 0 0 / 0.06);
+    border-top: 1px solid rgb(0 0 0 / 0.06);
   }
   .nav-mobile.open { display: flex; }
   .nav-mobile a {
     text-decoration: none; font-size: 16px; font-weight: 500;
     color: var(--text); padding: 12px 0;
-    border-bottom: 1px solid oklch(0% 0 0 / 0.06);
+    border-bottom: 1px solid rgb(0 0 0 / 0.06);
     transition: color 0.2s;
   }
   .nav-mobile a:last-child { border-bottom: none; }
@@ -651,11 +651,11 @@
   nav::before {
     content: ''; position: absolute; top: 0; left: 0; right: 0; height: 150px;
     z-index: -1; pointer-events: none;
-    background: linear-gradient(to bottom, oklch(0% 0 0 / 0.5) 0%, oklch(0% 0 0 / 0.38) 45%, oklch(0% 0 0 / 0) 100%);
+    background: linear-gradient(to bottom, rgb(0 0 0 / 0.5) 0%, rgb(0 0 0 / 0.38) 45%, rgb(0 0 0 / 0) 100%);
     transition: opacity 0.3s;
   }
   nav.scrolled::before, nav:has(.nav-hamburger.open)::before { opacity: 0; }
-  .nav-logo-text, .nav-links a:not(.nav-cta) { text-shadow: 0 1px 3px oklch(0% 0 0 / 0.5); }
+  .nav-logo-text, .nav-links a:not(.nav-cta) { text-shadow: 0 1px 3px rgb(0 0 0 / 0.5); }
   nav.scrolled .nav-logo-text, nav.scrolled .nav-links a { text-shadow: none; }
 
   /* Sprunglink fuer Tastatur und Screenreader: liegt ausserhalb des Bilds,

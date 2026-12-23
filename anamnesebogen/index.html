@@ -45,7 +45,7 @@
     --accent-lt: oklch(80% 0.09 185);
     --white:    #fff;
     --r-lg:     14px;
-    --shadow:   0 4px 32px oklch(0% 0 0 / 0.10);
+    --shadow:   0 4px 32px rgb(0 0 0 / 0.10);
   }
 
   /* Die Navigation steht fest und ist 80 px hoch. Ohne den Abstand landen die
@@ -70,9 +70,9 @@
     transition: background 0.3s, box-shadow 0.3s;
   }
   nav.scrolled {
-    background: oklch(97% 0.01 80 / 0.96);
+    background: rgb(249 244 238 / 0.96);
     backdrop-filter: blur(12px);
-    box-shadow: 0 1px 20px oklch(0% 0 0 / 0.07);
+    box-shadow: 0 1px 20px rgb(0 0 0 / 0.07);
   }
   .nav-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
   .nav-logo img { width: 46px; height: 46px; }
@@ -82,7 +82,7 @@
   }
   nav.scrolled .nav-logo-text { color: var(--blue); }
   .nav-links { display: flex; gap: 30px; list-style: none; }
-  .nav-links a { text-decoration: none; font-size: 13.5px; font-weight: 500; color: oklch(100% 0 0 / 0.88); transition: color 0.2s; }
+  .nav-links a { text-decoration: none; font-size: 13.5px; font-weight: 500; color: rgb(255 255 255 / 0.88); transition: color 0.2s; }
   nav.scrolled .nav-links a { color: var(--text); }
   .nav-links a:hover { color: var(--white); font-weight: 700; }
   nav.scrolled .nav-links a:hover { color: var(--text); font-weight: 700; }
@@ -105,7 +105,7 @@
   .page-header::after {
     content: '';
     position: absolute; inset: 0;
-    background: radial-gradient(ellipse at 80% 50%, oklch(45% 0.09 225 / 0.4) 0%, transparent 70%);
+    background: radial-gradient(ellipse at 80% 50%, rgb(0 95 123 / 0.4) 0%, transparent 70%);
     pointer-events: none;
   }
   .page-header-inner { position: relative; z-index: 1; }
@@ -120,7 +120,7 @@
   }
   .page-header h1 em { font-style: italic; color: oklch(90% 0.06 185); }
   .page-header-sub {
-    margin-top: 16px; font-size: clamp(15px, 1.8vw, 18px); color: oklch(100% 0 0 / 0.8);
+    margin-top: 16px; font-size: clamp(15px, 1.8vw, 18px); color: rgb(255 255 255 / 0.8);
     max-width: 520px; line-height: 1.65; font-weight: 300;
   }
 
@@ -170,7 +170,7 @@
   .teile a:hover { color: var(--accent-dk); }
   .teil-status {
     width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0;
-    background: oklch(62% 0.12 185 / 0.12); color: var(--accent-dk);
+    background: rgb(0 157 144 / 0.12); color: var(--accent-dk);
     display: flex; align-items: center; justify-content: center;
     font-size: 13px; font-weight: 700; transition: background 0.2s, color 0.2s;
   }
@@ -184,7 +184,7 @@
     background: var(--white); border-radius: var(--r-lg);
     padding: 48px; box-shadow: var(--shadow);
   }
-  .teil + .teil { margin-top: 48px; padding-top: 44px; border-top: 1px solid oklch(0% 0 0 / 0.06); }
+  .teil + .teil { margin-top: 48px; padding-top: 44px; border-top: 1px solid rgb(0 0 0 / 0.06); }
   .form-title {
     font-family: 'Playfair Display', serif;
     font-size: clamp(20px, 2.2vw, 28px); font-weight: 700;
@@ -215,7 +215,7 @@
   .frage input[type="tel"],
   .frage textarea {
     width: 100%;
-    border: 1.5px solid oklch(0% 0 0 / 0.12);
+    border: 1.5px solid rgb(0 0 0 / 0.12);
     border-radius: 10px; padding: 13px 16px;
     font-family: 'DM Sans', sans-serif; font-size: 16px; line-height: 1.5; color: var(--text);
     background: var(--cream); outline: none;
@@ -224,7 +224,7 @@
   .frage input:focus,
   .frage textarea:focus {
     border-color: var(--accent);
-    box-shadow: 0 0 0 3px oklch(62% 0.12 185 / 0.12);
+    box-shadow: 0 0 0 3px rgb(0 157 144 / 0.12);
     background: var(--white);
   }
   /* Waechst mit der Antwort mit, wo der Browser field-sizing kennt; sonst
@@ -247,13 +247,13 @@
   .option span {
     display: inline-flex; align-items: center;
     padding: 10px 18px; border-radius: 40px;
-    border: 1.5px solid oklch(0% 0 0 / 0.12); background: var(--cream);
+    border: 1.5px solid rgb(0 0 0 / 0.12); background: var(--cream);
     font-size: 15px; font-weight: 500; color: var(--text); line-height: 1.3;
     transition: background 0.15s, border-color 0.15s, color 0.15s;
   }
   .option:hover span { border-color: var(--accent); }
   .option input:checked + span { background: var(--blue); border-color: var(--blue); color: var(--white); }
-  .option input:focus-visible + span { box-shadow: 0 0 0 3px oklch(62% 0.12 185 / 0.35); }
+  .option input:focus-visible + span { box-shadow: 0 0 0 3px rgb(0 157 144 / 0.35); }
 
   .option-sonstiges { display: flex; align-items: center; gap: 8px; flex: 1 1 260px; min-width: 0; }
   .frage .option-sonstiges input.sonstiges { flex: 1 1 140px; width: auto; min-width: 0; padding: 10px 14px; }
@@ -268,7 +268,7 @@
   .auswahl-weg:hover { color: var(--accent-dk); }
 
   /* ── ABSENDEN ── */
-  .absenden { margin-top: 48px; padding-top: 40px; border-top: 1px solid oklch(0% 0 0 / 0.06); }
+  .absenden { margin-top: 48px; padding-top: 40px; border-top: 1px solid rgb(0 0 0 / 0.06); }
   .check-label { display: flex; gap: 12px; align-items: flex-start; cursor: pointer; margin-bottom: 24px; }
   .check-label input[type="checkbox"] {
     width: 18px; height: 18px; min-width: 18px; margin-top: 2px;
@@ -284,10 +284,10 @@
     background: var(--accent-btn); color: var(--white); text-decoration: none;
     font-size: 15px; font-weight: 600; padding: 14px 30px; border-radius: 40px;
     transition: transform 0.18s, box-shadow 0.18s;
-    box-shadow: 0 4px 20px oklch(62% 0.12 185 / 0.35);
+    box-shadow: 0 4px 20px rgb(0 157 144 / 0.35);
     border: none; font-family: 'DM Sans', sans-serif; cursor: pointer;
   }
-  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 28px oklch(62% 0.12 185 / 0.45); }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgb(0 157 144 / 0.45); }
   .btn-primary:disabled { cursor: wait; transform: none; }
   .btn-primary svg { width: 16px; height: 16px; stroke: var(--white); fill: none; }
   .form-privacy { font-size: 12px; color: var(--text-lt); margin-top: 16px; line-height: 1.6; }
@@ -313,7 +313,7 @@
   .btn-kopieren svg { width: 15px; height: 15px; stroke: var(--white); fill: none; }
   .kopie {
     display: block; width: 100%; min-height: 220px; margin-top: 14px; padding: 12px 14px;
-    border: 1.5px solid oklch(0% 0 0 / 0.12); border-radius: 10px;
+    border: 1.5px solid rgb(0 0 0 / 0.12); border-radius: 10px;
     font-family: 'DM Sans', sans-serif; font-size: 14px; line-height: 1.5; color: var(--text);
     background: var(--white); resize: vertical;
   }
@@ -322,7 +322,7 @@
   .form-success { text-align: center; padding: 40px 0; }
   .form-success-icon {
     width: 60px; height: 60px; border-radius: 50%;
-    background: oklch(62% 0.12 185 / 0.12);
+    background: rgb(0 157 144 / 0.12);
     display: flex; align-items: center; justify-content: center;
     margin: 0 auto 16px;
   }
@@ -348,16 +348,16 @@
   .nav-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
   .nav-mobile {
     display: none; position: fixed; top: 80px; left: 0; right: 0;
-    background: oklch(97% 0.01 80 / 0.98); backdrop-filter: blur(16px);
+    background: rgb(249 244 238 / 0.98); backdrop-filter: blur(16px);
     padding: 20px clamp(22px, 4vw, 52px) 28px; flex-direction: column; gap: 4px;
-    box-shadow: 0 8px 32px oklch(0% 0 0 / 0.10); z-index: 99;
-    border-top: 1px solid oklch(0% 0 0 / 0.06);
+    box-shadow: 0 8px 32px rgb(0 0 0 / 0.10); z-index: 99;
+    border-top: 1px solid rgb(0 0 0 / 0.06);
   }
   .nav-mobile.open { display: flex; }
   .nav-mobile a {
     text-decoration: none; font-size: 16px; font-weight: 500;
     color: var(--text); padding: 12px 0;
-    border-bottom: 1px solid oklch(0% 0 0 / 0.06); transition: color 0.2s;
+    border-bottom: 1px solid rgb(0 0 0 / 0.06); transition: color 0.2s;
   }
   .nav-mobile a:last-child { border-bottom: none; }
   .nav-mobile a:hover { color: var(--accent-dk); }
