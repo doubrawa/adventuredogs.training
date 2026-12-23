@@ -1,6 +1,6 @@
 # Holt alle drei Tage die Termine aus dem Buchungsportal und schreibt sie in
-# angebot/index.html und index.html. Geaendert wird nur, was dort zwischen den
-# TERMINE-Marken steht; sieht das Portal anders aus als erwartet, bricht
+# angebot/, welpenkurs/ und die Startseite. Geaendert wird nur, was dort zwischen
+# den TERMINE-Marken steht; sieht das Portal anders aus als erwartet, bricht
 # tools/termine-holen.py ab, der Lauf wird rot, und GitHub schickt eine Mail.
 #
 # Von Hand starten: auf GitHub unter "Actions" > "Termine aktualisieren" >
@@ -37,13 +37,13 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          # Nur diese beiden Dateien duerfen sich geaendert haben.
-          andere=$(git status --porcelain | grep -v -E '^ M (angebot/)?index\.html$' || true)
+          # Nur diese drei Dateien duerfen sich geaendert haben.
+          andere=$(git status --porcelain | grep -v -E '^ M ((angebot|welpenkurs)/)?index\.html$' || true)
           if [ -n "$andere" ]; then echo "Unerwartete Aenderungen:"; echo "$andere"; exit 1; fi
           if git diff --quiet; then echo "Nichts Neues."; exit 0; fi
           git config user.name  'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit --quiet -m 'Termine aus dem Buchungsportal aktualisiert' -- angebot/index.html index.html
+          git commit --quiet --all -m 'Termine aus dem Buchungsportal aktualisiert'
           git pull --quiet --rebase origin main
           git push --quiet origin HEAD:main
           # Ein Push mit dem GITHUB_TOKEN loest keinen Seitenbau aus, deshalb von Hand.
