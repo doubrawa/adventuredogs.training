@@ -25,7 +25,7 @@
   --white:      #fff;
   --r:          6px;
   --r-lg:       14px;
-  --shadow:     0 4px 32px oklch(0% 0 0 / 0.12);
+  --shadow:     0 4px 32px rgb(0 0 0 / 0.12);
 
   --ja-flaeche:    color-mix(in oklch, var(--accent) 9%, var(--white));
   --nein-flaeche:  color-mix(in oklch, var(--earth) 10%, var(--white));
@@ -239,7 +239,7 @@ button { cursor: pointer; }
 /* Aufbaustufen gelten für jede Vorlage mit data-stufe, nicht nur den Baum */
 [data-stufe].verborgen { visibility: hidden; }
 [data-stufe].neu { animation: aufbau 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-.baum-start.neu, .baum-frage.neu, .baum-karte.neu, .raster-karte.neu, .ablauf-schritt.neu { box-shadow: 0 14px 40px oklch(0% 0 0 / 0.16); }
+.baum-start.neu, .baum-frage.neu, .baum-karte.neu, .raster-karte.neu, .ablauf-schritt.neu { box-shadow: 0 14px 40px rgb(0 0 0 / 0.16); }
 /* Karten, Ablaufschritte und Baum stehen von Anfang an vollständig da: unter „Vier
    Möglichkeiten“ sollen nicht erst drei stehen (Antwort vom 21.11.2026). Die gerade
    besprochene ist hervorgehoben, die übrigen blass. Aufdeckungen wie Fazit, Urteil oder
@@ -350,7 +350,7 @@ button { cursor: pointer; }
 .tafel-symbol { width: clamp(48px, calc(var(--s) * 5), 88px); height: clamp(48px, calc(var(--s) * 5), 88px); color: var(--accent-lt); }
 .tafel h2 { font-size: clamp(40px, calc(var(--s) * 7), 132px); font-weight: 900; color: var(--white); }
 .tafel h2 em { color: var(--accent-lt); }
-.tafel .lead { color: oklch(100% 0 0 / 0.9); font-size: clamp(18px, calc(var(--s) * 1.8), 32px); font-weight: 300; }
+.tafel .lead { color: rgb(255 255 255 / 0.9); font-size: clamp(18px, calc(var(--s) * 1.8), 32px); font-weight: 300; }
 .tafel-zitat {
   margin: 0; max-width: 32ch; padding-top: 18px; border-top: 2px solid var(--accent);
   font-family: 'Playfair Display', Georgia, serif;
@@ -387,14 +387,14 @@ button { cursor: pointer; }
 .foto-punkt.gefunden::before {
   content: ''; position: absolute; inset: 14%;
   border: 3px solid var(--white); border-radius: 50%;
-  box-shadow: 0 0 0 3px var(--accent), 0 6px 20px oklch(0% 0 0 / 0.35);
+  box-shadow: 0 0 0 3px var(--accent), 0 6px 20px rgb(0 0 0 / 0.35);
   animation: aufbau 0.4s ease both;
 }
 .foto-nummer {
   position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
   display: none; place-items: center; width: 34px; height: 34px;
   border-radius: 50%; background: var(--accent-btn); color: var(--white);
-  font-size: 16px; font-weight: 600; box-shadow: 0 2px 10px oklch(0% 0 0 / 0.3);
+  font-size: 16px; font-weight: 600; box-shadow: 0 2px 10px rgb(0 0 0 / 0.3);
 }
 .foto-punkt.gefunden .foto-nummer { display: grid; }
 .foto-fehl {
@@ -467,7 +467,7 @@ button { cursor: pointer; }
 .antwort strong { font-size: clamp(17px, calc(var(--s) * 1.4), 22px); color: var(--blue); }
 .antwort .klein { font-size: 15px; }
 .antwort .chip { font-size: 12px; }
-.antwort:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 8px 20px oklch(0% 0 0 / 0.1); }
+.antwort:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 8px 20px rgb(0 0 0 / 0.1); }
 .antwort:disabled { cursor: default; opacity: 0.5; }
 .antwort.gewaehlt { opacity: 1; box-shadow: 0 0 0 3px var(--blue); }
 .rueckmeldung {
@@ -500,8 +500,8 @@ button { cursor: pointer; }
 .auswertung li { display: flex; flex-direction: column; gap: 2px; padding: 2px 0 2px 14px; border-left: 3px solid var(--accent-lt); }
 .auswertung li.falsch { border-left-color: var(--earth-hell); }
 .auswertung strong { color: var(--white); }
-.auswertung span { color: oklch(100% 0 0 / 0.85); }
-.ergebnis .knopf-geist { background: transparent; color: var(--white); border-color: oklch(100% 0 0 / 0.4); }
+.auswertung span { color: rgb(255 255 255 / 0.85); }
+.ergebnis .knopf-geist { background: transparent; color: var(--white); border-color: rgb(255 255 255 / 0.4); }
 .ergebnis .knopf-geist:hover { border-color: var(--white); }
 
 /* ── Formulare: Innehalten und Plan ───────────────────────────────────── */
@@ -604,7 +604,7 @@ button { cursor: pointer; }
   display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center;
   gap: clamp(16px, 2vw, 32px);
   padding: clamp(16px, 2.4vh, 28px) clamp(18px, 2.4vw, 36px);
-  border-radius: 18px; background: var(--white); box-shadow: 0 2px 24px oklch(0% 0 0 / 0.06);
+  border-radius: 18px; background: var(--white); box-shadow: 0 2px 24px rgb(0 0 0 / 0.06);
   animation: aufbau 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 .merke-liste li:nth-child(2) { animation-delay: 0.15s; }
@@ -667,7 +667,7 @@ button { cursor: pointer; }
   border-radius: 50%; background: var(--blue); color: var(--accent-lt);
 }
 .raster-symbol .symbol { width: 22px; height: 22px; }
-.ton-navy .raster-symbol { background: oklch(100% 0 0 / 0.12); }
+.ton-navy .raster-symbol { background: rgb(255 255 255 / 0.12); }
 .raster-marke {
   font-size: 12px; font-weight: 600; line-height: 1.3; letter-spacing: 0.16em;
   text-transform: uppercase; color: var(--accent-dk);
@@ -681,7 +681,7 @@ button { cursor: pointer; }
 }
 .ton-navy .raster-titel { color: var(--white); }
 .raster-text { font-size: clamp(15px, calc(var(--s) * 1.35), 24px); line-height: 1.4; }
-.ton-navy .raster-text { color: oklch(100% 0 0 / 0.9); }
+.ton-navy .raster-text { color: rgb(255 255 255 / 0.9); }
 
 /* ── Baustein: Ablauf (Schritte mit Pfeil dazwischen) ─────────────────── */
 .ablauf {
@@ -767,7 +767,7 @@ button { cursor: pointer; }
   transition: transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.3s;
   text-wrap: pretty; hyphens: auto; overflow-wrap: break-word;
 }
-.aufdeck-vorne { border: 2px solid var(--blue-lt); background: var(--white); box-shadow: 0 2px 16px oklch(0% 0 0 / 0.05); }
+.aufdeck-vorne { border: 2px solid var(--blue-lt); background: var(--white); box-shadow: 0 2px 16px rgb(0 0 0 / 0.05); }
 .aufdeck-hinten { background: var(--blue); color: var(--white); transform: rotateY(180deg); }
 .aufdeck-karte.umgedreht .aufdeck-vorne { transform: rotateY(-180deg); }
 .aufdeck-karte.umgedreht .aufdeck-hinten { transform: rotateY(0deg); }
@@ -779,7 +779,7 @@ button { cursor: pointer; }
 }
 .aufdeck-hinten .aufdeck-titel { color: var(--white); }
 .aufdeck-text { font-size: clamp(15px, calc(var(--s) * 1.25), 19px); line-height: 1.45; }
-.aufdeck-hinten .aufdeck-text { color: oklch(100% 0 0 / 0.9); }
+.aufdeck-hinten .aufdeck-text { color: rgb(255 255 255 / 0.9); }
 .aufdeck-tipp { margin-top: auto; display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--accent-dk); }
 
 /* ── Baustein: Reihenfolge antippen ───────────────────────────────────── */
@@ -902,7 +902,7 @@ body[data-art="laden"] .dock, body[data-art="fehler"] .dock { display: none; }
   padding: 16px 18px; border: 1px solid var(--blue-lt); border-radius: 16px; background: var(--white);
   transition: border-color 0.2s, box-shadow 0.2s;
 }
-.lektion-karte:has(a.lektion-titel):hover { border-color: var(--blue-mid); box-shadow: 0 6px 22px oklch(0% 0 0 / 0.07); }
+.lektion-karte:has(a.lektion-titel):hover { border-color: var(--blue-mid); box-shadow: 0 6px 22px rgb(0 0 0 / 0.07); }
 .lektion-nr {
   grid-row: 1 / span 4; display: grid; place-items: center; min-width: 52px; height: 52px; padding: 0 8px;
   border-radius: 12px; background: var(--cream2);
@@ -945,7 +945,7 @@ a.lektion-titel:focus-visible::after { outline: 3px solid var(--accent); outline
   border: 1px solid var(--blue-lt); border-radius: 18px; background: var(--white);
   transition: border-color 0.2s, box-shadow 0.2s;
 }
-.kurs-kachel:hover { border-color: var(--blue-mid); box-shadow: 0 6px 22px oklch(0% 0 0 / 0.07); }
+.kurs-kachel:hover { border-color: var(--blue-mid); box-shadow: 0 6px 22px rgb(0 0 0 / 0.07); }
 /* Das Foto füllt seinen Rahmen, ohne dessen Höhe mitzubestimmen (absolut) –
    so kann der Rahmen quer neben dem Text genau dessen Höhe annehmen. */
 .kurs-bild { position: relative; flex: none; aspect-ratio: 16 / 9; background: var(--blue-lt); }
@@ -992,7 +992,7 @@ a.lektion-titel:focus-visible::after { outline: 3px solid var(--accent); outline
   position: sticky; bottom: 0; z-index: 30;
   padding: 10px clamp(12px, 4vw, 48px) calc(12px + env(safe-area-inset-bottom));
   background: var(--white); border-top: 1px solid var(--blue-lt);
-  box-shadow: 0 -10px 30px oklch(0% 0 0 / 0.06);
+  box-shadow: 0 -10px 30px rgb(0 0 0 / 0.06);
 }
 body[data-art="titel"] .dock { display: none; }
 .untertitel {
