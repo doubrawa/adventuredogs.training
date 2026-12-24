@@ -30,6 +30,9 @@
   const $ = function (id) { return document.getElementById(id); };
   const blaetter = [];
 
+  /* Läuft der Kurs schon als App, fällt die Empfehlung dafür weg */
+  document.querySelectorAll('[data-im-browser]').forEach(function (el) { el.hidden = Kurs.umgebung() === 'app'; });
+
   /* ── Stilblätter als Text umschreiben ──────────────────────────────────── */
   /* Bewusst über den Text und nicht über das CSSOM: Chrome gibt Regeln mit
      var() in einer Kurzschreibweise, die eine Langform überschreibt, als

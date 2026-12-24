@@ -101,6 +101,7 @@
     /* Kurse mit Stationen binden tour.js ein: Karte über der Liste */
     if (window.Tour) await window.Tour.zeige(kurs, fortschritt);
     zeige('uebersicht');
+    zumAppTipp();
     if (Kurs.aufnahme) {
       Kurs.ladeAufnahme()
         .then(function (Aufnahme) { return Aufnahme.uebersicht(kurs); })
@@ -217,43 +218,57 @@
     if (Kurs.hinweisAbholen() === 'abgelaufen') meldung('Dein Zugang gilt nicht mehr: Die Zugangszeit ist vorbei, oder der Code wurde gesperrt. Wenn das nicht stimmen kann, schreib Julia.');
   }
 
-  /* ── Tipp für iPhone und iPad: der Kurs als App ───────────────────────── */
-  /* Auf iPhone und iPad laufen alle Browser auf WebKit, und WebKit löscht,
-     was eine Seite ablegt, nach sieben Tagen Nutzung ohne Besuch – samt
-     Fortschritt, Einträgen und gemerktem Code. Web-Apps auf dem
-     Home-Bildschirm sind davon ausgenommen; manifest.webmanifest im
-     Kursordner macht den Kurs zu einer. Die App hat aber ihren eigenen
-     Speicher, getrennt vom Browser. Deshalb steht der Tipp schon über der
-     Codeeingabe und ist dort aufgeklappt; in der Übersicht ist er
-     zugeklappt, in der App fehlt er. */
-  function imBrowserAufIOS() {
-    const ua = navigator.userAgent;
-    // iPadOS meldet sich wie ein Mac, hat aber einen Touchscreen
-    const ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
-    const alsApp = navigator.standalone === true
-      || !!(window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
-    return ios && !alsApp;
+  /* ── Tipp: So bleiben Fortschritt und Einträge erhalten ───────────────── */
+  /* Zuerst die Empfehlung, der Datenverlust steht nur als Grund dabei: am iPhone und iPad der
+     Kurs als App, am Mac ein anderer Browser als Safari (warum, steht bei Kurs.umgebung).
+     Web-Apps auf dem Home-Bildschirm nimmt WebKit vom Löschen aus; manifest.webmanifest im
+     Kursordner macht den Kurs zu einer. Für Apps im Dock am Mac nennt WebKit die Ausnahme
+     nicht. Die App hat ihren eigenen Speicher, getrennt vom Browser. Deshalb steht der Tipp auf
+     den betroffenen Geräten schon über der Codeeingabe, aufgeklappt. In der Übersicht steht er
+     überall, denn viele lernen am Rechner und am iPhone; in der App fehlt er. */
+  function tippKasten(symbolName, titel, grund) {
+    const kasten = element('div', 'app-tipp');
+    kasten.append(Kurs.symbol(symbolName), element('p', 'app-tipp-titel', titel), element('p', '', grund));
+    return kasten;
   }
-  function appTipp(offen) {
-    const tipp = element('details', 'app-tipp');
-    tipp.open = offen;
-    const kopf = element('summary');
-    kopf.append(Kurs.symbol('i-handy'), element('span', '', 'Am iPhone oder iPad: Leg den Kurs als App auf den Home-Bildschirm'));
-    const teilen = element('li');
-    teilen.append('Tippe auf das Teilen-Symbol ', Kurs.symbol('i-teilen'), '. In Safari steckt es je nach Ansicht hinter „•••“.');
+  function macTipp() {
+    return tippKasten('i-rechner', 'Öffne den Kurs am Mac lieber in Chrome, Edge oder Firefox',
+      'So bleiben dein Fortschritt und deine Einträge erhalten. In Safari gehen sie verloren, wenn du den Kurs sieben Tage lang nicht öffnest.');
+  }
+  function appTipp(hier, offen) {
+    const tipp = tippKasten('i-handy',
+      hier ? 'Installiere den Kurs als App' : 'Am iPhone oder iPad: Installiere den Kurs als App',
+      'Das geht direkt im Browser, ohne App Store. So bleiben dein Fortschritt und deine Einträge erhalten. Sonst gehen sie verloren, wenn du den Kurs sieben Tage lang nicht öffnest.');
+    const teilen = element('li', '', hier ? 'Tippe auf „Teilen“ ' : 'Öffne den Link aus deiner Mail am iPhone oder iPad und tippe auf „Teilen“ ');
+    teilen.append(Kurs.symbol('i-teilen'), '. In Safari steckt es je nach Version hinter „•••“ oder im Seitenmenü.');
     const schritte = element('ol');
     schritte.append(
       teilen,
-      element('li', '', 'Wähle „Zum Home-Bildschirm“ (eventuell etwas nach unten wischen) und tippe auf „Hinzufügen“.'),
-      element('li', '', 'Öffne den Kurs über das neue Symbol und gib dort deinen Code ein. Die App hat ihren eigenen Speicher: Was du schon im Browser eingetragen hast, bleibt dort.'));
-    tipp.append(kopf,
-      element('p', '', 'Im Browser verschwinden Fortschritt und Einträge, wenn du den Kurs sieben Tage lang nicht öffnest. Als App bleiben sie erhalten.'),
-      schritte);
+      element('li', '', 'Wische in der Liste nach unten und wähle den Eintrag mit „Home' + String.fromCharCode(0x2011) + 'Bildschirm“.'),
+      element('li', '', 'Steht dort „Als Web-App öffnen“, lass es eingeschaltet. Tippe dann auf „Hinzufügen“.'),
+      element('li', '', 'Öffne den Kurs über das neue Symbol und gib dort deinen Code ein.'));
+    const mehr = element('details');
+    mehr.open = offen;
+    mehr.append(element('summary', '', 'So geht es'), schritte, element('p', '', hier
+      ? 'Die App hat ihren eigenen Speicher. Was du schon im Browser eingetragen hast, bleibt dort.'
+      : 'Unter Windows und Android ist das nicht nötig: Dort bleibt auch im Browser alles erhalten, nur nicht in einem privaten Fenster.'));
+    tipp.append(mehr);
     return tipp;
   }
-  if (imBrowserAufIOS()) {
-    $('zugang').querySelector('.lead').after(appTipp(true));
-    $('uebersicht').querySelector('.lokal-hinweis').after(appTipp(false));
+  function tipps(vorDemCode) {
+    const wo = Kurs.umgebung();
+    if (wo === 'app' || (vorDemCode && wo === 'sonst')) return [];
+    if (wo === 'mac-safari') return vorDemCode ? [macTipp()] : [macTipp(), appTipp(false, false)];
+    return [appTipp(wo === 'ios', vorDemCode)];
+  }
+  $('zugang').querySelector('.lead').after(...tipps(true));
+  $('app-tipp').replaceWith(...tipps(false));
+  /* „So geht es“ im Arbeitsheft führt mit #app hierher */
+  function zumAppTipp() {
+    const mehr = location.hash === '#app' && $('uebersicht').querySelector('.app-tipp details');
+    if (!mehr) return;
+    mehr.open = true;
+    mehr.parentNode.scrollIntoView({ block: 'center' });
   }
 
   /* Zurück aus einer Lektion: Fortschritt und Anmeldung frisch zeigen */

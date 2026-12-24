@@ -36,7 +36,9 @@
   display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px;
   padding-top: 20px; border-top: 1px solid var(--blue-lt);
 }
-.ah-drucken p { margin: 0; max-width: 42ch; font-size: 14px; color: var(--text-lt); }
+.ah-drucken-text { display: flex; flex-direction: column; gap: 6px; max-width: 58ch; font-size: 14px; color: var(--text-lt); }
+.ah-drucken-text p { margin: 0; }
+.ah-drucken-text a { font-weight: 600; color: var(--blue-mid); }
 
 /* ── Inhaltsverzeichnis und Vorschau-Überschrift ──────────────────────── */
 .ah-abschnitt { display: flex; flex-direction: column; gap: 14px; }

@@ -66,7 +66,6 @@
    rechte Seite unter den Lektionen auf, so bleibt keine Kachel allein in einer Reihe. */
 .mit-tour .uebersicht-kopf { max-width: none; padding-top: clamp(24px, 4vh, 48px); border-top: 2px solid var(--blue-lt); }
 .mit-tour .uebersicht-kopf h2 { margin: 0; font-family: 'Playfair Display', Georgia, serif; font-size: clamp(28px, 2.6vw, 48px); font-weight: 700; line-height: 1.15; color: var(--blue); }
-.mit-tour .lokal-hinweis { max-width: 84ch; }
 .mit-tour .lektionen { grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); }
 .mit-tour .lektion-titel { overflow-wrap: break-word; }
 @media (min-width: 901px) {
@@ -74,7 +73,6 @@
   .mit-tour .uebersicht-kopf { grid-template-rows: auto 1fr; align-items: start; }
   .mit-tour .uebersicht-kopf > * { grid-column: 2; justify-self: start; }
   .mit-tour .uebersicht-kopf > h2 { grid-area: 1 / 1; }
-  .mit-tour .uebersicht-kopf > .lokal-hinweis { grid-area: 1 / 2 / span 2; }
   .mit-tour .uebersicht-kopf > .uebersicht-stand { grid-area: 2 / 1; }
 }
 

@@ -542,30 +542,36 @@ button { cursor: pointer; }
 .lokal-hinweis { display: flex; align-items: flex-start; gap: 8px; margin: 0; font-size: 14px; color: var(--text-lt); }
 .lokal-hinweis .symbol { width: 16px; height: 16px; margin-top: 2px; color: var(--accent-dk); }
 
-/* Tipp für iPhone und iPad (zugang.js): den Kurs als App auf den
-   Home-Bildschirm legen. Die ganze obere Zeile ist die Zusammenfassung,
-   damit sie sich gut antippen lässt; aufgeklappt folgen drei Schritte. */
+/* Tipp, wie Fortschritt und Einträge erhalten bleiben (zugang.js): am iPhone und iPad der Kurs
+   als App, am Mac ein anderer Browser als Safari. Empfehlung und Grund stehen immer da, die
+   Schritte klappen auf. */
 .app-tipp {
-  align-self: stretch; max-width: 580px;
-  border: 1px solid var(--blue-lt); border-radius: var(--r);
+  display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 2px 14px;
+  align-self: stretch; box-sizing: border-box; max-width: 640px; padding: 16px 20px 10px;
+  border: 1px solid var(--blue-lt); border-radius: var(--r-lg);
   background: var(--blau-flaeche); font-size: 15px; line-height: 1.5;
 }
+.app-tipp > .symbol { width: 24px; height: 24px; color: var(--accent-dk); }
+.app-tipp > :not(.symbol) { grid-column: 2; }
+.app-tipp p { margin: 0; text-wrap: pretty; }
+.app-tipp > p:last-child { margin-bottom: 6px; }
+.app-tipp > .app-tipp-titel { margin-bottom: 2px; font-size: 17px; font-weight: 600; line-height: 1.4; color: var(--blue); }
+/* Die ganze Zeile lässt sich antippen */
 .app-tipp summary {
-  display: flex; align-items: center; gap: 10px; padding: 12px 16px;
+  display: flex; align-items: center; gap: 12px; min-height: 44px;
   font-weight: 600; color: var(--blue); cursor: pointer; list-style: none;
 }
 .app-tipp summary::-webkit-details-marker { display: none; }
 .app-tipp summary::after {
-  content: ''; flex: none; width: 8px; height: 8px; margin: -4px 4px 0 auto;
+  content: ''; flex: none; width: 8px; height: 8px; margin-top: -4px;
   border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
   transform: rotate(45deg);
 }
-.app-tipp[open] summary::after { margin-top: 4px; transform: rotate(-135deg); }
-.app-tipp summary .symbol { width: 22px; height: 22px; color: var(--accent-dk); }
-.app-tipp p { margin: 0; padding: 0 16px; }
-.app-tipp ol { margin: 10px 0 0; padding: 0 16px 14px calc(16px + 1.3em); }
+.app-tipp [open] summary::after { margin-top: 4px; transform: rotate(-135deg); }
+.app-tipp ol { margin: 0 0 10px; padding: 0 0 0 1.3em; }
 .app-tipp li + li { margin-top: 6px; }
 .app-tipp li .symbol { width: 1.15em; height: 1.15em; vertical-align: -0.2em; color: var(--blue); }
+.app-tipp details > p { margin-bottom: 8px; }
 
 .innehalten-symbol {
   display: grid; place-items: center; width: 64px; height: 64px;

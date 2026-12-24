@@ -406,10 +406,24 @@
     zurueck.href = uebersichtsLink();
     kasten.appendChild(zurueck);
   }
-  /* Links mit data-zur-uebersicht und data-zum-arbeitsheft auf ihr Ziel setzen
-     (im Klartext-Modus mit ?klartext) */
+  /* Wo der Kurs gerade läuft: 'app' (vom Home-Bildschirm oder aus dem Dock), 'ios' (Browser auf
+     iPhone oder iPad), 'mac-safari' oder 'sonst'. Auf iPhone und iPad laufen alle Browser auf
+     WebKit, und WebKit löscht, was eine Seite ablegt, nach sieben Tagen Nutzung ohne Besuch –
+     samt Fortschritt, Einträgen und gemerktem Code. In Safari am Mac ist es genauso. */
+  function umgebung() {
+    const ua = navigator.userAgent;
+    const alsApp = navigator.standalone === true
+      || !!(window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+    if (alsApp) return 'app';
+    // iPadOS meldet sich wie ein Mac, hat aber einen Touchscreen
+    if (/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) return 'ios';
+    return /Macintosh/.test(ua) && /Version\/[\d.]+ Safari\//.test(ua) ? 'mac-safari' : 'sonst';
+  }
+  /* Links mit data-zur-uebersicht, data-zum-app-tipp und data-zum-arbeitsheft auf ihr Ziel
+     setzen (im Klartext-Modus mit ?klartext) */
   function verlinke(wurzel) {
     wurzel.querySelectorAll('[data-zur-uebersicht]').forEach(function (a) { a.href = uebersichtsLink(); });
+    wurzel.querySelectorAll('[data-zum-app-tipp]').forEach(function (a) { a.href = uebersichtsLink() + '#app'; });
     wurzel.querySelectorAll('[data-zum-arbeitsheft]').forEach(function (a) { a.href = arbeitsheftLink(); });
   }
   /* Rückkehr aus dem Back-Forward-Cache: Die Seite kommt eingefroren wieder,
@@ -522,6 +536,7 @@
     bindeStriche: bindeStriche,
     fuelleFehler: fuelleFehler,
     verlinke: verlinke,
+    umgebung: umgebung,
     beiRueckkehr: beiRueckkehr,
     lektionsLink: lektionsLink,
     arbeitsheftLink: arbeitsheftLink,
