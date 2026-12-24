@@ -51,7 +51,10 @@ NOINDEX = re.compile(r'<meta\s+name="robots"\s+content="[^"]*noindex', re.I)
 # hoechstens 46 px. Seither kommen dafuer logo-144.webp und die PNG-Favicons
 # zum Einsatz. Die Vorlage bleibt liegen, weil man aus ihr jede Groesse neu
 # rastern kann; ausgeliefert wird sie nicht mehr.
-VORLAGEN = {'logo.svg'}
+#
+# julia-einstein-leine.webp ist die Quelle fuer Handy- und Vorschaubild des
+# Leinenfuehrigkeits-Artikels (generate-handy-heroes.py, generate-thumbs.py).
+VORLAGEN = {'logo.svg', 'julia-einstein-leine.webp'}
 
 # Was im <head> jeder gelisteten Seite stehen muss.
 PFLICHT_TAGS = [

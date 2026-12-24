@@ -482,6 +482,9 @@
   }
 
   /* ── CTA BANNER ── */
+  .offer-body .offer-mehr { margin-top: 12px; }
+  .offer-mehr a { color: var(--accent-dk); font-weight: 600; text-underline-offset: 3px; }
+
   .cta-banner {
     background: linear-gradient(135deg, var(--blue) 0%, var(--blue-mid) 100%);
     padding: 80px 7%; text-align: center; margin-top: 80px;
@@ -717,6 +720,13 @@
     }
   }
   @media (min-width: 2000px) { .offer-card.highlight .offer-body { columns: 3; } }
+  /* Onlinekurs: Das Hochformat-Foto soll die Karte nicht höher machen als ihren
+     Text, sonst verteilen sich die Absätze mit großen Lücken. Neben dem Text
+     füllt es deshalb nur dessen Höhe; untereinander (bis 720 px) wie die anderen. */
+  @media (min-width: 721px) {
+    .offer-card.offer-kurs .offer-img { position: relative; }
+    .offer-card.offer-kurs .offer-img img { position: absolute; inset: 0; object-position: 50% 30%; }
+  }
 </style>
 <link href="../assets/gemeinsam.css" rel="stylesheet">
 </head>
@@ -733,6 +743,7 @@
     <li><a href="../ueber-mich/">Über mich</a></li>
     <li><a href="../kontakt/">Kontakt</a></li>
     <li><a href="../alltagstipps/">Alltagstipps</a></li>
+    <li><a href="../kurse/">Onlinekurse</a></li>
     <li><a href="https://officedogs.training/">Office Dogs</a></li>
     <li><a href="#" class="nav-cta active">Trainings entdecken</a></li>
   </ul>
@@ -745,6 +756,7 @@
   <a href="../ueber-mich/">Über mich</a>
   <a href="../kontakt/">Kontakt</a>
   <a href="../alltagstipps/">Alltagstipps</a>
+  <a href="../kurse/">Onlinekurse</a>
   <a href="https://officedogs.training/">Office Dogs</a>
   <a href="../angebot/" class="nav-cta-mobile">Trainings entdecken</a>
 </div>
@@ -825,6 +837,7 @@
         <p class="offer-lead">Dein Mini-Hund zieht ein?</p>
         <h2>Der perfekte Start für deinen Hund</h2>
         <p>Glückwunsch – jetzt startet das Abenteuer! In meinem Kurs lernst du alles für eine entspannte Eingewöhnung, soziale Kontakte und eine starke Bindung. Entdecke die Talente deines Hundes und leg den Grundstein für einen verlässlichen Alltagsbegleiter.</p>
+        <p class="offer-mehr"><a href="../welpenkurs/">Mehr zur Welpengruppe</a></p>
         <!-- TERMINE:welpen -->
         <div data-naechster>
           <div class="offer-footer" data-bis="2026-12-30">
@@ -1043,6 +1056,44 @@
       </div>
     </div>
 
+    <div class="offer-card highlight offer-kurs" data-cat="problem alltag">
+      <div class="offer-img"><img src="../assets/julia-einstein-kuss-800.webp" width="800" height="1066" alt="Julia kniet auf einer Wiese und lacht, ihr Hund Einstein steht an ihr hoch und gibt ihr einen Kuss." loading="lazy">
+        <div class="offer-img-overlay"></div>
+        <div class="offer-tags"><span class="offer-tag">Onlinekurs</span></div>
+      </div>
+      <div class="offer-body">
+        <p class="offer-lead">Silvester, Gewitter, Alltagsgeräusche</p>
+        <h2>Wenn Geräusche Angst machen – der Onlinekurs</h2>
+        <p>Für zu Hause und in deinem Tempo: In 21 kurzen Lektionen zum Hören und Mitmachen verstehst du, was in deinem Hund passiert, wenn ihn ein Geräusch erschreckt – und wie du ihm Sicherheit gibst.</p>
+        <p style="margin-top: 12px;">Dazu Übungen, ein Tagesplan für Silvester und dein eigener Notfallplan, gesammelt in einem Arbeitsheft zum Ausdrucken. Den Zugangscode bekommst du nach der Buchung per Mail, der Zugang gilt drei Monate.</p>
+        <div class="offer-footer">
+          <a href="../kurse/" class="btn-book">
+            Zu den Onlinekursen
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="offer-card highlight offer-kurs" data-cat="erziehung problem alltag">
+      <div class="offer-img"><img src="../assets/hero-alltagstipps-800.webp" width="800" height="534" alt="Julia sitzt in einem Sessel, ihr Hund Einstein wartet ruhig neben ihr." loading="lazy">
+        <div class="offer-img-overlay"></div>
+        <div class="offer-tags"><span class="offer-tag">Onlinekurs</span></div>
+      </div>
+      <div class="offer-body">
+        <p class="offer-lead">Impulskontrolle, Frustrationstoleranz</p>
+        <h2>Gelassen statt explosiv – der Onlinekurs</h2>
+        <p>Für zu Hause und in deinem Tempo: In 14 kurzen Lektionen zum Hören und Mitmachen lernst du, warum dein Hund hochfährt, lange bevor er bellt, zieht oder springt – und wie du früher hinschaust.</p>
+        <p style="margin-top: 12px;">Dazu kleine Übungen für euren Alltag, deine eigene Frustübung und ein Plan, gesammelt in einem Arbeitsheft zum Ausdrucken. Den Zugangscode bekommst du nach der Buchung per Mail, der Zugang gilt drei Monate.</p>
+        <div class="offer-footer">
+          <a href="../kurse/" class="btn-book">
+            Zu den Onlinekursen
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
     <div class="offer-card highlight offer-einzel" data-cat="problem">
       <div class="offer-img"><img src="../assets/service-einzeltraining.webp" width="1080" height="1080" alt="Einzeltraining: Hund sitzt an lockerer Leine neben seinem Halter und schaut zu ihm auf, im Vordergrund die Trainerin" loading="lazy">
         <div class="offer-img-overlay"></div>
@@ -1242,7 +1293,7 @@
           </ul>
         </div>
       </div>
-      <p class="termine-abruf">Stand: <time datetime="2026-12-22">22.&nbsp;Dezember 2026</time>. Ob gerade noch ein Platz frei ist, siehst du bei der Buchung.</p>
+      <p class="termine-abruf">Stand: <time datetime="2026-12-23">23.&nbsp;Dezember 2026</time>. Ob gerade noch ein Platz frei ist, siehst du bei der Buchung.</p>
       <!-- /TERMINE:liste -->
     </div>
   </section>

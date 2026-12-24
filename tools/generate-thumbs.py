@@ -5,7 +5,8 @@
 Die Kartenraster auf der Hub-Seite und die "Weiterlesen"-Karten der
 Detailseiten rendern bei rund 400 px Breite. Den vollen Hero dafuer zu laden
 waere Verschwendung, also entsteht hier je Thema ein 800 px breites Bild
-(= 2x fuer scharfe Displays).
+(= 2x fuer scharfe Displays). Dazu kommen weitere Kartenfassungen im selben
+Mass (FASSUNGEN), etwa das Foto der Onlinekurs-Karte auf /angebot/.
 
 Loest generate-thumbs.ps1 ab. Grund: System.Drawing, das die PowerShell-
 Fassung benutzte, kann kein WebP schreiben - und seit dem 08.09.2026 sind
@@ -33,15 +34,22 @@ MAX_BREITE = 800
 QUALITAET = 80
 FORCE = '--force' in sys.argv
 
-# Abweichende Qualitaet je Thema, mit Grund.
+# Abweichende Qualitaet je Zieldatei, mit Grund.
 #
-# silvester: ein Feuerwerk, also tausende feine helle Striche auf Schwarz.
+# thumb-silvester: ein Feuerwerk, also tausende feine helle Striche auf Schwarz.
 # Bei q80 spart WebP gegenueber dem JPEG nur 5 % - zu wenig, um den Tausch zu
 # rechtfertigen, weshalb dieses eine Vorschaubild bis zum 20.09.2026 als JPEG
 # liegen blieb. Bei q72 sind es 20 %, und im 100-%-Ausschnitt halten die
 # Striche, ohne Ringing auf dem Schwarz. Dasselbe Motiv, dieselbe Zahl: der
 # Hero daneben steht aus genau diesem Grund seit dem 09.09.2026 auf q72.
-QUALITAET_AUSNAHME = {'silvester': 72}
+#
+# hero-alltagstipps-800: das Foto der zweiten Onlinekurs-Karte auf /angebot/.
+# Bei q80 lag die Seite damit 3 KB ueber der Gewichts-Warnschwelle von
+# check-site.py (21.11.2026); die Karte zeigt es hoechstens 380 px breit.
+#
+# thumb-jagen: Gras und Geroell bis in den Hintergrund. q80 ergab 134 KB, doppelt
+# so viel wie die uebrigen Vorschaubilder.
+QUALITAET_AUSNAHME = {'thumb-silvester.webp': 72, 'hero-alltagstipps-800.webp': 72, 'thumb-jagen.webp': 58}
 
 # Thema -> Quellbild, aus dem das Vorschaubild abgeleitet wird.
 #
@@ -66,22 +74,38 @@ THUMBS = [
     ('tierphysiotherapie', 'hero-tierphysiotherapie.webp'),
     ('ernaehrung',         'hero-ernaehrung.webp'),
     ('hund-entlaufen',     'hero-hund-entlaufen.webp'),
+    ('leinenfuehrigkeit',  'julia-einstein-leine.webp'),
+    ('rueckruf',           'hero-rueckruf.webp'),
+    ('hundebegegnungen',   'hero-hundebegegnungen.webp'),
+    ('jagen',              'hero-jagen.webp'),
+]
+
+# Weitere 800-px-Fassungen fuer Karten ausserhalb der Alltagstipps:
+# Zieldatei -> Quellbild. Die Karten der Onlinekurse auf /angebot/ zeigen das
+# Foto hoechstens 380 px breit; mit dem vollen Bild (267 KB) lag die Seite ueber
+# der Gewichts-Warnschwelle von check-site.py.
+FASSUNGEN = [
+    ('julia-einstein-kuss-800.webp', 'julia-einstein-kuss.webp'),
+    ('hero-alltagstipps-800.webp', 'hero-alltagstipps.webp'),
 ]
 
 gebaut = uebersprungen = fehlend = 0
 
-for slug, quelle in THUMBS:
+
+def baue(ziel, quelle, qualitaet):
+    """Eine 800-px-Fassung von quelle als ziel; nur, wenn sie fehlt oder aelter ist."""
+    global gebaut, uebersprungen, fehlend
     src = os.path.join(ASSETS, quelle)
-    dst = os.path.join(ASSETS, 'thumb-%s.webp' % slug)
+    dst = os.path.join(ASSETS, ziel)
 
     if not os.path.exists(src):
         print('  fehlt (Quelle): %s' % quelle)
         fehlend += 1
-        continue
+        return
 
     if not FORCE and os.path.exists(dst) and os.path.getmtime(dst) >= os.path.getmtime(src):
         uebersprungen += 1
-        continue
+        return
 
     im = Image.open(src)
     breite, hoehe = im.size
@@ -94,14 +118,17 @@ for slug, quelle in THUMBS:
     # Erst in eine Tempdatei, dann umbenennen: ein Abbruch mittendrin laesst
     # sonst ein halbes Bild im Ordner liegen.
     tmp = dst + '.tmp'
-    im.convert('RGB').save(tmp, 'WEBP',
-                           quality=QUALITAET_AUSNAHME.get(slug, QUALITAET), method=6)
+    im.convert('RGB').save(tmp, 'WEBP', quality=qualitaet, method=6)
     os.replace(tmp, dst)
 
     gebaut += 1
-    print('  OK   thumb-%s.webp: %d KB (%dx%d) aus %s (%d KB)'
-          % (slug, os.path.getsize(dst) / 1024, im.width, neu_h,
+    print('  OK   %s: %d KB (%dx%d) aus %s (%d KB)'
+          % (ziel, os.path.getsize(dst) / 1024, im.width, neu_h,
              quelle, os.path.getsize(src) / 1024))
+
+
+for ziel, quelle in [('thumb-%s.webp' % slug, quelle) for slug, quelle in THUMBS] + FASSUNGEN:
+    baue(ziel, quelle, QUALITAET_AUSNAHME.get(ziel, QUALITAET))
 
 if gebaut == 0 and fehlend == 0:
     print('  alle %d Vorschaubilder aktuell' % uebersprungen)

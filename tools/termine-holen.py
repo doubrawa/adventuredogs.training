@@ -9,6 +9,7 @@ Portals und schreibt die Termine als gewoehnliches HTML:
 
   angebot/index.html  der naechste Termin auf jeder Karte und die ganze Liste
   index.html          "Als Naechstes" mit drei Terminen
+  welpenkurs/index.html  die naechsten Termine der Welpengruppe
 
 Geschrieben wird NUR zwischen den Marken <!-- TERMINE:name --> und
 <!-- /TERMINE:name -->. Alles andere bleibt Byte fuer Byte, wie es ist.
@@ -432,6 +433,19 @@ def naechste(daten):
     return '\n'.join(aus)
 
 
+def gruppentermine(daten, name):
+    """Die naechsten Termine einer Gruppe fuer ihre eigene Seite."""
+    reihen = ['        <li data-bis="%s"><a class="termin" href="%s">\n'
+              '          %s\n'
+              '          <span class="termin-was"><strong>%s</strong><span>%s</span></span>\n'
+              '          %s\n'
+              '        </a></li>' % (t.beginn, e(a.link), blatt(t), dauer(t), e(a.titel), STAND[t.zustand])
+              for a in daten['gruppen'] if re.search(KARTEN[name][1], a.titel, re.I) for t in a.termine[:5]]
+    if not reihen:
+        return '<p class="termine-leer">Gerade ist nichts geplant. Neue Termine folgen.</p>'
+    return '<ul class="gruppe-termine welpen-termine">\n' + '\n'.join(reihen) + '\n      </ul>'
+
+
 def ersetze(text, name, inhalt, einzug):
     muster = re.compile(r'(?s)(<!-- TERMINE:%s -->).*?(<!-- /TERMINE:%s -->)' % (name, name))
     if len(muster.findall(text)) != 1:
@@ -468,11 +482,13 @@ def main():
         daten = hole(Quelle(arg.aus, arg.sichern), heute)
         angebot, crlf_a = lies_datei('angebot/index.html')
         start, crlf_s = lies_datei('index.html')
+        welpen, crlf_w = lies_datei('welpenkurs/index.html')
         neu_a = angebot
         for name in KARTEN:
             neu_a = ersetze(neu_a, name, karte(daten, name), '        ')
         neu_a = ersetze(neu_a, 'liste', liste(daten, heute), '      ')
         neu_s = ersetze(start, 'naechste', naechste(daten), '      ')
+        neu_w = ersetze(welpen, 'welpenkurs', gruppentermine(daten, 'welpen'), '      ')
     except Unerwartet as fehler:
         print('ABBRUCH, nichts geschrieben: %s' % fehler)
         return 1
@@ -487,7 +503,8 @@ def main():
                 for t in a.termine) or 'kein Termin'))
     if arg.zeigen:
         return 0
-    for pfad, alt, neu, crlf in (('angebot/index.html', angebot, neu_a, crlf_a), ('index.html', start, neu_s, crlf_s)):
+    for pfad, alt, neu, crlf in (('angebot/index.html', angebot, neu_a, crlf_a), ('index.html', start, neu_s, crlf_s),
+                                 ('welpenkurs/index.html', welpen, neu_w, crlf_w)):
         if neu != alt:
             schreib_datei(pfad, neu, crlf)
         print('%s: %s' % (pfad, 'aktualisiert' if neu != alt else 'unveraendert'))

@@ -28,6 +28,9 @@
   <url>
     <loc>https://adventuredogs.training/angebot/</loc>
     <image:image>
+      <image:loc>https://adventuredogs.training/assets/hero-alltagstipps-800.webp</image:loc>
+    </image:image>
+    <image:image>
       <image:loc>https://adventuredogs.training/assets/hero-angebot.webp</image:loc>
     </image:image>
     <image:image>
@@ -67,6 +70,9 @@
       <image:loc>https://adventuredogs.training/assets/icon-ueberall-white.webp</image:loc>
     </image:image>
     <image:image>
+      <image:loc>https://adventuredogs.training/assets/julia-einstein-kuss-800.webp</image:loc>
+    </image:image>
+    <image:image>
       <image:loc>https://adventuredogs.training/assets/offer-basis.webp</image:loc>
     </image:image>
     <image:image>
@@ -98,6 +104,24 @@
     </image:image>
   </url>
   <url>
+    <loc>https://adventuredogs.training/welpenkurs/</loc>
+    <image:image>
+      <image:loc>https://adventuredogs.training/assets/hero-welpenkurs.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://adventuredogs.training/assets/offer-basis.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://adventuredogs.training/assets/offer-welpenkurs.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://adventuredogs.training/assets/service-sozialkontakt.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://adventuredogs.training/assets/thumb-welpenzeit.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://adventuredogs.training/ueber-mich/</loc>
     <image:image>
       <image:loc>https://adventuredogs.training/assets/hero-ueber-mich.webp</image:loc>
@@ -121,7 +145,19 @@
       <image:loc>https://adventuredogs.training/assets/thumb-ernaehrung.webp</image:loc>
     </image:image>
     <image:image>
+      <image:loc>https://adventuredogs.training/assets/thumb-hundebegegnungen.webp</image:loc>
+    </image:image>
+    <image:image>
       <image:loc>https://adventuredogs.training/assets/thumb-hund-entlaufen.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://adventuredogs.training/assets/thumb-jagen.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://adventuredogs.training/assets/thumb-leinenfuehrigkeit.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://adventuredogs.training/assets/thumb-rueckruf.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://adventuredogs.training/assets/thumb-silvester.webp</image:loc>
@@ -263,6 +299,66 @@
     </image:image>
     <image:image>
       <image:loc>https://adventuredogs.training/assets/thumb-welpenzeit.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://adventuredogs.training/alltagstipps/leinenfuehrigkeit/</loc>
+    <image:image>
+      <image:loc>https://adventuredogs.training/assets/hero-leinenfuehrigkeit.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://adventuredogs.training/assets/thumb-hundebegegnungen.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://adventuredogs.training/assets/thumb-rueckruf.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://adventuredogs.training/assets/thumb-welpenzeit.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://adventuredogs.training/alltagstipps/rueckruf/</loc>
+    <image:image>
+      <image:loc>https://adventuredogs.training/assets/hero-rueckruf.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://adventuredogs.training/assets/thumb-hund-entlaufen.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://adventuredogs.training/assets/thumb-jagen.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://adventuredogs.training/assets/thumb-leinenfuehrigkeit.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://adventuredogs.training/alltagstipps/hundebegegnungen/</loc>
+    <image:image>
+      <image:loc>https://adventuredogs.training/assets/hero-hundebegegnungen.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://adventuredogs.training/assets/thumb-leinenfuehrigkeit.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://adventuredogs.training/assets/thumb-rueckruf.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://adventuredogs.training/assets/thumb-welpenzeit.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://adventuredogs.training/alltagstipps/jagen/</loc>
+    <image:image>
+      <image:loc>https://adventuredogs.training/assets/hero-jagen.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://adventuredogs.training/assets/thumb-hund-entlaufen.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://adventuredogs.training/assets/thumb-leinenfuehrigkeit.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://adventuredogs.training/assets/thumb-rueckruf.webp</image:loc>
     </image:image>
   </url>
   <url>

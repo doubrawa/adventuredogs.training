@@ -51,7 +51,16 @@ AUSSCHNITTE = {
     'tierphysiotherapie':  (0.34, 0.00, 0.509),
     'ernaehrung':          (0.03, 0.00, 0.74),
     'hund-entlaufen':      (0.22, 0.08, 0.62),
+    'welpenkurs':          (0.42, 0.10, 0.56),
+    'leinenfuehrigkeit':   (0.285, 0.03, 0.62),
+    'rueckruf':            (0.02, 0.00, 0.97),
+    'hundebegegnungen':    (0.34, 0.14, 0.62),
+    'jagen':               (0.27, 0.03, 0.73, 66),
 }
+
+# Quelle, wenn es nicht das Kopfbild selbst ist: Das breite Bild zeigt nur Einstein
+# und die Leine, am Handy ist Platz fuer Julia ganz.
+QUELLE = {'leinenfuehrigkeit': 'julia-einstein-leine.webp'}
 
 # Ganzes Bild, nur kleiner: name -> Breite. Am Handy ist es rund 470 px breit
 # zu sehen (links und rechts abgeschnitten), mal dreifache Pixeldichte.
@@ -60,12 +69,12 @@ GANZ = {'landing': 1400}
 gebaut = aktuell = fehlend = 0
 
 for name, (links, oben, breite, *extra) in [*AUSSCHNITTE.items(), *((n, (0, 0, 1)) for n in GANZ)]:
-    quelle = os.path.join(ASSETS, 'hero-%s.webp' % name)
+    quelle = os.path.join(ASSETS, QUELLE.get(name, 'hero-%s.webp' % name))
     ziel = os.path.join(ASSETS, 'hero-%s-handy.webp' % name)
-    qualitaet, ausgabe = extra or (QUALITAET, BREITE)
+    qualitaet, ausgabe = (*extra, *(QUALITAET, BREITE)[len(extra):])
 
     if not os.path.exists(quelle):
-        print('  fehlt (Quelle): hero-%s.webp' % name)
+        print('  fehlt (Quelle): %s' % os.path.basename(quelle))
         fehlend += 1
         continue
     if not FORCE and os.path.exists(ziel) and os.path.getmtime(ziel) >= os.path.getmtime(quelle):

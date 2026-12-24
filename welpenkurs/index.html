@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<link rel="preload" as="style" href="../assets/gemeinsam.css">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Welpenkurs Krumbach – Welpengruppe ab 8 Wochen | Adventure Dogs</title>
+<link rel="preload" type="image/webp" as="image" href="../assets/hero-welpenkurs.webp" media="(min-width: 601px) and (orientation: landscape), (min-width: 861px)" fetchpriority="high">
+<link rel="preload" type="image/webp" as="image" href="../assets/hero-welpenkurs-handy.webp" media="(max-width: 600px), (max-width: 860px) and (orientation: portrait)" fetchpriority="high">
+<meta name="description" content="Welpenkurs in Krumbach: kleine Gruppen, Einstieg jederzeit ab 8 Wochen, Alltagstraining und Antworten auf deine Fragen – mit Hundetrainerin Julia Doubrawa.">
+<link rel="canonical" href="https://adventuredogs.training/welpenkurs/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Adventure Dogs", "item": "https://adventuredogs.training/"},
+        {"@type": "ListItem", "position": 2, "name": "Angebot", "item": "https://adventuredogs.training/angebot/"},
+        {"@type": "ListItem", "position": 3, "name": "Welpenkurs"}
+      ]
+    },
+    {
+      "@type": "Service",
+      "@id": "https://adventuredogs.training/welpenkurs/#welpengruppe",
+      "serviceType": "Welpenkurs",
+      "name": "Welpengruppe – Welpenkurs in Krumbach",
+      "description": "Offene Welpengruppe für Welpen ab 8 Wochen: kleine Gruppen, Alltagstraining an wechselnden Orten, Ruhe im Kontakt mit anderen Hunden und Antworten auf die Fragen der Halter.",
+      "url": "https://adventuredogs.training/welpenkurs/",
+      "image": "https://adventuredogs.training/assets/hero-welpenkurs.jpg",
+      "provider": {"@id": "https://adventuredogs.training/#business"},
+      "areaServed": {"@type": "City", "name": "Krumbach"}
+    }
+  ]
+}
+</script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Adventure Dogs">
+<meta property="og:title" content="Welpenkurs Krumbach – Welpengruppe ab 8 Wochen | Adventure Dogs">
+<meta property="og:description" content="Welpenkurs in Krumbach: kleine Gruppen, Einstieg jederzeit ab 8 Wochen, Alltagstraining und Antworten auf deine Fragen – mit Hundetrainerin Julia Doubrawa.">
+<meta property="og:url" content="https://adventuredogs.training/welpenkurs/">
+<meta property="og:image" content="https://adventuredogs.training/assets/hero-welpenkurs.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="900">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon-64.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link href="../assets/fonts.css" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --blue:     oklch(32% 0.07 240);
+    --blue-mid: oklch(45% 0.09 225);
+    --blue-lt:  oklch(88% 0.04 225);
+    --cream:    oklch(97% 0.01 80);
+    --cream2:   oklch(93% 0.015 80);
+    --text:     oklch(22% 0.02 60);
+    --text-lt:  oklch(50% 0.02 60);
+    --accent:   oklch(62% 0.12 185);
+    /* --accent traegt Flaechen, Symbole und Linien. Als Schrift- oder
+       Knopffarbe reicht es nicht: 3,4 : 1 gegen Weiss, 2,7 : 1 auf --cream2.
+       --accent-dk ist das Tuerkis fuer Schrift auf Weiss und Creme (4,7 : 1 auf
+       --cream2, heller geht dort nicht), --accent-btn die Knopfflaeche unter
+       weisser Schrift (4,7 : 1, bei 55 % waeren es nur noch 4,5),
+       --accent-lt das Tuerkis fuer Schrift auf Navy (7,5 : 1). */
+    --accent-dk: oklch(49% 0.1 185);
+    --accent-btn: oklch(54% 0.11 185);
+    --accent-lt: oklch(80% 0.09 185);
+    --warm:     oklch(58% 0.13 25);
+    --white:    #fff;
+    --r-lg:     14px;
+    --shadow:   0 4px 32px rgb(0 0 0 / 0.10);
+  }
+
+  html { scroll-behavior: smooth; }
+  /* Fusszeile immer unten, auch wenn der Inhalt den Schirm nicht fuellt. */
+  body {
+    font-family: 'DM Sans', sans-serif; color: var(--text); background: var(--cream); overflow-x: hidden;
+    min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column;
+  }
+  main { flex: 1 1 auto; }
+  footer { flex: 0 0 auto; }
+
+
+  /* ── NAV ── */
+  nav.site-nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 0 clamp(22px, 4vw, 52px); display: flex; align-items: center; justify-content: space-between;
+    height: 80px; background: transparent;
+    transition: background 0.3s, box-shadow 0.3s;
+  }
+  nav.site-nav.scrolled {
+    background: rgb(249 244 238 / 0.96);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 1px 20px rgb(0 0 0 / 0.07);
+  }
+  .nav-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .nav-logo img { width: 46px; height: 46px; }
+  .nav-logo-text {
+    font-family: 'Playfair Display', serif; font-size: 17px; font-weight: 700;
+    color: var(--white); white-space: nowrap; transition: color 0.3s;
+  }
+  nav.site-nav.scrolled .nav-logo-text { color: var(--blue); }
+  .nav-links { display: flex; gap: 30px; list-style: none; }
+  .nav-links a { text-decoration: none; font-size: 13.5px; font-weight: 500; color: rgb(255 255 255 / 0.88); transition: color 0.2s; }
+  nav.site-nav.scrolled .nav-links a { color: var(--text); }
+  .nav-links a:hover, .nav-links a.active { color: var(--white); font-weight: 700; }
+  nav.site-nav.scrolled .nav-links a:hover, nav.site-nav.scrolled .nav-links a.active { color: var(--text); font-weight: 700; }
+  .nav-cta {
+    background: var(--white); color: var(--blue) !important;
+    padding: 12px 22px; border-radius: 40px; font-weight: 600 !important;
+    transition: opacity 0.2s, transform 0.15s !important;
+  }
+  nav.site-nav.scrolled .nav-cta { background: var(--blue); color: var(--white) !important; }
+  .nav-cta:hover { opacity: 0.88; transform: translateY(-1px); }
+
+  /* ── HERO ── */
+  /* padding-top haelt den Textblock unter der Navigation, wenn er hoeher ist
+     als 78vh minus Rand - dann waechst der Hero mit, statt den Text unter die
+     Navigation zu schieben. */
+  .hero {
+    position: relative; min-height: 78vh;
+    display: flex; align-items: flex-end; padding: 130px 0 70px; overflow: hidden;
+  }
+  /* Print-1 aus dem Shooting 11/2026: volle Breite, y 44-94 % des Originals.
+     Der Welpe steht bei rund 68 % / 42 %; 75 % 30 % haelt ihn rechts neben
+     dem Text. Am Handy steht das Foto ueber dem Text, siehe gemeinsam.css. */
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: url('../assets/hero-welpenkurs.webp') 75% 30% / cover no-repeat;
+  }
+  @media (max-width: 600px), (max-width: 860px) and (orientation: portrait) { .hero-bg { background-image: url('../assets/hero-welpenkurs-handy.webp'); } }
+  .hero-overlay {
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(to right,
+        rgb(0 0 0 / 0.55) 0,
+        rgb(0 0 0 / 0.4) 640px,
+        rgb(0 0 0 / 0) 1040px
+      ),
+      linear-gradient(to bottom,
+        rgb(0 0 0 / 0.25) 0%,
+        rgb(0 0 0 / 0.10) 30%,
+        rgb(0 0 0 / 0.55) 70%,
+        rgb(0 0 0 / 0.82) 100%
+      );
+  }
+  .hero-content { position: relative; z-index: 2; padding: 0 7%; max-width: 980px; width: 100%; }
+  .breadcrumb {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 12px; font-weight: 500; letter-spacing: 0.08em;
+    color: rgb(255 255 255 / 0.85); margin-bottom: 22px;
+    text-transform: uppercase;
+    text-shadow: 0 0 3px rgb(0 0 0 / 0.8), 0 0 10px rgb(0 0 0 / 0.7), 0 0 24px rgb(0 0 0 / 0.6);
+  }
+  .breadcrumb a { color: rgb(255 255 255 / 0.95); text-decoration: none; transition: color 0.2s; padding: 6px 0; margin: -6px 0; }
+  .breadcrumb a:hover { color: var(--white); }
+  .breadcrumb svg { width: 11px; height: 11px; stroke: rgb(255 255 255 / 0.6); fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  .breadcrumb .crumb-current { color: rgb(255 255 255 / 0.95); }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(38px, 5.5vw, 70px); font-weight: 900;
+    color: var(--white); line-height: 1.04; margin-bottom: 22px;
+    text-wrap: balance; max-width: 880px;
+  }
+  .hero h1 em { font-style: italic; color: oklch(90% 0.06 185); }
+  .hero-lede {
+    font-size: clamp(16px, 1.9vw, 20px); color: rgb(255 255 255 / 0.85);
+    max-width: 680px; line-height: 1.6; font-weight: 300;
+  }
+  /* Zwischen 861 und 1150 px passt das Foto genau in die Breite, der helle
+     Welpe steht dann bei x 600 bis 800 - die Einleitung bleibt links davon.
+     Ueber die volle Breite lag sie auf dem Fell (gemessen 1024 px). */
+  @media (min-width: 861px) and (max-width: 1150px) {
+    .hero-lede { max-width: 540px; }
+  }
+  .hero-facts {
+    list-style: none; display: flex; flex-wrap: wrap; gap: 10px;
+    margin-top: 26px;
+  }
+  .hero-facts li {
+    font-size: 13.5px; font-weight: 500; color: var(--white);
+    background: rgb(0 0 0 / 0.28); border: 1px solid rgb(255 255 255 / 0.3);
+    padding: 7px 15px; border-radius: 40px;
+    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  }
+  .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; margin-top: 30px; }
+
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--accent-btn); color: var(--white);
+    text-decoration: none; font-size: 15px; font-weight: 600;
+    padding: 14px 30px; border-radius: 40px;
+    transition: transform 0.18s, box-shadow 0.18s;
+    box-shadow: 0 4px 20px rgb(0 157 144 / 0.35);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgb(0 157 144 / 0.45); }
+  .btn-ghost {
+    display: inline-flex; align-items: center; gap: 8px;
+    color: var(--white); text-decoration: none; font-size: 15px; font-weight: 500;
+    padding: 14px 24px; border-radius: 40px;
+    border: 1.5px solid rgb(255 255 255 / 0.4);
+    transition: border-color 0.18s, background 0.18s;
+  }
+  .btn-ghost:hover { background: rgb(255 255 255 / 0.1); border-color: rgb(255 255 255 / 0.7); }
+  .btn-primary svg, .btn-ghost svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* ── SECTION BASICS ── */
+  section { padding: 90px 7%; }
+  .section-label {
+    display: block;
+    font-size: 11px; font-weight: 600; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--accent-dk); margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 3.5vw, 46px); font-weight: 700;
+    line-height: 1.15; color: var(--blue); text-wrap: pretty; margin-bottom: 16px;
+  }
+  .section-sub {
+    font-size: 17px; font-weight: 300; color: var(--text-lt);
+    line-height: 1.65; max-width: 560px;
+  }
+  .more-link {
+    font-size: 13px; font-weight: 600; color: var(--blue);
+    text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 0; margin: -6px 0;
+    transition: gap 0.2s, color 0.2s;
+  }
+  .more-link:hover { gap: 12px; color: var(--accent-dk); }
+  .more-link svg { width: 13px; height: 13px; stroke: currentColor; fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* ── EINSTIEG ── Bild und Text nebeneinander, ohne Deckel. Lesbare Zeilen
+     kommen wie bei .intro-cols der Startseite aus den Spalten und dem
+     mitwachsenden Schriftgrad. */
+  .einstieg { background: var(--cream); }
+  .einstieg-grid {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr);
+    gap: clamp(40px, 5vw, 110px); align-items: center;
+  }
+  .einstieg-foto {
+    display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover;
+    border-radius: var(--r-lg); box-shadow: var(--shadow);
+  }
+  .einstieg-cols { column-count: 2; column-gap: 64px; margin-top: 12px; }
+  .einstieg-cols p {
+    font-size: clamp(17px, 1.05vw, 22px); line-height: 1.8; font-weight: 300;
+    color: var(--text-lt); text-wrap: pretty; break-inside: avoid;
+  }
+  .einstieg-cols p + p { margin-top: 1em; }
+  /* Gerechnet auf 40 bis 73 Zeichen je Zeile: bis 1700 px bekommt der Text
+     mehr Anteil, unter 1200 px steht das Foto als Band darueber, unter 800 px
+     laeuft der Text einspaltig. */
+  @media (min-width: 2200px) {
+    .einstieg-cols { column-count: 3; }
+    .einstieg-cols p:not(:last-child) { break-after: column; }
+    .einstieg-cols p + p { margin-top: 0; }
+  }
+  @media (max-width: 1700px) {
+    .einstieg-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 3.2fr); }
+    .einstieg-cols { column-gap: 48px; }
+  }
+  @media (max-width: 1200px) {
+    .einstieg-grid { grid-template-columns: 1fr; gap: 40px; }
+    .einstieg-foto { aspect-ratio: 16 / 7; object-position: 50% 55%; }
+  }
+  @media (max-width: 800px) { .einstieg-cols { column-count: 1; } .einstieg-cols p { font-size: 18px; } }
+  @media (max-width: 620px) { .einstieg-foto { aspect-ratio: 4 / 3; } .einstieg-cols p { font-size: 17px; } }
+
+  /* ── EINE STUNDE ── Kopf links, Karten 2 x 2 rechts. Vier Karten in einer
+     Reihe gaeben bei 1280 px nur 22 Zeichen je Zeile; erst ab 2400 px reicht
+     die Breite dafuer. */
+  .stunde {
+    background: var(--cream2);
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: clamp(40px, 5vw, 110px); align-items: start;
+  }
+  .stunde-head { position: sticky; top: 110px; }
+  .stunde-grid {
+    list-style: none;
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px;
+  }
+  @media (min-width: 2400px) {
+    .stunde { display: block; }
+    .stunde-head { position: static; margin-bottom: 44px; }
+    .stunde-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+  @media (max-width: 1499px) {
+    .stunde { display: block; }
+    .stunde-head { position: static; margin-bottom: 44px; }
+  }
+  .stunde-card {
+    background: var(--white); border-radius: var(--r-lg);
+    padding: 30px 28px 32px; box-shadow: 0 2px 14px rgb(0 0 0 / 0.06);
+  }
+  .stunde-num {
+    display: block; font-family: 'Playfair Display', serif; font-weight: 900;
+    font-size: 40px; line-height: 1; color: var(--accent-dk); margin-bottom: 18px;
+  }
+  .stunde-card h3 {
+    font-family: 'Playfair Display', serif; font-weight: 700;
+    font-size: clamp(20px, 1.4vw, 26px); line-height: 1.2; color: var(--blue);
+    margin-bottom: 12px; text-wrap: balance;
+  }
+  .stunde-card p {
+    font-size: clamp(15px, 0.95vw, 19px); line-height: 1.7; font-weight: 300; color: var(--text-lt);
+  }
+
+  /* ── STIMME ── */
+  .stimme { background: var(--blue); text-align: center; position: relative; overflow: hidden; }
+  .stimme::before {
+    content: '\201E'; position: absolute; top: -40px; left: 5%;
+    font-family: 'Playfair Display', serif; font-size: 320px;
+    color: rgb(255 255 255 / 0.04); line-height: 1; pointer-events: none;
+  }
+  .stimme .section-label { color: var(--accent-lt); }
+  .stimme blockquote {
+    position: relative;
+    font-size: clamp(19px, 1.6vw, 30px); line-height: 1.6; font-weight: 300;
+    color: var(--white); max-width: 34em; margin: 8px auto 0; text-wrap: balance;
+  }
+  .stimme blockquote::before { content: '\201E'; }
+  .stimme blockquote::after  { content: '\201C'; }
+
+  /* ── TERMINE UND BUCHUNG ── Die Termine schreibt tools/termine-holen.py zwischen
+     die Marken. Datum, Text und Stand einer Zeile kommen aus gemeinsam.css. */
+  .einsteigen { background: var(--cream); scroll-margin-top: 60px; }
+  .einsteigen-head { margin-bottom: 40px; }
+  .einsteigen-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 24px clamp(24px, 3vw, 56px); align-items: start; }
+  .welpen-termine {
+    list-style: none; overflow: hidden;
+    background: var(--white); border-radius: var(--r-lg); box-shadow: 0 2px 14px rgb(0 0 0 / 0.06);
+  }
+  .welpen-termine li + li { border-top: 1px solid var(--cream2); }
+  .welpen-termine .termin {
+    display: grid; grid-template-columns: 60px minmax(0, 1fr) auto; gap: 18px; align-items: center;
+    padding: 16px 24px; color: inherit; text-decoration: none; transition: background 0.2s;
+  }
+  .welpen-termine .termin:hover { background: var(--cream); }
+  .welpen-termine .termin-stand { align-self: center; }
+  .termine-leer { padding: 26px 28px; background: var(--white); border-radius: var(--r-lg); color: var(--text-lt); }
+  .einsteigen-bescheid { margin-top: 18px; font-size: 15px; line-height: 1.65; color: var(--text-lt); }
+  .einsteigen-bescheid a { color: var(--accent-dk); font-weight: 600; text-underline-offset: 3px; }
+  .hinweise { background: var(--blue); border-radius: var(--r-lg); padding: 30px 28px 32px; }
+  .hinweise-titel { font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent-lt); }
+  .hinweise ul { list-style: none; margin-top: 16px; display: flex; flex-direction: column; gap: 14px; }
+  .hinweise li {
+    position: relative; padding-left: 24px;
+    font-size: clamp(15px, 0.95vw, 19px); line-height: 1.65; font-weight: 300; color: rgb(255 255 255 / 0.88);
+  }
+  .hinweise li::before { content: ''; position: absolute; left: 0; top: 0.75em; width: 12px; height: 2px; background: var(--accent); }
+  @media (max-width: 900px) { .einsteigen-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 480px) { .welpen-termine .termin { padding: 14px 16px; gap: 14px; } .hinweise { padding: 24px 22px 26px; } }
+
+  /* ── FAQ ── wie auf /kontakt/ */
+  .faq-section { background: var(--blue); }
+  .faq-section .section-label { color: var(--accent-lt); }
+  .faq-section .section-title { color: var(--white); margin-bottom: 32px; }
+  .faq-list { display: flex; flex-direction: column; gap: 2px; }
+  .faq-item { background: rgb(255 255 255 / 0.06); border-radius: var(--r-lg); overflow: hidden; }
+  .faq-question {
+    width: 100%; background: none; border: none; padding: 20px 24px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: 'DM Sans', sans-serif; font-size: 15px; font-weight: 600;
+    color: var(--white); cursor: pointer; text-align: left; gap: 16px;
+    transition: background 0.2s;
+  }
+  .faq-question:hover { background: rgb(255 255 255 / 0.08); }
+  .faq-question svg {
+    width: 18px; height: 18px; stroke: var(--accent); fill: none; flex-shrink: 0;
+    transition: transform 0.3s;
+  }
+  .faq-item.open .faq-question svg { transform: rotate(45deg); }
+  /* visibility nimmt die zugeklappte Antwort aus Tab-Reihenfolge und Vorlesen. */
+  .faq-answer {
+    max-height: 0; overflow: hidden; visibility: hidden;
+    transition: max-height 0.35s ease, visibility 0s 0.35s;
+    padding: 0 24px;
+  }
+  .faq-answer p {
+    font-size: 14px; line-height: 1.75; color: rgb(255 255 255 / 0.7);
+    padding-bottom: 20px; font-weight: 300;
+  }
+  .faq-item.open .faq-answer { max-height: 800px; visibility: visible; transition: max-height 0.35s ease, visibility 0s; }
+  .faq-answer a { color: var(--accent-lt); text-decoration: underline; text-underline-offset: 3px; }
+  .faq-answer a:hover { color: var(--white); }
+  /* Zwei Spalten schon ab 800 px: einspaltig liefen die Antworten bei
+     1000 px auf rund 100 Zeichen je Zeile. */
+  @media (min-width: 800px) {
+    .faq-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 24px; align-items: start; }
+  }
+  @media (min-width: 1500px) {
+    .faq-question { font-size: clamp(15px, 0.9vw, 18px); }
+    .faq-answer p { font-size: clamp(14px, 1.05vw, 20px); }
+  }
+  @media (min-width: 2200px) {
+    .faq-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+
+  /* ── WEITERLESEN ── */
+  .mehr { background: var(--cream2); }
+  .mehr-head {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    flex-wrap: wrap; gap: 16px; margin-bottom: 36px;
+  }
+  .mehr-head .section-title { margin-bottom: 0; }
+  .more-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .more-card {
+    background: var(--white); border-radius: var(--r-lg);
+    overflow: hidden; text-decoration: none; color: inherit;
+    display: flex; flex-direction: column;
+    box-shadow: 0 2px 12px rgb(0 0 0 / 0.05);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .more-card:hover { transform: translateY(-3px); box-shadow: 0 10px 28px rgb(0 0 0 / 0.10); }
+  .more-card-img { aspect-ratio: 3 / 2; overflow: hidden; }
+  .more-card-img img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .more-card-body { padding: 20px 22px 24px; }
+  .more-card-eyebrow {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--accent-dk); margin-bottom: 8px;
+  }
+  .more-card-title {
+    font-family: 'Playfair Display', serif; font-size: clamp(19px, 1.2vw, 24px); font-weight: 700;
+    color: var(--blue); line-height: 1.22; margin-bottom: 8px;
+  }
+  .more-card-teaser { font-size: clamp(14px, 0.85vw, 17px); color: var(--text-lt); line-height: 1.6; font-weight: 300; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--text); color: rgb(255 255 255 / 0.55);
+    padding: 40px 7%; display: flex; justify-content: space-between;
+    align-items: center; flex-wrap: wrap; gap: 16px; font-size: 13px;
+  }
+  .footer-brand { display: flex; align-items: center; gap: 10px; color: var(--white); font-weight: 500; }
+  footer a { color: rgb(255 255 255 / 0.45); text-decoration: none; transition: color 0.2s; }
+  footer a:hover { color: var(--accent); }
+
+  /* ── HAMBURGER ── */
+  .nav-hamburger {
+    display: none; flex-direction: column; justify-content: center;
+    gap: 5px; width: 40px; height: 40px;
+    background: none; border: none; cursor: pointer; padding: 4px; z-index: 110;
+  }
+  .nav-hamburger span {
+    display: block; width: 24px; height: 2px;
+    background: var(--white); border-radius: 2px;
+    transition: transform 0.3s, opacity 0.3s, background 0.3s;
+  }
+  nav.site-nav.scrolled .nav-hamburger span { background: var(--blue); }
+  .nav-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .nav-hamburger.open span:nth-child(2) { opacity: 0; }
+  .nav-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  .nav-mobile {
+    display: none; position: fixed; top: 80px; left: 0; right: 0;
+    background: rgb(249 244 238 / 0.98); backdrop-filter: blur(16px);
+    padding: 20px clamp(22px, 4vw, 52px) 28px; flex-direction: column; gap: 4px;
+    box-shadow: 0 8px 32px rgb(0 0 0 / 0.10); z-index: 99;
+    border-top: 1px solid rgb(0 0 0 / 0.06);
+  }
+  .nav-mobile.open { display: flex; }
+  .nav-mobile a {
+    text-decoration: none; font-size: 16px; font-weight: 500;
+    color: var(--text); padding: 12px 0;
+    border-bottom: 1px solid rgb(0 0 0 / 0.06); transition: color 0.2s;
+  }
+  .nav-mobile a:last-child { border-bottom: none; }
+  .nav-mobile a:hover { color: var(--accent-dk); }
+  .nav-mobile .nav-cta-mobile {
+    margin-top: 8px; background: var(--blue); color: var(--white) !important;
+    padding: 13px 20px; border-radius: 40px; font-weight: 600 !important;
+    text-align: center; border-bottom: none !important;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .more-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 720px) {
+    :root { --rand-handy: 5%; }
+    section { padding: 64px 5%; }
+    .hero-content { padding-left: 5%; padding-right: 5%; }
+    .stunde-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 620px) {
+    .more-grid { grid-template-columns: 1fr; }
+    .faq-question { padding: 18px 20px; }
+    .faq-answer { padding: 0 20px; }
+  }
+
+/* fuenfter Nav-Eintrag: mittlere Breiten */
+@media (min-width: 961px) and (max-width: 1120px){.nav-links{gap:18px}.nav-links a{font-size:13.5px}.nav-links .nav-cta{padding-left:15px;padding-right:15px}}
+
+  /* ── Lesbarkeit der Navigation ueber dem Hero-Foto ── */
+  nav.site-nav::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 150px;
+    z-index: -1; pointer-events: none;
+    background: linear-gradient(to bottom, rgb(0 0 0 / 0.5) 0%, rgb(0 0 0 / 0.38) 45%, rgb(0 0 0 / 0) 100%);
+    transition: opacity 0.3s;
+  }
+  nav.site-nav.scrolled::before, nav.site-nav:has(.nav-hamburger.open)::before { opacity: 0; }
+  .nav-logo-text, .nav-links a:not(.nav-cta) { text-shadow: 0 1px 3px rgb(0 0 0 / 0.5); }
+  nav.site-nav.scrolled .nav-logo-text, nav.site-nav.scrolled .nav-links a { text-shadow: none; }
+
+  /* Sprunglink fuer Tastatur und Screenreader. */
+  .skip-link {
+    position: absolute; left: 16px; top: -64px; z-index: 200;
+    background: var(--blue); color: var(--white);
+    padding: 11px 20px; border-radius: 40px;
+    font-size: 14px; font-weight: 600; text-decoration: none;
+    transition: top 0.2s;
+  }
+  .skip-link:focus { top: 14px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+</style>
+<link href="../assets/gemeinsam.css" rel="stylesheet">
+</head>
+<body>
+<a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+
+<!-- NAV -->
+<nav class="site-nav" id="nav">
+  <a class="nav-logo" href="../">
+    <img src="../assets/logo-144.webp" width="46" height="46" alt="Adventure Dogs Logo">
+    <span class="nav-logo-text">Adventure Dogs</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="../ueber-mich/">Über mich</a></li>
+    <li><a href="../kontakt/">Kontakt</a></li>
+    <li><a href="../alltagstipps/">Alltagstipps</a></li>
+    <li><a href="../kurse/">Onlinekurse</a></li>
+    <li><a href="https://officedogs.training/">Office Dogs</a></li>
+    <li><a href="../angebot/" class="nav-cta">Trainings entdecken</a></li>
+  </ul>
+  <button class="nav-hamburger" id="navHamburger" aria-label="Menü öffnen" aria-expanded="false" aria-controls="navMobile">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE NAV -->
+<div class="nav-mobile" id="navMobile">
+  <a href="../ueber-mich/">Über mich</a>
+  <a href="../kontakt/">Kontakt</a>
+  <a href="../alltagstipps/">Alltagstipps</a>
+  <a href="../kurse/">Onlinekurse</a>
+  <a href="https://officedogs.training/">Office Dogs</a>
+  <a href="../angebot/" class="nav-cta-mobile">Trainings entdecken</a>
+</div>
+
+<main id="inhalt">
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg" role="img" aria-label="Eine Frau im lila Pulli hockt auf dem Pflaster und gibt einem kleinen, hellen Welpen auf seiner Decke ein Leckerli, dahinter eine bemalte Mauer."></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="breadcrumb">
+      <a href="../angebot/">Angebot</a>
+      <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+      <span class="crumb-current">Welpenkurs</span>
+    </p>
+    <h1>Welpenkurs<br> <em>in Krumbach.</em></h1>
+    <p class="hero-lede">Kleine Gruppe, ruhiger Rahmen und Antworten auf eure echten Alltagsfragen: In der Welpengruppe legt ihr den Grundstein für ein schönes gemeinsames Leben.</p>
+    <ul class="hero-facts" aria-label="Auf einen Blick">
+      <li>Ab 8 Wochen</li>
+      <li>Kleine Gruppen</li>
+      <li>Einstieg jederzeit</li>
+      <li>45 Minuten</li>
+    </ul>
+    <div class="hero-actions">
+      <a class="btn-primary" href="#termine">Termine ansehen
+        <svg viewBox="0 0 24 24"><path d="M12 5v14"/><polyline points="19 12 12 19 5 12"/></svg>
+      </a>
+      <a class="btn-ghost" href="../kontakt/">Frage stellen</a>
+    </div>
+  </div>
+</div>
+
+<!-- EINSTIEG -->
+<section class="einstieg">
+  <div class="einstieg-grid">
+    <img class="einstieg-foto" src="../assets/offer-welpenkurs.webp" width="1080" height="1080" alt="Welpe sitzt auf seiner Decke und bekommt ein Leckerli aus der Hand" loading="lazy">
+    <div>
+      <span class="section-label">Die Welpengruppe</span>
+      <h2 class="section-title">Der Grundstein für ein schönes gemeinsames Leben</h2>
+      <div class="einstieg-cols">
+        <p>Die ersten Wochen mit Welpe sind aufregend – für euch beide. Plötzlich gibt es tausend kleine Fragen, und jede Quelle sagt etwas anderes. In der Welpengruppe bekommst du Antworten, die zu deinem Hund und zu eurem Alltag passen.</p>
+        <p>Wir trainieren in kleinen Gruppen und an wechselnden Orten, damit dein Welpe die Welt Schritt für Schritt kennenlernt: ruhig, ohne Überforderung und mit viel Zeit zum Beobachten. Statt Kommandos zu pauken, geht es um Orientierung, Ruhe und Vertrauen.</p>
+        <p>Und du lernst, deinen Welpen zu lesen und ihn liebevoll und klar durch seine ersten Monate zu begleiten. Die Welpenzeit vergeht schnell. Was ihr in diesen Wochen aufbaut, bleibt.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EINE STUNDE -->
+<section class="stunde">
+  <div class="stunde-head">
+    <span class="section-label">Ein Blick in die Stunde</span>
+    <h2 class="section-title">Was machen wir da eigentlich?</h2>
+    <p class="section-sub">Jede Welpenstunde ist ein bisschen anders. Diese vier Dinge gehören immer dazu.</p>
+  </div>
+  <ol class="stunde-grid">
+    <li class="stunde-card">
+      <span class="stunde-num" aria-hidden="true">01</span>
+      <h3>Erst mal eure Fragen</h3>
+      <p>Stubenreinheit, Ruhe finden, die kleinen Baustellen im Alltag: Wir starten mit dem, was euch gerade beschäftigt. Das hat hier Platz.</p>
+    </li>
+    <li class="stunde-card">
+      <span class="stunde-num" aria-hidden="true">02</span>
+      <h3>Andere Hunde – und trotzdem Ruhe</h3>
+      <p>Während wir reden, lernen die Welpen ganz nebenbei, dass andere Hunde nicht automatisch Action bedeuten. Auch Nichtstun will gelernt sein.</p>
+    </li>
+    <li class="stunde-card">
+      <span class="stunde-num" aria-hidden="true">03</span>
+      <h3>Jede Woche etwas Neues</h3>
+      <p>Grenzen kennenlernen, gemeinsam die Umwelt entdecken, Körpergefühl entwickeln – an wechselnden Orten und in einem Tempo, das deinen Welpen nicht überfordert.</p>
+    </li>
+    <li class="stunde-card">
+      <span class="stunde-num" aria-hidden="true">04</span>
+      <h3>Du lernst mit</h3>
+      <p>Nicht nur dein Welpe lernt. Du lernst, ihn besser zu verstehen, ihn im Alltag zu begleiten und gemeinsam mit ihm zu wachsen.</p>
+    </li>
+  </ol>
+</section>
+
+<!-- STIMME -->
+<section class="stimme">
+  <span class="section-label">Aus der Welpengruppe</span>
+  <blockquote>Julia war unsere Rettung in einer sehr stressigen Welpenzeit. Schon nach dem ersten Termin war so viel Ruhe da und wir haben uns sofort gut aufgehoben gefühlt. Heute ist unsere Hündin kaum wiederzuerkennen – absolut empfehlenswert!</blockquote>
+</section>
+
+<!-- TERMINE UND BUCHUNG -->
+<section class="einsteigen" id="termine">
+  <div class="einsteigen-head">
+    <span class="section-label">Termine und Buchung</span>
+    <h2 class="section-title">Komm einfach dazu.</h2>
+    <p class="section-sub">Die Welpengruppe ist offen: Du steigst ein, wann es für euch passt – ganz ohne festen Kursbeginn.</p>
+  </div>
+  <div class="einsteigen-grid">
+    <div>
+      <!-- TERMINE:welpenkurs -->
+      <ul class="gruppe-termine welpen-termine">
+        <li data-bis="2026-12-30"><a class="termin" href="https://adventuredogs.123hundeschule.de/gruppen/53-welpengruppe">
+          <time class="termin-tag" datetime="2026-12-30"><span>Mi.</span> <b>30</b> <span>Dez.</span></time>
+          <span class="termin-was"><strong>16:00–16:45&nbsp;Uhr</strong><span>Welpengruppe</span></span>
+          <span class="termin-stand">Buchen</span>
+        </a></li>
+        <li data-bis="2027-01-09"><a class="termin" href="https://adventuredogs.123hundeschule.de/gruppen/53-welpengruppe">
+          <time class="termin-tag" datetime="2027-01-09"><span>Sa.</span> <b>9</b> <span>Jan.</span></time>
+          <span class="termin-was"><strong>14:00–15:00&nbsp;Uhr</strong><span>Welpengruppe</span></span>
+          <span class="termin-stand">Buchen</span>
+        </a></li>
+      </ul>
+      <!-- /TERMINE:welpenkurs -->
+      <p class="einsteigen-bescheid">Kein Termin passt? <a href="https://wa.me/491632652070?text=Hallo%20Julia%2C%20ich%20interessiere%20mich%20f%C3%BCr%20die%20Welpengruppe.%20Sag%20mir%20gern%20Bescheid%2C%20wenn%20neue%20Termine%20stehen." target="_blank" rel="noopener">Sag mir Bescheid</a>, dann melde ich mich, sobald neue Termine stehen.</p>
+    </div>
+    <div class="hinweise">
+      <h3 class="hinweise-titel">Gut zu wissen</h3>
+      <ul>
+        <li>Du buchst jeden Termin einzeln oder nimmst eine 5er- oder 10er-Karte. Die Karten gelten auch für Sozialkontakt, Social Walk und weitere Gruppen.</li>
+        <li>Treffpunkt sind wechselnde Orte in und um Krumbach. Wo genau, steht in deiner Terminerinnerung am Tag vorher.</li>
+        <li>Absagen kannst du bis 24 Stunden vor dem Termin, dann wird er dir gutgeschrieben.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section">
+  <span class="section-label">Häufige Fragen</span>
+  <h2 class="section-title">Gut zu wissen vor dem ersten Termin</h2>
+
+  <div class="faq-list">
+    <div class="faq-item">
+      <button class="faq-question" aria-expanded="false">
+        Ab welchem Alter kann mein Welpe mitmachen?
+        <svg viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      </button>
+      <div class="faq-answer"><p>Ab 8 Wochen – sobald er bei euch eingezogen ist und in den ersten Tagen zu Hause ankommen durfte. Die Gruppe passt, bis dein Welpe etwa 16 Wochen alt ist. Danach geht es im Basiskurs weiter.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" aria-expanded="false">
+        Muss ich einen ganzen Kurs buchen?
+        <svg viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      </button>
+      <div class="faq-answer"><p>Nein. Die Welpengruppe ist eine offene Gruppe mit fortlaufenden Terminen. Du buchst jede Stunde einzeln oder nimmst eine 5er- oder 10er-Karte – und kommst dazu, wann es für euch passt.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" aria-expanded="false">
+        Muss mein Welpe schon geimpft sein?
+        <svg viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      </button>
+      <div class="faq-answer"><p>Dein Welpe sollte gesund und seinem Alter entsprechend geimpft sein. Im Zweifel frag kurz deine Tierarztpraxis.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" aria-expanded="false">
+        Was soll ich mitbringen?
+        <svg viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      </button>
+      <div class="faq-answer"><p>Eine Decke für deinen Welpen, kleine weiche Leckerlis, Geschirr und Leine.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" aria-expanded="false">
+        Wann dürfen die Welpen miteinander spielen?
+        <svg viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      </button>
+      <div class="faq-answer"><p>Sozialkontakt ist wichtig! Deshalb gibt es dafür bei mir eine eigene, begleitete <a href="../angebot/#begegnung">Sozialkontaktstunde</a> – die buchst du mit derselben 5er- oder 10er-Karte.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" aria-expanded="false">
+        Mein Welpe ist eher schüchtern – passt die Gruppe trotzdem?
+        <svg viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      </button>
+      <div class="faq-answer"><p>Gerade dann. Niemand muss sofort mitmachen – dein Welpe darf erst einmal zuschauen und in seinem Tempo dazukommen. Ruhe gehört bei mir ausdrücklich zum Programm.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" aria-expanded="false">
+        Darf die Familie mitkommen?
+        <svg viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      </button>
+      <div class="faq-answer"><p>Sehr gern. Es hilft, wenn alle zu Hause dasselbe üben.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" aria-expanded="false">
+        Wie geht es nach der Welpengruppe weiter?
+        <svg viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      </button>
+      <div class="faq-answer"><p>Im <a href="../angebot/#erziehung">Basiskurs</a>: entspannt an der Leine laufen, sich auch bei Ablenkung an dir orientieren und zuverlässig zurückkommen. Für alles, was euch speziell beschäftigt, gibt es Einzeltraining.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- WEITERLESEN -->
+<section class="mehr">
+  <div class="mehr-head">
+    <div>
+      <span class="section-label">Weiterlesen</span>
+      <h2 class="section-title">Passt dazu</h2>
+    </div>
+    <a class="more-link" href="../angebot/">Alle Angebote
+      <svg viewBox="0 0 24 24"><path d="M5 12h14"/><polyline points="12 5 19 12 12 19"/></svg>
+    </a>
+  </div>
+  <div class="more-grid">
+    <a class="more-card" href="../alltagstipps/welpenzeit/">
+      <div class="more-card-img">
+        <img src="../assets/thumb-welpenzeit.webp" width="800" height="800" alt="Welpe sitzt auf seiner Decke und bekommt ein Leckerli aus der Hand" loading="lazy">
+      </div>
+      <div class="more-card-body">
+        <p class="more-card-eyebrow">Alltagstipps</p>
+        <h3 class="more-card-title">Welpenzeit gestalten</h3>
+        <p class="more-card-teaser">Schlaf, Stubenreinheit, Bindung: was dein Welpe in den ersten Wochen wirklich braucht.</p>
+      </div>
+    </a>
+    <a class="more-card" href="../angebot/#begegnung">
+      <div class="more-card-img">
+        <img src="../assets/service-sozialkontakt.webp" width="960" height="960" alt="Frau mit zwei Hunden an langer Leine auf einer Sommerwiese, der schwarz-weiße Hund rennt fröhlich vorbei" loading="lazy">
+      </div>
+      <div class="more-card-body">
+        <p class="more-card-eyebrow">Sozialkontakt</p>
+        <h3 class="more-card-title">Spielen mit Begleitung</h3>
+        <p class="more-card-teaser">Kontakt zu Artgenossen in kleinen, sorgfältig zusammengestellten Gruppen.</p>
+      </div>
+    </a>
+    <a class="more-card" href="../angebot/#erziehung">
+      <div class="more-card-img">
+        <img src="../assets/offer-basis.webp" width="1080" height="1080" alt="Hund im Basiskurs schaut an lockerer Leine aufmerksam zu seinem Menschen hoch" loading="lazy">
+      </div>
+      <div class="more-card-body">
+        <p class="more-card-eyebrow">Danach</p>
+        <h3 class="more-card-title">Basiskurs</h3>
+        <p class="more-card-teaser">Entspannt an der Leine, Orientierung bei Ablenkung und ein Rückruf, der klappt.</p>
+      </div>
+    </a>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="seitenfuss">
+  <div class="seitenfuss-marke">
+    <span class="seitenfuss-logo"><img src="../assets/logo-144.webp" width="144" height="144" alt="" loading="lazy"></span>
+    <div>
+      <p class="seitenfuss-name">Adventure Dogs</p>
+      <p>Hundeschule Julia Doubrawa<br>Krumbach &amp; Umgebung</p>
+    </div>
+  </div>
+  <div>
+    <p class="seitenfuss-titel" id="fuss-kontakt">Meld dich</p>
+    <ul aria-labelledby="fuss-kontakt">
+      <li><a href="tel:+491632652070">0163 2652070</a></li>
+      <li><a href="https://wa.me/491632652070" target="_blank" rel="noopener">WhatsApp</a></li>
+      <li><a href="mailto:julia@adventuredogs.training">E-Mail</a></li>
+      <li><a href="https://www.instagram.com/adventuredogs.training" target="_blank" rel="noopener">Instagram</a></li>
+      <li><a href="https://whatsapp.com/channel/0029Vb6dtpM0LKZ9QcRCBj0V" target="_blank" rel="noopener">WhatsApp-Kanal</a></li>
+    </ul>
+  </div>
+  <div>
+    <p class="seitenfuss-titel" id="fuss-seiten">Seiten</p>
+    <ul aria-labelledby="fuss-seiten">
+      <li><a href="../angebot/">Angebot</a></li>
+      <li><a href="../ueber-mich/">Über mich</a></li>
+      <li><a href="../alltagstipps/">Alltagstipps</a></li>
+      <li><a href="../kontakt/">Kontakt &amp; Anfahrt</a></li>
+      <li><a href="../angebot/#termine">Termine buchen</a></li>
+      <li><a href="../angebot/#gutschein">Gutscheine</a></li>
+    </ul>
+  </div>
+  <div>
+    <p class="seitenfuss-titel" id="fuss-recht">Rechtliches</p>
+    <ul aria-labelledby="fuss-recht">
+      <li><a href="../impressum/">Impressum</a></li>
+      <li><a href="../impressum/#datenschutz">Datenschutz</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  }, { passive: true });
+
+  // Hamburger
+  const hamburger = document.getElementById('navHamburger');
+  const mobileNav = document.getElementById('navMobile');
+  if (hamburger && mobileNav) {
+    const setMenu = open => {
+      mobileNav.classList.toggle('open', open);
+      hamburger.classList.toggle('open', open);
+      hamburger.setAttribute('aria-expanded', String(open));
+      hamburger.setAttribute('aria-label', open ? 'Menü schließen' : 'Menü öffnen');
+    };
+    hamburger.addEventListener('click', () => setMenu(!mobileNav.classList.contains('open')));
+    mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && mobileNav.classList.contains('open')) { setMenu(false); hamburger.focus(); }
+    });
+  }
+
+  // FAQ: wie auf /kontakt/, immer nur eine Antwort offen
+  document.querySelectorAll('.faq-question').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.faq-item');
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      document.querySelectorAll('.faq-question').forEach(b => b.setAttribute('aria-expanded', 'false'));
+      if (!isOpen) { item.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); }
+    });
+  });
+</script>
+
+<script src="../assets/gemeinsam.js" defer></script>
+</body>
+</html>
