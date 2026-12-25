@@ -321,6 +321,20 @@
   /* Kein Deckel (CLAUDE.md): Kopf und Raster beginnen bei 7 % wie die Fusszeile.
      Breite Schirme bekommen eine vierte Spalte statt groesserer Karten. */
   @media (min-width: 1700px) { .card-grid { grid-template-columns: repeat(4, 1fr); } }
+
+  /* Der neueste Tipp steht als breite Karte ueber dem Raster. Die zwoelf darunter fuellen
+     bei zwei, drei und vier Spalten ihre Reihen, eine dreizehnte stuende unten allein. */
+  .card-neu { grid-column: 1 / -1; }
+  .card-neu .card-num { width: auto; padding: 0 14px; border-radius: 20px; font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 600; font-style: normal; }
+  @media (min-width: 621px) {
+    .card-neu { flex-direction: row; }
+    .card-neu .card-img-wrap { flex: 0 0 54%; aspect-ratio: auto; min-height: clamp(270px, 27vw, 640px); }
+    .card-neu .card-img { position: absolute; inset: 0; object-position: 50% 45%; }
+    .card-neu .card-body { justify-content: center; padding: 28px clamp(26px, 4vw, 72px); }
+    .card-neu .card-title { font-size: clamp(24px, 2.8vw, 42px); text-wrap: balance; }
+    .card-neu .card-teaser { flex-grow: 0; max-width: 480px; font-size: clamp(14.5px, 1.25vw, 18px); }
+  }
+  @media (min-width: 1700px) { .card-neu .card-img { object-position: 50% 30%; } }
 </style>
 <link href="../assets/gemeinsam.css" rel="stylesheet">
 </head>
@@ -375,10 +389,28 @@
       <span class="section-label">Themen-Übersicht</span>
       <h2>Welches Thema beschäftigt <em>euch</em> gerade?</h2>
     </div>
-    <div class="count">12 Themen</div>
+    <div class="count">13 Themen</div>
   </div>
 
   <div class="card-grid">
+
+    <!-- 13 Hundeaugen, der neueste Tipp, deshalb als breite Karte. Kommt der naechste, steht der hier oben,
+         und diese Karte rueckt ohne card-neu und mit der Nummer 13 ans Ende des Rasters.
+         Das Schild "Neu" nimmt gemeinsam.js nach dem Datum heraus. -->
+    <a class="card card-neu" href="hundeaugen/">
+      <div class="card-img-wrap">
+        <span class="card-num" data-bis="2027-03-31">Neu</span>
+        <img class="card-img" src="../assets/thumb-hundeaugen.webp" width="1200" height="900" alt="Julia läuft in einer roten Jacke mit Einstein durch den Wald. In der rechten Bildhälfte, mit Hundeaugen gesehen, ist die Jacke olivgrün wie die Bäume" loading="lazy">
+      </div>
+      <div class="card-body">
+        <p class="card-eyebrow">Wie sehen Hunde?</p>
+        <h3 class="card-title">Schau mal mit Hundeaugen</h3>
+        <p class="card-teaser">Rot sieht aus wie Gras, Blau bleibt Blau. Zieh die Linie über das Foto und sieh euren Spaziergang so, wie dein Hund ihn sieht.</p>
+        <span class="card-cta">Zum Artikel
+          <svg viewBox="0 0 24 24"><path d="M5 12h14"/><polyline points="12 5 19 12 12 19"/></svg>
+        </span>
+      </div>
+    </a>
 
     <!-- 01 Welpenzeit -->
     <a class="card" href="welpenzeit/">

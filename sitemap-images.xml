@@ -139,6 +139,9 @@
       <image:loc>https://adventuredogs.training/assets/thumb-ernaehrung.webp</image:loc>
     </image:image>
     <image:image>
+      <image:loc>https://adventuredogs.training/assets/thumb-hundeaugen.webp</image:loc>
+    </image:image>
+    <image:image>
       <image:loc>https://adventuredogs.training/assets/thumb-hundebegegnungen.webp</image:loc>
     </image:image>
     <image:image>
@@ -347,6 +350,30 @@
     </image:image>
     <image:image>
       <image:loc>https://adventuredogs.training/assets/thumb-hund-entlaufen.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://adventuredogs.training/assets/thumb-leinenfuehrigkeit.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://adventuredogs.training/assets/thumb-rueckruf.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://adventuredogs.training/alltagstipps/hundeaugen/</loc>
+    <image:image>
+      <image:loc>https://adventuredogs.training/assets/ballwiese.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://adventuredogs.training/assets/ballwiese-hund.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://adventuredogs.training/assets/hero-hundeaugen.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://adventuredogs.training/assets/hero-hundeaugen-hund.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://adventuredogs.training/assets/thumb-jagen.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://adventuredogs.training/assets/thumb-leinenfuehrigkeit.webp</image:loc>

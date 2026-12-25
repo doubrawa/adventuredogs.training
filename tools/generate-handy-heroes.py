@@ -56,6 +56,11 @@ AUSSCHNITTE = {
     'rueckruf':            (0.02, 0.00, 0.97),
     'hundebegegnungen':    (0.34, 0.14, 0.62),
     'jagen':               (0.27, 0.03, 0.73, 66),
+    # Zwei deckungsgleiche Fassungen, Mensch und Hund (generate-hundeblick.py):
+    # gleicher Ausschnitt, sonst passt die Grenze auf der Seite nicht mehr.
+    # Birkenlaub: staerker komprimiert, bei q74 waeren es ueber 250 KB.
+    'hundeaugen':          (0.30, 0.08, 0.70, 42, 960),
+    'hundeaugen-hund':     (0.30, 0.08, 0.70, 70, 960),
 }
 
 # Quelle, wenn es nicht das Kopfbild selbst ist: Das breite Bild zeigt nur Einstein

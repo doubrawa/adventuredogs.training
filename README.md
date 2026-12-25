@@ -42,7 +42,7 @@ Vergleichen und keine Skripte, die einen Export ins Repo überführen.
 ├── index.html               Landing Page
 ├── angebot/index.html       Angebot (Filter über #erziehung, #problem …) und alle Termine
 ├── ueber-mich/index.html    Julias Geschichte + Fortbildungen
-├── alltagstipps/index.html  Hub, dazu 8 Artikel in Unterordnern
+├── alltagstipps/index.html  Hub, dazu 13 Artikel in Unterordnern
 ├── kontakt/index.html       Kontakt + FAQ + Formspree-Formular
 ├── impressum/index.html     Impressum + Datenschutzerklärung
 ├── gebucht/index.html       Danke-Seite nach dem Formular (noindex, nicht in der Sitemap)
@@ -219,6 +219,13 @@ statt dahinter, und dafür braucht es einen eigenen Ausschnitt: Im breiten Bild 
 Der Ausschnitt je Bild steht oben im Skript. Neues Kopfbild? Dort eintragen, laufen
 lassen, und in der Seite die Zeilen von einer Nachbarseite übernehmen (`preload` für
 beide Fassungen, `.hero-bg` in der Media Query).
+
+### `generate-hundeblick.py`
+Rechnet Fotos in die Sicht eines Hundes um (`<name>-hund.webp`), für den Alltagstipp
+„Schau mal mit Hundeaugen“: Farben wie bei Rot-Grün-Blindheit, ein Drittel der
+menschlichen Schärfe. Dazu das geteilte Vorschaubild und das geteilte `og:image`.
+Neues Kopfbild? Als `hero-hundeaugen.webp` ablegen, Bildwinkel im Skript eintragen,
+laufen lassen, danach `generate-handy-heroes.py`.
 
 ### `termine-holen.py`
 Liest die Termine aus dem Buchungsportal (123hundeschule) und schreibt sie als
