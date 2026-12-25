@@ -24,14 +24,10 @@
 # meldet beides: eine Seite ohne Eintrag und ohne noindex, und einen Eintrag
 # fuer eine Seite mit noindex.
 #
-# Voruebergehend gesperrt (seit 24.12.2026, bis die Texte abgenommen sind): die
-# auskommentierten Zeilen in der Liste. Zum Freigeben das robots-Meta in der
-# Seite und hier das "# " am Zeilenanfang entfernen.
-#
 # url	datei	changefreq	prioritaet	lastmod	bilder
 /	index.html	monthly	1.0	git	ja
 /angebot/	angebot/index.html	monthly	0.9	git	ja
-# /welpenkurs/	welpenkurs/index.html	monthly	0.9	git	ja
+/welpenkurs/	welpenkurs/index.html	monthly	0.9	git	ja
 /ueber-mich/	ueber-mich/index.html	monthly	0.8	git	ja
 /alltagstipps/	alltagstipps/index.html	monthly	0.8	git	ja
 /alltagstipps/welpenzeit/	alltagstipps/welpenzeit/index.html	monthly	0.7	schema	ja
@@ -42,10 +38,10 @@
 /alltagstipps/tierphysiotherapie/	alltagstipps/tierphysiotherapie/index.html	monthly	0.7	schema	ja
 /alltagstipps/ernaehrung/	alltagstipps/ernaehrung/index.html	monthly	0.7	schema	ja
 /alltagstipps/hund-entlaufen/	alltagstipps/hund-entlaufen/index.html	monthly	0.7	schema	ja
-# /alltagstipps/leinenfuehrigkeit/	alltagstipps/leinenfuehrigkeit/index.html	monthly	0.7	schema	ja
-# /alltagstipps/rueckruf/	alltagstipps/rueckruf/index.html	monthly	0.7	schema	ja
-# /alltagstipps/hundebegegnungen/	alltagstipps/hundebegegnungen/index.html	monthly	0.7	schema	ja
-# /alltagstipps/jagen/	alltagstipps/jagen/index.html	monthly	0.7	schema	ja
+/alltagstipps/leinenfuehrigkeit/	alltagstipps/leinenfuehrigkeit/index.html	monthly	0.7	schema	ja
+/alltagstipps/rueckruf/	alltagstipps/rueckruf/index.html	monthly	0.7	schema	ja
+/alltagstipps/hundebegegnungen/	alltagstipps/hundebegegnungen/index.html	monthly	0.7	schema	ja
+/alltagstipps/jagen/	alltagstipps/jagen/index.html	monthly	0.7	schema	ja
 /kurse/	kurse/index.html	monthly	0.8	git	ja
 /kontakt/	kontakt/index.html	monthly	0.7	git	ja
 /impressum/	impressum/index.html	yearly	0.3	git	nein

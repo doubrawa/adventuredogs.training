@@ -333,7 +333,7 @@ def kartenfuss(a, t, davor_voll, versteckt):
         knopf = 'Kurs buchen' if kurs else 'Termin buchen'
     else:
         kopf = 'Ausgebucht'
-        knopf = 'Zur Warteliste' if t.zustand == 'warteliste' else 'Ansehen'
+        knopf = WEITER[t.zustand]
     zusatz = e(a.titel) if a.art == 'veranstaltungen' else dauer(t) if kurs else ''
     return fuss(' data-bis="%s"' % t.beginn, versteckt,
                 '<span>%s</span><strong>%s</strong>%s' % (kopf, wann(t), '<span>%s</span>' % zusatz if zusatz else ''),
@@ -356,9 +356,21 @@ def karte(daten, name):
     return '<div data-naechster>\n          ' + '\n          '.join(stuecke) + '\n        </div>'
 
 
-STAND = {'frei': '<span class="termin-stand">Buchen</span>',
-         'warteliste': '<span class="termin-stand voll">Warteliste</span>',
-         'voll': '<span class="termin-stand voll">Ausgebucht</span>'}
+# Was im Portal am Ende auf dem Knopf steht, haengt am Schalter "Warteliste
+# aktivieren" des Termins: Mit Warteliste setzt man sich darauf, ohne schickt man
+# eine Anfrage. Eine Sackgasse ist keiner der drei Zustaende.
+WEITER = {'frei': 'Buchen', 'warteliste': 'Zur Warteliste', 'voll': 'Anfragen'}
+
+
+def stand(t):
+    """Rechts in der Zeile: was mit diesem Termin noch geht."""
+    etikett = '' if t.zustand == 'frei' else '<span class="termin-ausgebucht">Ausgebucht</span> '
+    return '<span class="termin-stand">%s%s</span>' % (etikett, WEITER[t.zustand])
+
+
+def stand_kurz(t):
+    """Dasselbe fuer die schmalen Zeilen der Gruppentermine."""
+    return '<span class="termin-stand">%s</span>' % {'warteliste': 'Warteliste', 'voll': 'Ausgebucht, anfragen'}.get(t.zustand, 'Buchen')
 
 
 def blatt(t):
@@ -369,12 +381,11 @@ def blatt(t):
 def eintrag(a, t):
     nebenbei = [dauer(t)] + ([e(a.ort)] if a.ort else [])
     unter = '' if a.reise or not a.unterzeile else '<span>%s</span>' % e(a.unterzeile)
-    return ('            <li data-bis="%s"><a class="termin%s" href="%s">\n'
+    return ('            <li data-bis="%s"><a class="termin" href="%s">\n'
             '              %s\n'
             '              <span class="termin-was"><strong>%s</strong><span>%s</span>%s</span>\n'
             '              %s\n'
-            '            </a></li>') % (t.beginn, '' if t.zustand == 'frei' else ' ist-voll', e(a.link), blatt(t),
-                                        e(a.titel), ' · '.join(nebenbei), unter, STAND[t.zustand])
+            '            </a></li>') % (t.beginn, e(a.link), blatt(t), e(a.titel), ' · '.join(nebenbei), unter, stand(t))
 
 
 def gruppe(a):
@@ -384,9 +395,8 @@ def gruppe(a):
                 e(a.link), e(a.titel), '<span>%s</span>' % e(a.unterzeile) if a.unterzeile else '')
     if not a.termine:
         return kopf + '              <p class="termine-leer">Neue Termine folgen.</p>\n            </li>'
-    reihe = '\n'.join('                <li data-bis="%s"%s><time datetime="%s">%s</time> <span>%s&nbsp;Uhr</span>%s</li>'
-                      % (t.beginn, '' if t.zustand == 'frei' else ' class="ist-voll"', t.beginn, datum(t.beginn), t.zeit.split('–')[0],
-                         '' if t.zustand == 'frei' else ' <em>Warteliste</em>' if t.zustand == 'warteliste' else ' <em>ausgebucht</em>')
+    reihe = '\n'.join('                <li data-bis="%s"><a href="%s"><time datetime="%s">%s</time> <span>%s&nbsp;Uhr</span> %s</a></li>'
+                      % (t.beginn, e(a.link), t.beginn, datum(t.beginn), t.zeit.split('–')[0], stand_kurz(t))
                       for t in a.termine)
     return kopf + '              <ul class="gruppe-termine">\n' + reihe + '\n              </ul>\n            </li>'
 
@@ -439,7 +449,7 @@ def gruppentermine(daten, name):
               '          %s\n'
               '          <span class="termin-was"><strong>%s</strong><span>%s</span></span>\n'
               '          %s\n'
-              '        </a></li>' % (t.beginn, e(a.link), blatt(t), dauer(t), e(a.titel), STAND[t.zustand])
+              '        </a></li>' % (t.beginn, e(a.link), blatt(t), dauer(t), e(a.titel), stand(t))
               for a in daten['gruppen'] if re.search(KARTEN[name][1], a.titel, re.I) for t in a.termine[:5]]
     if not reihen:
         return '<p class="termine-leer">Gerade ist nichts geplant. Neue Termine folgen.</p>'

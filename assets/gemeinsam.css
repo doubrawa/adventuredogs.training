@@ -87,7 +87,9 @@
 .termin-was strong { display: block; font-size: 16px; font-weight: 600; line-height: 1.3; color: var(--blue); overflow-wrap: break-word; }
 .termin-was span { display: block; font-size: 13.5px; line-height: 1.5; color: var(--text-lt); }
 .termin-stand { justify-self: start; align-self: start; font-size: 13.5px; font-weight: 600; color: var(--accent-dk); }
-.termin-stand.voll { padding: 2px 10px; border-radius: 20px; background: var(--cream2); color: var(--text-lt); font-size: 12.5px; }
+/* Ausgebucht heisst nicht Schluss: Im Portal geht es weiter zur Warteliste oder zur Anfrage.
+   Deshalb sieht die Zeile aus wie jede andere, nur das Etikett steht dabei. */
+.termin-ausgebucht { display: inline-block; margin-right: 8px; padding: 1px 9px; border-radius: 20px; background: var(--cream2); color: var(--text-lt); font-size: 12px; }
 
 /* ── FUSSZEILE ── */
 .seitenfuss {

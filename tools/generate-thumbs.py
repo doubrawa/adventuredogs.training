@@ -5,8 +5,7 @@
 Die Kartenraster auf der Hub-Seite und die "Weiterlesen"-Karten der
 Detailseiten rendern bei rund 400 px Breite. Den vollen Hero dafuer zu laden
 waere Verschwendung, also entsteht hier je Thema ein 800 px breites Bild
-(= 2x fuer scharfe Displays). Dazu kommen weitere Kartenfassungen im selben
-Mass (FASSUNGEN), etwa das Foto der Onlinekurs-Karte auf /angebot/.
+(= 2x fuer scharfe Displays).
 
 Loest generate-thumbs.ps1 ab. Grund: System.Drawing, das die PowerShell-
 Fassung benutzte, kann kein WebP schreiben - und seit dem 08.09.2026 sind
@@ -43,13 +42,9 @@ FORCE = '--force' in sys.argv
 # Striche, ohne Ringing auf dem Schwarz. Dasselbe Motiv, dieselbe Zahl: der
 # Hero daneben steht aus genau diesem Grund seit dem 09.09.2026 auf q72.
 #
-# hero-alltagstipps-800: das Foto der zweiten Onlinekurs-Karte auf /angebot/.
-# Bei q80 lag die Seite damit 3 KB ueber der Gewichts-Warnschwelle von
-# check-site.py (21.11.2026); die Karte zeigt es hoechstens 380 px breit.
-#
 # thumb-jagen: Gras und Geroell bis in den Hintergrund. q80 ergab 134 KB, doppelt
 # so viel wie die uebrigen Vorschaubilder.
-QUALITAET_AUSNAHME = {'thumb-silvester.webp': 72, 'hero-alltagstipps-800.webp': 72, 'thumb-jagen.webp': 58}
+QUALITAET_AUSNAHME = {'thumb-silvester.webp': 72, 'thumb-jagen.webp': 58}
 
 # Thema -> Quellbild, aus dem das Vorschaubild abgeleitet wird.
 #
@@ -78,15 +73,6 @@ THUMBS = [
     ('rueckruf',           'hero-rueckruf.webp'),
     ('hundebegegnungen',   'hero-hundebegegnungen.webp'),
     ('jagen',              'hero-jagen.webp'),
-]
-
-# Weitere 800-px-Fassungen fuer Karten ausserhalb der Alltagstipps:
-# Zieldatei -> Quellbild. Die Karten der Onlinekurse auf /angebot/ zeigen das
-# Foto hoechstens 380 px breit; mit dem vollen Bild (267 KB) lag die Seite ueber
-# der Gewichts-Warnschwelle von check-site.py.
-FASSUNGEN = [
-    ('julia-einstein-kuss-800.webp', 'julia-einstein-kuss.webp'),
-    ('hero-alltagstipps-800.webp', 'hero-alltagstipps.webp'),
 ]
 
 gebaut = uebersprungen = fehlend = 0
@@ -127,7 +113,8 @@ def baue(ziel, quelle, qualitaet):
              quelle, os.path.getsize(src) / 1024))
 
 
-for ziel, quelle in [('thumb-%s.webp' % slug, quelle) for slug, quelle in THUMBS] + FASSUNGEN:
+for slug, quelle in THUMBS:
+    ziel = 'thumb-%s.webp' % slug
     baue(ziel, quelle, QUALITAET_AUSNAHME.get(ziel, QUALITAET))
 
 if gebaut == 0 and fehlend == 0:

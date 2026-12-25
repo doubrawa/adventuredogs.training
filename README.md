@@ -241,6 +241,9 @@ py tools/termine-holen.py            # in die Seiten schreiben
   zeigt die Karte „Sag mir Bescheid“.
 - Reisen („Trail & Train“, „Adventure Days“) erscheinen absichtlich nur in der Liste.
 - Preise kommen nicht auf die Website, die stehen nur im Portal.
+- Ausgebuchte Termine werden nicht ausgegraut, denn im Portal geht es weiter: Ist beim
+  Termin unter „Buchungsoptionen“ der Schalter „Warteliste aktivieren“ an, steht bei uns
+  „Zur Warteliste“, sonst „Anfragen“.
 - Was zwischen zwei Läufen vorbeigeht, blendet `gemeinsam.js` aus.
 
 ### `crop-hero.ps1` / `resize-png.ps1` (PowerShell)
