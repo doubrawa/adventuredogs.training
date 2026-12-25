@@ -52,7 +52,8 @@ Vergleichen und keine Skripte, die einen Export ins Repo überführen.
 ├── assets/
 │   ├── *.webp               alles, was im Browser gerendert wird — volle Auflösung
 │   ├── hero-*.jpg           dieselben Heroes als JPEG, 1200 px — nur für og:image
-│   ├── hero-*-handy.webp    Ausschnitte der Heroes für Handy und Tablet hochkant
+│   ├── *-handy.webp         Ausschnitte der Heroes für Handy und Tablet hochkant, dazu einzelne Fotos
+│   ├── *-640.webp           kleine Fassungen der Angebotskarten für den Rechner
 │   ├── gemeinsam.css        was auf jeder Seite gleich ist: Menü-Umschaltung, Kopfbild am Handy, Terminzeilen, Fußzeile
 │   ├── gemeinsam.js         dazu das Verhalten: Menü, vergangene Termine ausblenden
 │   ├── logo-144.webp        Nav-Logo (46 px bei bis zu 3× Pixeldichte)
@@ -71,8 +72,8 @@ Vergleichen und keine Skripte, die einen Export ins Repo überführen.
 ├── CNAME                    "adventuredogs.training" — von GitHub auto-verwaltet
 ├── .nojekyll                Schaltet den Jekyll-Build aus (wir liefern fertiges HTML)
 ├── robots.txt               Erlaubt Crawling, verweist auf beide Sitemaps
-├── sitemap.xml              14 URLs für Google/Bing
-└── sitemap-images.xml       13 Einträge für die Google-Bildersuche
+├── sitemap.xml              alle Seiten für Google/Bing
+└── sitemap-images.xml       ihre Bilder für die Google-Bildersuche
 ```
 
 **Achtung:** Wegen `.nojekyll` liefert GitHub Pages das Repo ungefiltert aus. Alles,
@@ -101,9 +102,9 @@ Prüft, was sonst niemand prüft, und endet bei Fehlern mit Exit 1:
 |---|---|
 | Seitenliste | deckt sich `pages.tsv` mit den HTML-Dateien auf der Platte? Seiten mit `noindex` fehlen dort mit Absicht – und dürfen auch nicht drinstehen |
 | SEO | hat jede Seite `title`, `description`, `canonical`, `og:title`, `og:image`, `viewport` — und zeigt das canonical auf die eigene URL? |
-| Verweise | lösen alle internen `href`/`src` auf existierende Dateien auf? |
+| Verweise | lösen alle internen `href`/`src`/`srcset` auf existierende Dateien auf? |
 | Sitemaps | wohlgeformtes XML, deckungsgleich mit `pages.tsv`, keine toten Bild-URLs |
-| Bilder | nichts breiter als 2400 px; nichts, das ein Besucher lädt, schwerer als 700 KB; keine Datei in `assets/`, auf die niemand zeigt |
+| Bilder | nichts breiter als 2400 px; nichts, das ein Besucher lädt, schwerer als 700 KB; keine Datei in `assets/`, auf die niemand zeigt; kein ausgetauschtes Kartenbild ohne neue `-640.webp` |
 | Seitengewicht | Summe aus HTML, Schriften und allen referenzierten Bildern je Seite |
 
 ```bash
@@ -209,6 +210,12 @@ auf der Hub-Seite und die „Weiterlesen"-Karten rendern bei rund 400 px — der
 Hero wäre Verschwendung. Baut nur neu, was älter ist als seine Quelle; `--force`
 erzwingt alles.
 
+Dazu die kleinen Fassungen der Angebotskarten, `<name>-640.webp`: Am Rechner sind die
+Karten nur 290 bis 500 px breit, die 1080 px braucht ein Handy mit dreifacher
+Pixeldichte. Im HTML stehen beide im `srcset`, der Browser wählt. **Kartenbild
+ausgetauscht? Dann dieses Skript laufen lassen**, sonst bleibt am Rechner das alte Foto
+stehen; `check-site.py` hält den Commit so lange auf.
+
 Löste am 08.09.2026 `generate-thumbs.ps1` ab: System.Drawing, das die
 PowerShell-Fassung benutzte, kann kein WebP schreiben.
 
@@ -218,7 +225,8 @@ Schneidet aus den Kopfbildern die Fassungen fürs Handy (`hero-<name>-handy.webp
 statt dahinter, und dafür braucht es einen eigenen Ausschnitt: Im breiten Bild wären Julia oder Einstein angeschnitten.
 Der Ausschnitt je Bild steht oben im Skript. Neues Kopfbild? Dort eintragen, laufen
 lassen, und in der Seite die Zeilen von einer Nachbarseite übernehmen (`preload` für
-beide Fassungen, `.hero-bg` in der Media Query).
+beide Fassungen, `.hero-bg` in der Media Query). Auch einzelne andere Fotos bekommen
+hier ihre Handyfassung, sie stehen im Skript unter `OHNE_HERO`.
 
 ### `generate-hundeblick.py`
 Rechnet Fotos in die Sicht eines Hundes um (`<name>-hund.webp`), für den Alltagstipp
@@ -229,13 +237,14 @@ laufen lassen, danach `generate-handy-heroes.py`.
 
 ### `termine-holen.py`
 Liest die Termine aus dem Buchungsportal (123hundeschule) und schreibt sie als
-gewöhnliches HTML in `angebot/index.html` (nächster Termin je Karte, ganze Liste) und
-`index.html` („Als Nächstes“). Geändert wird **nur**, was zwischen
-`<!-- TERMINE:name -->` und `<!-- /TERMINE:name -->` steht. Von Hand Geändertes
-überlebt dort den nächsten Lauf nicht.
+gewöhnliches HTML in `angebot/index.html` (nächster Termin je Karte, ganze Liste),
+`index.html` („Als Nächstes“) und `welpenkurs/index.html` (Termine der Welpengruppe).
+Geändert wird **nur**, was zwischen `<!-- TERMINE:name -->` und `<!-- /TERMINE:name -->`
+steht. Von Hand Geändertes überlebt dort den nächsten Lauf nicht.
 
-Alle drei Tage läuft es von selbst (`.github/workflows/termine.yml`), von Hand geht es
-auf GitHub unter „Actions“ → „Termine aktualisieren“ → „Run workflow“ oder lokal:
+Alle drei Tage läuft es von selbst (`.github/workflows/termine.yml`) und zieht dabei
+auch `sitemap.xml` nach. Von Hand geht es auf GitHub unter „Actions“ → „Termine
+aktualisieren“ → „Run workflow“ oder lokal:
 
 ```bash
 py tools/termine-holen.py --zeigen   # nur ansehen
@@ -243,7 +252,8 @@ py tools/termine-holen.py            # in die Seiten schreiben
 ```
 
 - Sieht das Portal anders aus als erwartet, bricht das Skript ab, **bevor** es etwas
-  schreibt. Der Lauf auf GitHub wird rot, und es kommt eine Mail.
+  schreibt. Der Lauf auf GitHub wird rot, und es kommt eine Mail. Das gilt auch für ein
+  neues Etikett neben „Ausgebucht“ und „Warteliste“: erst in `ZUSTAENDE` eintragen.
 - Welche Karte welche Kurse zeigt, steht oben im Skript unter `KARTEN`. Ohne Termin
   zeigt die Karte „Sag mir Bescheid“.
 - Reisen („Trail & Train“, „Adventure Days“) erscheinen absichtlich nur in der Liste.
@@ -251,7 +261,8 @@ py tools/termine-holen.py            # in die Seiten schreiben
 - Ausgebuchte Termine werden nicht ausgegraut, denn im Portal geht es weiter: Ist beim
   Termin unter „Buchungsoptionen“ der Schalter „Warteliste aktivieren“ an, steht bei uns
   „Zur Warteliste“, sonst „Anfragen“.
-- Was zwischen zwei Läufen vorbeigeht, blendet `gemeinsam.js` aus.
+- Was zwischen zwei Läufen vorbeigeht, blendet `gemeinsam.js` aus: Termine mit Uhrzeit,
+  sobald sie zu Ende sind, Kurse und Reisen nach ihrem ersten Tag.
 
 ### `crop-hero.ps1` / `resize-png.ps1` (PowerShell)
 Einzelbild-Helfer. `crop-hero.ps1` beschneidet ein JPEG auf ein Seitenverhältnis und
@@ -285,7 +296,8 @@ Danach:
 
 1. Dateien im Repo bearbeiten. Neue Seite? Dann in `tools/pages.tsv` eintragen.
 2. Neue oder ausgetauschte Bilder: `powershell -ExecutionPolicy Bypass -File tools/resize-assets.ps1`,
-   nach WebP wandeln, dann `py tools/resize-og-images.py`
+   nach WebP wandeln, dann `py tools/resize-og-images.py`; bei Kopfbildern und
+   Angebotskarten danach `py tools/generate-handy-heroes.py` und `py tools/generate-thumbs.py`
 3. `git status` — schauen, was wirklich mitgeht.
 4. `git add <pfade>` (gezielt; `git add -A` nimmt auch mit, was nur zufällig im Baum liegt)
 5. `git commit` — der Hook erzeugt beide Sitemaps neu (waren sie nicht aktuell,
@@ -353,7 +365,8 @@ Bei Form-ID-Wechsel: im `action`-Attribut beider Seiten ändern.
 ## Was Search Engines erfahren
 
 - `robots.txt` erlaubt alles, verweist auf beide Sitemaps.
-- `sitemap.xml` listet 14 URLs mit Prioritäten, `sitemap-images.xml` 13 Bildeinträge.
+- `sitemap.xml` listet alle Seiten aus `tools/pages.tsv` mit Prioritäten,
+  `sitemap-images.xml` die Bilder dazu.
 - LocalBusiness-JSON-LD auf der Landing → Telefon + E-Mail + Service-Area
   (Krumbach, Landkreis Günzburg, Schwaben/Bayern).
 - Bei Inhalts-Updates: in Google Search Console URL-Inspection → „Indexierung
@@ -368,6 +381,7 @@ Bei Form-ID-Wechsel: im `action`-Attribut beider Seiten ändern.
 | Seite zeigt alte WordPress-Inhalte | Lokaler DNS-Cache. `ipconfig /flushdns` oder Mobilfunk-Test. |
 | HTTPS-Fehler nach Domain-Änderung | Let's-Encrypt-Provisioning kann 5-30 Min dauern; in GitHub Pages Settings „Remove + Re-Add" der Custom Domain triggert frisch. |
 | Bild fehlt oder ist riesig | Liegt es in `assets/`? Ist der Pfad relativ korrekt (Unterseiten brauchen `../assets/…`)? Danach `resize-assets.ps1`. |
+| Konflikt in `sitemap.xml` beim `git pull --rebase` | Der Terminlauf war schneller. `bash tools/generate-sitemap.sh`, `git add sitemap.xml`, `git rebase --continue`. |
 | Sitemap-Datum stimmt nicht | `bash tools/generate-sitemap.sh` — es leitet `lastmod` aus git ab, bei Artikeln aus `dateModified` der Seite. |
 | Form-Mails kommen nicht an | Erste Formspree-Verifizierungs-Mail evtl. übersehen → Formspree-Dashboard prüfen. |
 | Termine auf der Seite sind veraltet | Unter den Terminen steht der Stand. Auf GitHub unter „Actions“ → „Termine aktualisieren“ nachsehen: Ist der letzte Lauf rot, steht die Ursache im Protokoll. |

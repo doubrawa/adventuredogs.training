@@ -11,9 +11,10 @@ Skript nimmt die Kontrollen, die vorher niemand machte:
   1. Seitenliste  - deckt sich tools/pages.tsv mit dem, was auf der Platte liegt?
   2. SEO          - hat jede Seite title, description, canonical, og:*, viewport?
                     Und stimmen og:image:width/height mit der Datei ueberein?
-  3. Verweise     - loesen alle internen href/src auf eine existierende Datei auf?
+  3. Verweise     - loesen alle internen href/src/srcset auf eine existierende Datei auf?
   4. Sitemaps     - wohlgeformt, und decken sie sich mit pages.tsv?
-  5. Bilder       - keine Ausreisser bei Maessen und Gewicht
+  5. Bilder       - keine Ausreisser bei Maessen und Gewicht, keine veraltete
+                    kleine Fassung neben einem ausgetauschten Bild
   6. Seitengewicht- bleibt jede Seite unter dem Budget?
   7. Kursdaten    - keine Testcodes in einer kurse/*/daten/zugang.json, die committet wird
 
@@ -287,8 +288,10 @@ def pruefe_verweise():
         pfad = os.path.join(WURZEL, rel.replace('/', os.sep))
         ordner = os.path.dirname(pfad)
         text = open(pfad, encoding='utf-8', errors='ignore').read()
-        for treffer in re.finditer(r'(?:href|src)="([^"#][^"]*)"', text):
-            ziel = treffer.group(1)
+        ziele = re.findall(r'(?:href|src)="([^"#][^"]*)"', text)
+        for srcset in re.findall(r'srcset="([^"]+)"', text):
+            ziele += [teil.split()[0] for teil in srcset.split(',')]
+        for ziel in ziele:
             if ziel.startswith(('http', 'mailto:', 'tel:', 'data:', '//', '#')):
                 continue
             sauber = ziel.split('?')[0].split('#')[0]
@@ -365,21 +368,38 @@ def bildverwendung():
     return gerendert, irgendwo
 
 
+def vorgemerkt(muster):
+    """Die mit git add vorgemerkten Dateien zu einem Pfadmuster."""
+    try:
+        return set(subprocess.run(['git', 'diff', '--cached', '--name-only', '--', muster],
+                                  cwd=WURZEL, capture_output=True, text=True).stdout.split())
+    except OSError:
+        return set()
+
+
+def pruefe_kleine_fassungen():
+    """Zu <name>-640.webp gehoert <name>.webp (tools/generate-thumbs.py). Wird nur das
+    grosse Bild ausgetauscht, stuende am Rechner weiter das alte Foto."""
+    dabei = vorgemerkt('assets')
+    for pfad in sorted(glob.glob(os.path.join(WURZEL, 'assets', '*-640.webp'))):
+        klein = os.path.basename(pfad)
+        gross = klein.replace('-640', '')
+        if 'assets/' + gross in dabei and 'assets/' + klein not in dabei:
+            melde_fehler('Bilder', '%s ist neu, %s noch vom alten Bild - '
+                         'generate-thumbs.py laufen lassen und mit vormerken' % (gross, klein))
+
+
 def pruefe_kursdaten():
     """Testcodes duerfen nicht online gehen. bauen.mjs --mit-testcodes markiert
     zugang.json mit "test": true. Vorgemerkt (git add) ist das ein FEHLER,
     nur in der Arbeitskopie eine WARNUNG - dort ist es der lokale Pruefstand.
     Je Kurs eine Datei: kurse/<kurs>/daten/zugang.json."""
     muster = 'kurse/*/daten/zugang.json'
-    try:
-        vorgemerkt = set(subprocess.run(['git', 'diff', '--cached', '--name-only', '--', muster],
-                                        cwd=WURZEL, capture_output=True, text=True).stdout.split())
-    except OSError:
-        vorgemerkt = set()
+    dabei = vorgemerkt(muster)
     vorhanden = {os.path.relpath(p, WURZEL).replace(os.sep, '/')
                  for p in glob.glob(os.path.join(WURZEL, *muster.split('/')))}
-    for rel in sorted(vorhanden | vorgemerkt):
-        if rel in vorgemerkt:
+    for rel in sorted(vorhanden | dabei):
+        if rel in dabei:
             inhalt = subprocess.run(['git', 'show', ':' + rel], cwd=WURZEL, capture_output=True,
                                     text=True, encoding='utf-8').stdout
         else:
@@ -395,7 +415,7 @@ def pruefe_kursdaten():
         if not zugang.get('test'):
             continue
         text = '%s enthaelt Faecher fuer Testcodes - im Kurs-Repo ohne --mit-testcodes neu bauen' % rel
-        if rel in vorgemerkt:
+        if rel in dabei:
             melde_fehler('Kursdaten', text)
         else:
             melde_warnung('Kursdaten', text + ' (lokaler Pruefstand, nicht vorgemerkt)')
@@ -445,9 +465,10 @@ def pruefe_gewicht(pages):
             continue
         text = open(pfad, encoding='utf-8', errors='ignore').read()
         assets = set(re.findall(r'assets/([A-Za-z0-9._%-]+\.(?:jpg|jpeg|png|webp|svg|gif))', text, re.I))
-        # Handy- und grosse Fassung eines Kopfbilds laedt nie derselbe Besucher:
-        # gemeinsam.css schaltet um, die preload-Zeilen ebenso.
-        assets -= {a for a in assets if a.endswith('-handy.webp') and a.replace('-handy', '') in assets}
+        # Von zwei Fassungen eines Bildes laedt ein Besucher nur eine: Beim Kopfbild
+        # schaltet gemeinsam.css um, sonst waehlt der Browser aus dem srcset. Gezaehlt
+        # wird die grosse.
+        assets -= {a for a in assets if re.sub(r'-(handy|640)\.webp$', '.webp', a) in assets - {a}}
         gewicht = os.path.getsize(pfad) + schriften
         for a in assets:
             ap = os.path.join(WURZEL, 'assets', a)
@@ -470,6 +491,7 @@ def main():
     verweise = pruefe_verweise()
     pruefe_sitemaps(pages)
     pruefe_kursdaten()
+    pruefe_kleine_fassungen()
     pruefe_bilder()
     gewichte = pruefe_gewicht(pages)
 

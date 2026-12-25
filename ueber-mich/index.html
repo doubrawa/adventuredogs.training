@@ -288,10 +288,9 @@
     font-weight: 300;
   }
   .vision-img {
-    width: 100%; border-radius: var(--r-lg);
-    height: 380px;
-    background: url('../assets/ueber-mich-vision.webp') center 30% / cover no-repeat;
-    box-shadow: var(--shadow);
+    display: block; width: 100%; height: 380px;
+    object-fit: cover; object-position: center 30%;
+    border-radius: var(--r-lg); box-shadow: var(--shadow);
   }
 
   /* ── FORTBILDUNGEN ── */
@@ -583,7 +582,12 @@
     <span class="section-label">Mein Ziel für euch</span>
     <h2 class="section-title">Stell dir vor…</h2>
     <p>…ihr spaziert entspannt durch die Stadt, dein Hund läuft locker an der Leine und ist aufmerksam bei dir. Du genießt die gemeinsame Zeit, ohne Stress oder Frust – genau das ist mein Ziel für dich und deinen Hund.</p>
-    <div class="vision-img"></div>
+    <!-- sizes wählt hier die Fassung, nicht die Anzeigebreite: Am Handy ist der Kasten
+         hochkant, dafür gibt es einen eigenen Ausschnitt (generate-handy-heroes.py). -->
+    <img class="vision-img" src="../assets/ueber-mich-vision.webp" width="1600" height="978" loading="lazy"
+         srcset="../assets/ueber-mich-vision-handy.webp 860w, ../assets/ueber-mich-vision.webp 1600w"
+         sizes="(max-width: 600px) 40vw, 3200px"
+         alt="Julia und ihr Hund Einstein spazieren einen Bergweg entlang, dahinter Kiefern und Gipfel">
   </div>
 </section>
 

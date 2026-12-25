@@ -1,6 +1,7 @@
 # Holt alle drei Tage die Termine aus dem Buchungsportal und schreibt sie in
 # angebot/, welpenkurs/ und die Startseite. Geaendert wird nur, was dort zwischen
-# den TERMINE-Marken steht; sieht das Portal anders aus als erwartet, bricht
+# den TERMINE-Marken steht, dazu das Datum dieser Seiten in sitemap.xml. Sieht das
+# Portal anders aus als erwartet, bricht
 # tools/termine-holen.py ab, der Lauf wird rot, und GitHub schickt eine Mail.
 #
 # Von Hand starten: auf GitHub unter "Actions" > "Termine aktualisieren" >
@@ -26,9 +27,17 @@ jobs:
       TZ: Europe/Berlin
     steps:
       - uses: actions/checkout@v7
+        with:
+          # Die ganze Historie ohne alte Dateiinhalte: Daraus liest generate-sitemap.sh,
+          # wann sich eine Seite zuletzt geaendert hat.
+          fetch-depth: 0
+          filter: blob:none
 
       - name: Termine holen
         run: python3 tools/termine-holen.py
+
+      - name: Sitemap nachziehen
+        run: bash tools/generate-sitemap.sh
 
       - name: Seite pruefen
         run: python3 tools/check-site.py
@@ -37,8 +46,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          # Nur diese drei Dateien duerfen sich geaendert haben.
-          andere=$(git status --porcelain | grep -v -E '^ M ((angebot|welpenkurs)/)?index\.html$' || true)
+          # Nur diese drei Seiten und die Sitemap duerfen sich geaendert haben.
+          andere=$(git status --porcelain | grep -v -E '^ M (((angebot|welpenkurs)/)?index\.html|sitemap\.xml)$' || true)
           if [ -n "$andere" ]; then echo "Unerwartete Aenderungen:"; echo "$andere"; exit 1; fi
           if git diff --quiet; then echo "Nichts Neues."; exit 0; fi
           git config user.name  'github-actions[bot]'

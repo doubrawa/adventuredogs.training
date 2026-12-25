@@ -1,11 +1,18 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Erzeugt die kleinen Vorschaubilder der Alltagstipps als WebP.
+"""Erzeugt die Vorschaubilder der Alltagstipps und die kleinen Fassungen der
+Angebotskarten als WebP.
 
 Die Kartenraster auf der Hub-Seite und die "Weiterlesen"-Karten der
 Detailseiten rendern bei rund 400 px Breite. Den vollen Hero dafuer zu laden
 waere Verschwendung, also entsteht hier je Thema ein 800 px breites Bild
 (= 2x fuer scharfe Displays).
+
+Die Bilder der Angebotskarten haben 1080 px, weil ein Handy mit dreifacher
+Pixeldichte sie braucht. Am Rechner sind die Karten nur 290 bis 500 px breit,
+dafuer gibt es daneben <name>-640.webp. Im HTML stehen beide im srcset. Wer ein
+Kartenbild austauscht, muss dieses Skript laufen lassen, sonst bleibt am Rechner
+das alte Foto stehen; check-site.py passt darauf auf.
 
 Loest generate-thumbs.ps1 ab. Grund: System.Drawing, das die PowerShell-
 Fassung benutzte, kann kein WebP schreiben - und seit dem 08.09.2026 sind
@@ -31,6 +38,8 @@ WURZEL = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ASSETS = os.path.join(WURZEL, 'assets')
 MAX_BREITE = 800
 QUALITAET = 80
+KARTEN_BREITE = 640
+KARTEN_QUALITAET = 72
 FORCE = '--force' in sys.argv
 
 # Abweichende Qualitaet je Zieldatei, mit Grund.
@@ -75,11 +84,16 @@ THUMBS = [
     ('jagen',              'hero-jagen.webp'),
 ]
 
+# Kartenbilder auf der Startseite, /angebot/ und /welpenkurs/, ohne Endung.
+KARTEN = ['offer-welpenkurs', 'offer-basis', 'offer-jagdkontrolle', 'offer-social-walk',
+          'offer-training-events', 'offer-quality-time', 'offer-trickdog', 'offer-intensivcoaching',
+          'service-sozialkontakt', 'service-einzeltraining', 'service-events']
+
 gebaut = uebersprungen = fehlend = 0
 
 
-def baue(ziel, quelle, qualitaet):
-    """Eine 800-px-Fassung von quelle als ziel; nur, wenn sie fehlt oder aelter ist."""
+def baue(ziel, quelle, qualitaet, max_breite):
+    """Eine schmalere Fassung von quelle als ziel; nur, wenn sie fehlt oder aelter ist."""
     global gebaut, uebersprungen, fehlend
     src = os.path.join(ASSETS, quelle)
     dst = os.path.join(ASSETS, ziel)
@@ -95,9 +109,9 @@ def baue(ziel, quelle, qualitaet):
 
     im = Image.open(src)
     breite, hoehe = im.size
-    if breite > MAX_BREITE:
-        neu_h = round(hoehe * MAX_BREITE / breite)
-        im = im.resize((MAX_BREITE, neu_h), Image.LANCZOS)
+    if breite > max_breite:
+        neu_h = round(hoehe * max_breite / breite)
+        im = im.resize((max_breite, neu_h), Image.LANCZOS)
     else:
         neu_h = hoehe
 
@@ -115,10 +129,12 @@ def baue(ziel, quelle, qualitaet):
 
 for slug, quelle in THUMBS:
     ziel = 'thumb-%s.webp' % slug
-    baue(ziel, quelle, QUALITAET_AUSNAHME.get(ziel, QUALITAET))
+    baue(ziel, quelle, QUALITAET_AUSNAHME.get(ziel, QUALITAET), MAX_BREITE)
+for name in KARTEN:
+    baue('%s-%d.webp' % (name, KARTEN_BREITE), name + '.webp', KARTEN_QUALITAET, KARTEN_BREITE)
 
 if gebaut == 0 and fehlend == 0:
-    print('  alle %d Vorschaubilder aktuell' % uebersprungen)
+    print('  alle %d Bilder aktuell' % uebersprungen)
 else:
     print('  %d gebaut, %d aktuell, %d ohne Quelle' % (gebaut, uebersprungen, fehlend))
 

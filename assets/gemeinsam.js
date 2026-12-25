@@ -8,9 +8,11 @@ document.addEventListener('click', e => {
 });
 
 /* ── ANKER ── Wer mit #termine oder #datenschutz auf eine Seite kommt, steht sofort
-   dort. Das sanfte Rollen der Seiten raste sonst erst über alles hinweg. */
+   dort. Das sanfte Rollen der Seiten raste sonst erst über alles hinweg.
+   Ohne decodeURIComponent: Alle ids sind reines ASCII, und bei einem einzelnen %
+   im Anker bräche es hier ab, bevor unten die alten Termine verschwinden. */
 (function () {
-  const ziel = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  const ziel = document.getElementById(location.hash.slice(1));
   const [aufruf] = performance.getEntriesByType('navigation');
   if (ziel && aufruf?.type === 'navigate') ziel.scrollIntoView({ behavior: 'instant' });
 })();
@@ -18,15 +20,17 @@ document.addEventListener('click', e => {
 /* ── TERMINE ──
    Der Abruf aus dem Buchungsportal läuft nur alle drei Tage. Was dazwischen
    vorbeigeht, nimmt die Seite selbst heraus:
-   - data-bis="JJJJ-MM-TT"  letzter Tag, an dem der Eintrag noch gilt
-   - data-naechster         zeigt nur sein erstes Kind, die anderen rücken nach */
+   - data-bis="JJJJ-MM-TT"        letzter Tag, an dem der Eintrag noch gilt
+   - data-bis="JJJJ-MM-TTThh:mm"  Ende des Termins, danach ist der Eintrag weg
+   - data-naechster               zeigt nur sein erstes Kind, die anderen rücken nach */
 (function () {
-  const jetzt = new Date();
-  const heute = [jetzt.getFullYear(), jetzt.getMonth() + 1, jetzt.getDate()]
-    .map(n => String(n).padStart(2, '0')).join('-');
+  const uhr = new Date();
+  const zwei = n => String(n).padStart(2, '0');
+  const jetzt = `${uhr.getFullYear()}-${zwei(uhr.getMonth() + 1)}-${zwei(uhr.getDate())}T${zwei(uhr.getHours())}:${zwei(uhr.getMinutes())}`;
 
   document.querySelectorAll('[data-bis]').forEach(el => {
-    if (el.dataset.bis < heute) el.remove();
+    const bis = el.dataset.bis;
+    if (bis < jetzt.slice(0, bis.length)) el.remove();   // ohne Uhrzeit zählt nur der Tag
   });
   document.querySelectorAll('[data-naechster]').forEach(reihe => {
     [...reihe.children].forEach((el, i) => { el.hidden = i > 0; });

@@ -32,7 +32,7 @@
     {
       "@type": "ItemList",
       "name": "Trainingsangebot der Hundeschule Adventure Dogs",
-      "numberOfItems": 11,
+      "numberOfItems": 10,
       "itemListOrder": "https://schema.org/ItemListUnordered",
       "itemListElement": [
         {
@@ -600,7 +600,8 @@
 
   /* ── RESPONSIVE ── */
   @media (max-width: 720px) {
-    
+    :root { --rand-handy: 5%; }
+    .page-hero-content { padding-left: 5%; padding-right: 5%; }
     .offer-card.highlight { flex-direction: column; }
     .offer-card.highlight .offer-img {
       width: 100%;
@@ -820,7 +821,7 @@
   <div class="offers-grid">
 
     <div class="offer-card" data-cat="erziehung">
-      <div class="offer-img"><img src="../assets/offer-welpenkurs.webp" width="1080" height="1080" alt="Welpe im Welpenkurs sitzt auf seiner Decke und bekommt ein Leckerli aus der Hand" loading="lazy">
+      <div class="offer-img"><img src="../assets/offer-welpenkurs.webp" srcset="../assets/offer-welpenkurs-640.webp 640w, ../assets/offer-welpenkurs.webp 1080w" sizes="(max-width: 850px) 90vw, (max-width: 1260px) 42vw, 420px" width="1080" height="1080" alt="Welpe im Welpenkurs sitzt auf seiner Decke und bekommt ein Leckerli aus der Hand" loading="lazy">
         <div class="offer-img-overlay"></div>
         <div class="offer-tags">
           <span class="offer-tag">Welpenkurs</span>
@@ -833,11 +834,11 @@
         <p class="offer-mehr"><a href="../welpenkurs/">Mehr zur Welpengruppe</a></p>
         <!-- TERMINE:welpen -->
         <div data-naechster>
-          <div class="offer-footer" data-bis="2026-12-30">
+          <div class="offer-footer" data-bis="2026-12-30T16:45">
             <p class="offer-termin"><span>Nächster Termin</span><strong>Mi., 30.&nbsp;Dezember, 16:00&nbsp;Uhr</strong></p>
             <a href="https://adventuredogs.123hundeschule.de/gruppen/53-welpengruppe" class="btn-book">Termin buchen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
           </div>
-          <div class="offer-footer" data-bis="2027-01-09" hidden>
+          <div class="offer-footer" data-bis="2027-01-09T14:45" hidden>
             <p class="offer-termin"><span>Nächster Termin</span><strong>Sa., 9.&nbsp;Januar, 14:00&nbsp;Uhr</strong></p>
             <a href="https://adventuredogs.123hundeschule.de/gruppen/53-welpengruppe" class="btn-book">Termin buchen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
           </div>
@@ -851,7 +852,7 @@
     </div>
 
     <div class="offer-card" data-cat="erziehung">
-      <div class="offer-img"><img src="../assets/offer-basis.webp" width="1080" height="1080" alt="Hund im Basiskurs schaut an lockerer Leine aufmerksam zu seinem Menschen hoch" loading="lazy">
+      <div class="offer-img"><img src="../assets/offer-basis.webp" srcset="../assets/offer-basis-640.webp 640w, ../assets/offer-basis.webp 1080w" sizes="(max-width: 850px) 90vw, (max-width: 1260px) 42vw, 420px" width="1080" height="1080" alt="Hund im Basiskurs schaut an lockerer Leine aufmerksam zu seinem Menschen hoch" loading="lazy">
         <div class="offer-img-overlay"></div>
         <div class="offer-tags"><span class="offer-tag">Erziehung</span><span class="offer-tag">Junghundekurs</span></div>
       </div>
@@ -881,7 +882,7 @@
     </div>
 
     <div class="offer-card" data-cat="erziehung">
-      <div class="offer-img"><img src="../assets/offer-jagdkontrolle.webp" width="800" height="800" alt="Schwarzer Labrador sitzt im Wald und trägt eine Ente im Maul" loading="lazy">
+      <div class="offer-img"><img src="../assets/offer-jagdkontrolle.webp" srcset="../assets/offer-jagdkontrolle-640.webp 640w, ../assets/offer-jagdkontrolle.webp 800w" sizes="(max-width: 850px) 90vw, (max-width: 1260px) 42vw, 420px" width="800" height="800" alt="Schwarzer Labrador sitzt im Wald und trägt eine Ente im Maul" loading="lazy">
         <div class="offer-img-overlay"></div>
         <div class="offer-tags"><span class="offer-tag">Jagdkontrolle</span></div>
       </div>
@@ -901,7 +902,7 @@
     </div>
 
     <div class="offer-card" data-cat="begegnung">
-      <div class="offer-img"><img src="../assets/service-sozialkontakt.webp" width="960" height="960" alt="Sozialkontakt-Training: zwei Hunde an langer Leine auf einer Sommerwiese, der schwarz-weiße rennt fröhlich vorbei" loading="lazy">
+      <div class="offer-img"><img src="../assets/service-sozialkontakt.webp" srcset="../assets/service-sozialkontakt-640.webp 640w, ../assets/service-sozialkontakt.webp 960w" sizes="(max-width: 850px) 90vw, (max-width: 1260px) 42vw, 420px" width="960" height="960" alt="Sozialkontakt-Training: zwei Hunde an langer Leine auf einer Sommerwiese, der schwarz-weiße rennt fröhlich vorbei" loading="lazy">
         <div class="offer-img-overlay"></div>
         <div class="offer-tags"><span class="offer-tag">Sozialkontakt</span></div>
       </div>
@@ -911,7 +912,7 @@
         <p>In der Sozialkontaktstunde kann dein Hund echten Kontakt zu Artgenossen erleben – sicher, kontrolliert und individuell auf sein Verhalten abgestimmt. In kleinen, sorgfältig zusammengestellten Gruppen mit Freilauf, professionell begleitet.</p>
         <!-- TERMINE:sozialkontakt -->
         <div data-naechster>
-          <div class="offer-footer" data-bis="2027-03-11">
+          <div class="offer-footer" data-bis="2027-03-11T11:30">
             <p class="offer-termin"><span>Nächster freier Termin</span><strong>Do., 11.&nbsp;März, 10:30&nbsp;Uhr</strong></p>
             <a href="https://adventuredogs.123hundeschule.de/gruppen/55-sozialkontakt" class="btn-book">Termin buchen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
           </div>
@@ -925,7 +926,7 @@
     </div>
 
     <div class="offer-card" data-cat="begegnung">
-      <div class="offer-img"><img src="../assets/offer-social-walk.webp" width="1080" height="1080" alt="Social Walk: Eine Gruppe geht mit ihren Hunden an der Leine einen Feldweg entlang" loading="lazy">
+      <div class="offer-img"><img src="../assets/offer-social-walk.webp" srcset="../assets/offer-social-walk-640.webp 640w, ../assets/offer-social-walk.webp 1080w" sizes="(max-width: 850px) 90vw, (max-width: 1260px) 42vw, 420px" width="1080" height="1080" alt="Social Walk: Eine Gruppe geht mit ihren Hunden an der Leine einen Feldweg entlang" loading="lazy">
         <div class="offer-img-overlay"></div>
         <div class="offer-tags"><span class="offer-tag">Social Walk</span></div>
       </div>
@@ -935,15 +936,15 @@
         <p>Geführte Spaziergänge in der Gruppe mit Abstand, Struktur und Ruhe. Dein Hund lernt gelassene Begegnungen, du gewinnst Sicherheit – für entspannte Spaziergänge ohne Stress.</p>
         <!-- TERMINE:socialwalk -->
         <div data-naechster>
-          <div class="offer-footer" data-bis="2027-02-18">
+          <div class="offer-footer" data-bis="2027-02-18T18:30">
             <p class="offer-termin"><span>Nächster freier Termin</span><strong>Do., 18.&nbsp;Februar, 17:30&nbsp;Uhr</strong></p>
             <a href="https://adventuredogs.123hundeschule.de/gruppen/95-social-walk" class="btn-book">Termin buchen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
           </div>
-          <div class="offer-footer" data-bis="2027-03-04" hidden>
+          <div class="offer-footer" data-bis="2027-03-04T18:30" hidden>
             <p class="offer-termin"><span>Nächster freier Termin</span><strong>Do., 4.&nbsp;März, 17:30&nbsp;Uhr</strong></p>
             <a href="https://adventuredogs.123hundeschule.de/gruppen/95-social-walk" class="btn-book">Termin buchen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
           </div>
-          <div class="offer-footer" data-bis="2027-03-24" hidden>
+          <div class="offer-footer" data-bis="2027-03-24T18:00" hidden>
             <p class="offer-termin"><span>Nächster freier Termin</span><strong>Mi., 24.&nbsp;März, 17:00&nbsp;Uhr</strong></p>
             <a href="https://adventuredogs.123hundeschule.de/gruppen/95-social-walk" class="btn-book">Termin buchen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
           </div>
@@ -957,7 +958,7 @@
     </div>
 
     <div class="offer-card" data-cat="alltag">
-      <div class="offer-img"><img src="../assets/offer-training-events.webp" width="1080" height="1080" alt="Trainingsveranstaltung im Alltag der Hundeschule Adventure Dogs" loading="lazy">
+      <div class="offer-img"><img src="../assets/offer-training-events.webp" srcset="../assets/offer-training-events-640.webp 640w, ../assets/offer-training-events.webp 1080w" sizes="(max-width: 850px) 90vw, (max-width: 1260px) 42vw, 420px" width="1080" height="1080" alt="Trainingsveranstaltung im Alltag der Hundeschule Adventure Dogs" loading="lazy">
         <div class="offer-img-overlay"></div>
         <div class="offer-tags"><span class="offer-tag">Training</span></div>
       </div>
@@ -972,7 +973,7 @@
         </ul>
         <!-- TERMINE:training -->
         <div data-naechster>
-          <div class="offer-footer" data-bis="2027-02-13">
+          <div class="offer-footer" data-bis="2027-02-13T18:00">
             <p class="offer-termin"><span>Nächster freier Termin</span><strong>Sa., 13.&nbsp;Februar, 17:00&nbsp;Uhr</strong><span>Baumarktdogs</span></p>
             <a href="https://adventuredogs.123hundeschule.de/veranstaltungen/142-baumarktdogs" class="btn-book">Termin buchen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
           </div>
@@ -980,7 +981,7 @@
             <p class="offer-termin"><span>Nächster freier Termin</span><strong>Mi., 31.&nbsp;März</strong><span>Bike &amp; Dog – der Fahrradführerschein mit deinem Hund</span></p>
             <a href="https://adventuredogs.123hundeschule.de/veranstaltungen/159-bike-dog-der-fahrradfuhrerschein-mit-deinem-hund" class="btn-book">Termin buchen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
           </div>
-          <div class="offer-footer" data-bis="2027-05-22" hidden>
+          <div class="offer-footer" data-bis="2027-05-22T13:00" hidden>
             <p class="offer-termin"><span>Nächster freier Termin</span><strong>Sa., 22.&nbsp;Mai, 10:00&nbsp;Uhr</strong><span>Trainings- und Physioworkshop</span></p>
             <a href="https://adventuredogs.123hundeschule.de/veranstaltungen/164-trainings-und-physioworkshop" class="btn-book">Termin buchen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
           </div>
@@ -994,7 +995,7 @@
     </div>
 
     <div class="offer-card" data-cat="events alltag">
-      <div class="offer-img"><img src="../assets/offer-quality-time.webp" width="1080" height="1080" alt="Quality-Time-Event mit Hund" loading="lazy">
+      <div class="offer-img"><img src="../assets/offer-quality-time.webp" srcset="../assets/offer-quality-time-640.webp 640w, ../assets/offer-quality-time.webp 1080w" sizes="(max-width: 850px) 90vw, (max-width: 1260px) 42vw, 420px" width="1080" height="1080" alt="Quality-Time-Event mit Hund" loading="lazy">
         <div class="offer-img-overlay"></div>
         <div class="offer-tags">
           <span class="offer-tag">Quality Time</span>
@@ -1012,11 +1013,11 @@
         </ul>
         <!-- TERMINE:quality -->
         <div data-naechster>
-          <div class="offer-footer" data-bis="2026-12-31">
+          <div class="offer-footer" data-bis="2026-12-31T12:00">
             <p class="offer-termin"><span>Nächster Termin</span><strong>Do., 31.&nbsp;Dezember, 10:00&nbsp;Uhr</strong><span>Jahresabschluss 2026</span></p>
             <a href="https://adventuredogs.123hundeschule.de/veranstaltungen/108-jahresabschluss-2026" class="btn-book">Termin buchen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
           </div>
-          <div class="offer-footer" data-bis="2027-05-22" hidden>
+          <div class="offer-footer" data-bis="2027-05-22T13:00" hidden>
             <p class="offer-termin"><span>Nächster freier Termin</span><strong>Sa., 22.&nbsp;Mai, 10:00&nbsp;Uhr</strong><span>Trainings- und Physioworkshop</span></p>
             <a href="https://adventuredogs.123hundeschule.de/veranstaltungen/164-trainings-und-physioworkshop" class="btn-book">Termin buchen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
           </div>
@@ -1030,7 +1031,7 @@
     </div>
 
     <div class="offer-card" data-cat="events">
-      <div class="offer-img"><img src="../assets/offer-trickdog.webp" width="1080" height="1080" alt="Hund beim Trickdog-Training" loading="lazy">
+      <div class="offer-img"><img src="../assets/offer-trickdog.webp" srcset="../assets/offer-trickdog-640.webp 640w, ../assets/offer-trickdog.webp 1080w" sizes="(max-width: 850px) 90vw, (max-width: 1260px) 42vw, 420px" width="1080" height="1080" alt="Hund beim Trickdog-Training" loading="lazy">
         <div class="offer-img-overlay"></div>
         <div class="offer-tags"><span class="offer-tag">Trickdog</span></div>
       </div>
@@ -1049,8 +1050,10 @@
       </div>
     </div>
 
+    <!-- sizes bei den beiden breiten Karten: Das Bild ist nur 380 px breit, bei schmalen
+         Fenstern aber bis zu 1400 px hoch, und object-fit: cover braucht dann mehr. -->
     <div class="offer-card highlight offer-einzel" data-cat="problem">
-      <div class="offer-img"><img src="../assets/service-einzeltraining.webp" width="1080" height="1080" alt="Einzeltraining: Hund sitzt an lockerer Leine neben seinem Halter und schaut zu ihm auf, im Vordergrund die Trainerin" loading="lazy">
+      <div class="offer-img"><img src="../assets/service-einzeltraining.webp" srcset="../assets/service-einzeltraining-640.webp 640w, ../assets/service-einzeltraining.webp 1080w" sizes="(max-width: 720px) 90vw, (max-width: 1100px) 900px, 540px" width="1080" height="1080" alt="Einzeltraining: Hund sitzt an lockerer Leine neben seinem Halter und schaut zu ihm auf, im Vordergrund die Trainerin" loading="lazy">
         <div class="offer-img-overlay"></div>
         <div class="offer-tags"><span class="offer-tag">Einzeltraining</span></div>
       </div>
@@ -1070,7 +1073,7 @@
     </div>
 
     <div class="offer-card highlight" data-cat="problem">
-      <div class="offer-img"><img src="../assets/offer-intensivcoaching.webp" width="1080" height="1350" alt="Intensivcoaching für Hunde mit Problemverhalten" loading="lazy">
+      <div class="offer-img"><img src="../assets/offer-intensivcoaching.webp" srcset="../assets/offer-intensivcoaching-640.webp 640w, ../assets/offer-intensivcoaching.webp 1080w" sizes="(max-width: 720px) 90vw, (max-width: 1100px) 900px, 540px" width="1080" height="1350" alt="Intensivcoaching für Hunde mit Problemverhalten" loading="lazy">
         <div class="offer-img-overlay"></div>
         <div class="offer-tags"><span class="offer-tag">Intensivcoaching</span></div>
       </div>
@@ -1139,55 +1142,55 @@
             <li class="gruppe">
               <a class="gruppe-kopf" href="https://adventuredogs.123hundeschule.de/gruppen/113-powerhunde"><span class="termin-was"><strong>Powerhunde</strong><span>Für Hunde mit individuellem Bedarf</span></span><span class="termin-stand">Zur Gruppe</span></a>
               <ul class="gruppe-termine">
-                <li data-bis="2026-12-29"><a href="https://adventuredogs.123hundeschule.de/gruppen/113-powerhunde"><time datetime="2026-12-29">Di., 29.&nbsp;Dezember</time> <span>15:30&nbsp;Uhr</span> <span class="termin-stand">Buchen</span></a></li>
+                <li data-bis="2026-12-29T16:30"><a href="https://adventuredogs.123hundeschule.de/gruppen/113-powerhunde"><time datetime="2026-12-29">Di., 29.&nbsp;Dezember</time> <span>15:30&nbsp;Uhr</span> <span class="termin-stand">Buchen</span></a></li>
               </ul>
             </li>
             <li class="gruppe">
               <a class="gruppe-kopf" href="https://adventuredogs.123hundeschule.de/gruppen/53-welpengruppe"><span class="termin-was"><strong>Welpengruppe</strong><span>Eingewöhnung, Kontakte und Bindung</span></span><span class="termin-stand">Zur Gruppe</span></a>
               <ul class="gruppe-termine">
-                <li data-bis="2026-12-30"><a href="https://adventuredogs.123hundeschule.de/gruppen/53-welpengruppe"><time datetime="2026-12-30">Mi., 30.&nbsp;Dezember</time> <span>16:00&nbsp;Uhr</span> <span class="termin-stand">Buchen</span></a></li>
-                <li data-bis="2027-01-09"><a href="https://adventuredogs.123hundeschule.de/gruppen/53-welpengruppe"><time datetime="2027-01-09">Sa., 9.&nbsp;Januar</time> <span>14:00&nbsp;Uhr</span> <span class="termin-stand">Buchen</span></a></li>
+                <li data-bis="2026-12-30T16:45"><a href="https://adventuredogs.123hundeschule.de/gruppen/53-welpengruppe"><time datetime="2026-12-30">Mi., 30.&nbsp;Dezember</time> <span>16:00&nbsp;Uhr</span> <span class="termin-stand">Buchen</span></a></li>
+                <li data-bis="2027-01-09T14:45"><a href="https://adventuredogs.123hundeschule.de/gruppen/53-welpengruppe"><time datetime="2027-01-09">Sa., 9.&nbsp;Januar</time> <span>14:00&nbsp;Uhr</span> <span class="termin-stand">Buchen</span></a></li>
               </ul>
             </li>
             <li class="gruppe">
               <a class="gruppe-kopf" href="https://adventuredogs.123hundeschule.de/gruppen/55-sozialkontakt"><span class="termin-was"><strong>Sozialkontakt</strong><span>„Die spielen doch nur!“ – Oder?</span></span><span class="termin-stand">Zur Gruppe</span></a>
               <ul class="gruppe-termine">
-                <li data-bis="2027-01-06"><a href="https://adventuredogs.123hundeschule.de/gruppen/55-sozialkontakt"><time datetime="2027-01-06">Mi., 6.&nbsp;Januar</time> <span>15:00&nbsp;Uhr</span> <span class="termin-stand">Warteliste</span></a></li>
-                <li data-bis="2027-01-16"><a href="https://adventuredogs.123hundeschule.de/gruppen/55-sozialkontakt"><time datetime="2027-01-16">Sa., 16.&nbsp;Januar</time> <span>15:30&nbsp;Uhr</span> <span class="termin-stand">Warteliste</span></a></li>
-                <li data-bis="2027-01-23"><a href="https://adventuredogs.123hundeschule.de/gruppen/55-sozialkontakt"><time datetime="2027-01-23">Sa., 23.&nbsp;Januar</time> <span>14:00&nbsp;Uhr</span> <span class="termin-stand">Warteliste</span></a></li>
-                <li data-bis="2027-01-28"><a href="https://adventuredogs.123hundeschule.de/gruppen/55-sozialkontakt"><time datetime="2027-01-28">Do., 28.&nbsp;Januar</time> <span>10:30&nbsp;Uhr</span> <span class="termin-stand">Warteliste</span></a></li>
-                <li data-bis="2027-02-06"><a href="https://adventuredogs.123hundeschule.de/gruppen/55-sozialkontakt"><time datetime="2027-02-06">Sa., 6.&nbsp;Februar</time> <span>14:00&nbsp;Uhr</span> <span class="termin-stand">Warteliste</span></a></li>
-                <li data-bis="2027-02-27"><a href="https://adventuredogs.123hundeschule.de/gruppen/55-sozialkontakt"><time datetime="2027-02-27">Sa., 27.&nbsp;Februar</time> <span>14:00&nbsp;Uhr</span> <span class="termin-stand">Warteliste</span></a></li>
-                <li data-bis="2027-03-11"><a href="https://adventuredogs.123hundeschule.de/gruppen/55-sozialkontakt"><time datetime="2027-03-11">Do., 11.&nbsp;März</time> <span>10:30&nbsp;Uhr</span> <span class="termin-stand">Buchen</span></a></li>
-                <li data-bis="2027-03-13"><a href="https://adventuredogs.123hundeschule.de/gruppen/55-sozialkontakt"><time datetime="2027-03-13">Sa., 13.&nbsp;März</time> <span>14:00&nbsp;Uhr</span> <span class="termin-stand">Warteliste</span></a></li>
-                <li data-bis="2027-03-27"><a href="https://adventuredogs.123hundeschule.de/gruppen/55-sozialkontakt"><time datetime="2027-03-27">Sa., 27.&nbsp;März</time> <span>14:00&nbsp;Uhr</span> <span class="termin-stand">Warteliste</span></a></li>
+                <li data-bis="2027-01-06T16:00"><a href="https://adventuredogs.123hundeschule.de/gruppen/55-sozialkontakt"><time datetime="2027-01-06">Mi., 6.&nbsp;Januar</time> <span>15:00&nbsp;Uhr</span> <span class="termin-stand">Warteliste</span></a></li>
+                <li data-bis="2027-01-16T16:30"><a href="https://adventuredogs.123hundeschule.de/gruppen/55-sozialkontakt"><time datetime="2027-01-16">Sa., 16.&nbsp;Januar</time> <span>15:30&nbsp;Uhr</span> <span class="termin-stand">Warteliste</span></a></li>
+                <li data-bis="2027-01-23T15:00"><a href="https://adventuredogs.123hundeschule.de/gruppen/55-sozialkontakt"><time datetime="2027-01-23">Sa., 23.&nbsp;Januar</time> <span>14:00&nbsp;Uhr</span> <span class="termin-stand">Warteliste</span></a></li>
+                <li data-bis="2027-01-28T11:30"><a href="https://adventuredogs.123hundeschule.de/gruppen/55-sozialkontakt"><time datetime="2027-01-28">Do., 28.&nbsp;Januar</time> <span>10:30&nbsp;Uhr</span> <span class="termin-stand">Warteliste</span></a></li>
+                <li data-bis="2027-02-06T15:00"><a href="https://adventuredogs.123hundeschule.de/gruppen/55-sozialkontakt"><time datetime="2027-02-06">Sa., 6.&nbsp;Februar</time> <span>14:00&nbsp;Uhr</span> <span class="termin-stand">Warteliste</span></a></li>
+                <li data-bis="2027-02-27T15:00"><a href="https://adventuredogs.123hundeschule.de/gruppen/55-sozialkontakt"><time datetime="2027-02-27">Sa., 27.&nbsp;Februar</time> <span>14:00&nbsp;Uhr</span> <span class="termin-stand">Warteliste</span></a></li>
+                <li data-bis="2027-03-11T11:30"><a href="https://adventuredogs.123hundeschule.de/gruppen/55-sozialkontakt"><time datetime="2027-03-11">Do., 11.&nbsp;März</time> <span>10:30&nbsp;Uhr</span> <span class="termin-stand">Buchen</span></a></li>
+                <li data-bis="2027-03-13T15:00"><a href="https://adventuredogs.123hundeschule.de/gruppen/55-sozialkontakt"><time datetime="2027-03-13">Sa., 13.&nbsp;März</time> <span>14:00&nbsp;Uhr</span> <span class="termin-stand">Warteliste</span></a></li>
+                <li data-bis="2027-03-27T15:00"><a href="https://adventuredogs.123hundeschule.de/gruppen/55-sozialkontakt"><time datetime="2027-03-27">Sa., 27.&nbsp;März</time> <span>14:00&nbsp;Uhr</span> <span class="termin-stand">Warteliste</span></a></li>
               </ul>
             </li>
             <li class="gruppe">
               <a class="gruppe-kopf" href="https://adventuredogs.123hundeschule.de/gruppen/137-beschaftigung"><span class="termin-was"><strong>Beschäftigung</strong><span>Schnüffeln · Apportieren · Bewegen · Gemeinsam Spaß haben</span></span><span class="termin-stand">Zur Gruppe</span></a>
               <ul class="gruppe-termine">
-                <li data-bis="2027-01-09"><a href="https://adventuredogs.123hundeschule.de/gruppen/137-beschaftigung"><time datetime="2027-01-09">Sa., 9.&nbsp;Januar</time> <span>11:00&nbsp;Uhr</span> <span class="termin-stand">Buchen</span></a></li>
-                <li data-bis="2027-01-23"><a href="https://adventuredogs.123hundeschule.de/gruppen/137-beschaftigung"><time datetime="2027-01-23">Sa., 23.&nbsp;Januar</time> <span>11:00&nbsp;Uhr</span> <span class="termin-stand">Buchen</span></a></li>
-                <li data-bis="2027-02-06"><a href="https://adventuredogs.123hundeschule.de/gruppen/137-beschaftigung"><time datetime="2027-02-06">Sa., 6.&nbsp;Februar</time> <span>11:00&nbsp;Uhr</span> <span class="termin-stand">Buchen</span></a></li>
+                <li data-bis="2027-01-09T12:00"><a href="https://adventuredogs.123hundeschule.de/gruppen/137-beschaftigung"><time datetime="2027-01-09">Sa., 9.&nbsp;Januar</time> <span>11:00&nbsp;Uhr</span> <span class="termin-stand">Buchen</span></a></li>
+                <li data-bis="2027-01-23T12:00"><a href="https://adventuredogs.123hundeschule.de/gruppen/137-beschaftigung"><time datetime="2027-01-23">Sa., 23.&nbsp;Januar</time> <span>11:00&nbsp;Uhr</span> <span class="termin-stand">Buchen</span></a></li>
+                <li data-bis="2027-02-06T12:00"><a href="https://adventuredogs.123hundeschule.de/gruppen/137-beschaftigung"><time datetime="2027-02-06">Sa., 6.&nbsp;Februar</time> <span>11:00&nbsp;Uhr</span> <span class="termin-stand">Buchen</span></a></li>
               </ul>
             </li>
             <li class="gruppe">
               <a class="gruppe-kopf" href="https://adventuredogs.123hundeschule.de/gruppen/91-fortgeschrittene-dranbleiber"><span class="termin-was"><strong>Fortgeschrittene Dranbleiber</strong><span>Weil echtes Training nicht nach dem Kurs aufhört</span></span><span class="termin-stand">Zur Gruppe</span></a>
               <ul class="gruppe-termine">
-                <li data-bis="2027-01-15"><a href="https://adventuredogs.123hundeschule.de/gruppen/91-fortgeschrittene-dranbleiber"><time datetime="2027-01-15">Fr., 15.&nbsp;Januar</time> <span>13:45&nbsp;Uhr</span> <span class="termin-stand">Warteliste</span></a></li>
-                <li data-bis="2027-01-15"><a href="https://adventuredogs.123hundeschule.de/gruppen/91-fortgeschrittene-dranbleiber"><time datetime="2027-01-15">Fr., 15.&nbsp;Januar</time> <span>15:00&nbsp;Uhr</span> <span class="termin-stand">Warteliste</span></a></li>
-                <li data-bis="2027-02-12"><a href="https://adventuredogs.123hundeschule.de/gruppen/91-fortgeschrittene-dranbleiber"><time datetime="2027-02-12">Fr., 12.&nbsp;Februar</time> <span>16:00&nbsp;Uhr</span> <span class="termin-stand">Warteliste</span></a></li>
-                <li data-bis="2027-02-24"><a href="https://adventuredogs.123hundeschule.de/gruppen/91-fortgeschrittene-dranbleiber"><time datetime="2027-02-24">Mi., 24.&nbsp;Februar</time> <span>17:00&nbsp;Uhr</span> <span class="termin-stand">Warteliste</span></a></li>
-                <li data-bis="2027-03-19"><a href="https://adventuredogs.123hundeschule.de/gruppen/91-fortgeschrittene-dranbleiber"><time datetime="2027-03-19">Fr., 19.&nbsp;März</time> <span>17:00&nbsp;Uhr</span> <span class="termin-stand">Warteliste</span></a></li>
+                <li data-bis="2027-01-15T14:45"><a href="https://adventuredogs.123hundeschule.de/gruppen/91-fortgeschrittene-dranbleiber"><time datetime="2027-01-15">Fr., 15.&nbsp;Januar</time> <span>13:45&nbsp;Uhr</span> <span class="termin-stand">Warteliste</span></a></li>
+                <li data-bis="2027-01-15T16:00"><a href="https://adventuredogs.123hundeschule.de/gruppen/91-fortgeschrittene-dranbleiber"><time datetime="2027-01-15">Fr., 15.&nbsp;Januar</time> <span>15:00&nbsp;Uhr</span> <span class="termin-stand">Warteliste</span></a></li>
+                <li data-bis="2027-02-12T17:00"><a href="https://adventuredogs.123hundeschule.de/gruppen/91-fortgeschrittene-dranbleiber"><time datetime="2027-02-12">Fr., 12.&nbsp;Februar</time> <span>16:00&nbsp;Uhr</span> <span class="termin-stand">Warteliste</span></a></li>
+                <li data-bis="2027-02-24T18:00"><a href="https://adventuredogs.123hundeschule.de/gruppen/91-fortgeschrittene-dranbleiber"><time datetime="2027-02-24">Mi., 24.&nbsp;Februar</time> <span>17:00&nbsp;Uhr</span> <span class="termin-stand">Warteliste</span></a></li>
+                <li data-bis="2027-03-19T18:00"><a href="https://adventuredogs.123hundeschule.de/gruppen/91-fortgeschrittene-dranbleiber"><time datetime="2027-03-19">Fr., 19.&nbsp;März</time> <span>17:00&nbsp;Uhr</span> <span class="termin-stand">Warteliste</span></a></li>
               </ul>
             </li>
             <li class="gruppe">
               <a class="gruppe-kopf" href="https://adventuredogs.123hundeschule.de/gruppen/95-social-walk"><span class="termin-was"><strong>Social Walk</strong><span>Entspannt an der Leine</span></span><span class="termin-stand">Zur Gruppe</span></a>
               <ul class="gruppe-termine">
-                <li data-bis="2027-01-21"><a href="https://adventuredogs.123hundeschule.de/gruppen/95-social-walk"><time datetime="2027-01-21">Do., 21.&nbsp;Januar</time> <span>17:30&nbsp;Uhr</span> <span class="termin-stand">Warteliste</span></a></li>
-                <li data-bis="2027-02-18"><a href="https://adventuredogs.123hundeschule.de/gruppen/95-social-walk"><time datetime="2027-02-18">Do., 18.&nbsp;Februar</time> <span>17:30&nbsp;Uhr</span> <span class="termin-stand">Buchen</span></a></li>
-                <li data-bis="2027-03-04"><a href="https://adventuredogs.123hundeschule.de/gruppen/95-social-walk"><time datetime="2027-03-04">Do., 4.&nbsp;März</time> <span>17:30&nbsp;Uhr</span> <span class="termin-stand">Buchen</span></a></li>
-                <li data-bis="2027-03-24"><a href="https://adventuredogs.123hundeschule.de/gruppen/95-social-walk"><time datetime="2027-03-24">Mi., 24.&nbsp;März</time> <span>17:00&nbsp;Uhr</span> <span class="termin-stand">Buchen</span></a></li>
+                <li data-bis="2027-01-21T18:30"><a href="https://adventuredogs.123hundeschule.de/gruppen/95-social-walk"><time datetime="2027-01-21">Do., 21.&nbsp;Januar</time> <span>17:30&nbsp;Uhr</span> <span class="termin-stand">Warteliste</span></a></li>
+                <li data-bis="2027-02-18T18:30"><a href="https://adventuredogs.123hundeschule.de/gruppen/95-social-walk"><time datetime="2027-02-18">Do., 18.&nbsp;Februar</time> <span>17:30&nbsp;Uhr</span> <span class="termin-stand">Buchen</span></a></li>
+                <li data-bis="2027-03-04T18:30"><a href="https://adventuredogs.123hundeschule.de/gruppen/95-social-walk"><time datetime="2027-03-04">Do., 4.&nbsp;März</time> <span>17:30&nbsp;Uhr</span> <span class="termin-stand">Buchen</span></a></li>
+                <li data-bis="2027-03-24T18:00"><a href="https://adventuredogs.123hundeschule.de/gruppen/95-social-walk"><time datetime="2027-03-24">Mi., 24.&nbsp;März</time> <span>17:00&nbsp;Uhr</span> <span class="termin-stand">Buchen</span></a></li>
               </ul>
             </li>
           </ul>
@@ -1195,27 +1198,27 @@
         <div class="termine-spalte" id="termine-veranstaltungen">
           <h3>Veranstaltungen</h3>
           <ul class="termine-reihe">
-            <li data-bis="2026-12-31"><a class="termin" href="https://adventuredogs.123hundeschule.de/veranstaltungen/108-jahresabschluss-2026">
+            <li data-bis="2026-12-31T12:00"><a class="termin" href="https://adventuredogs.123hundeschule.de/veranstaltungen/108-jahresabschluss-2026">
               <time class="termin-tag" datetime="2026-12-31"><span>Do.</span> <b>31</b> <span>Dez.</span></time>
               <span class="termin-was"><strong>Jahresabschluss 2026</strong><span>10:00–12:00&nbsp;Uhr</span><span>Gemeinsam müde werden</span></span>
               <span class="termin-stand">Buchen</span>
             </a></li>
-            <li data-bis="2027-01-06"><a class="termin" href="https://adventuredogs.123hundeschule.de/veranstaltungen/170-social-contact-walk">
+            <li data-bis="2027-01-06T11:30"><a class="termin" href="https://adventuredogs.123hundeschule.de/veranstaltungen/170-social-contact-walk">
               <time class="termin-tag" datetime="2027-01-06"><span>Mi.</span> <b>6</b> <span>Jan.</span></time>
               <span class="termin-was"><strong>Social Contact Walk</strong><span>10:30–11:30&nbsp;Uhr</span></span>
               <span class="termin-stand"><span class="termin-ausgebucht">Ausgebucht</span> Anfragen</span>
             </a></li>
-            <li data-bis="2027-01-09"><a class="termin" href="https://adventuredogs.123hundeschule.de/veranstaltungen/171-alltagssicherheit-bei-hundebegegnungen">
+            <li data-bis="2027-01-09T16:30"><a class="termin" href="https://adventuredogs.123hundeschule.de/veranstaltungen/171-alltagssicherheit-bei-hundebegegnungen">
               <time class="termin-tag" datetime="2027-01-09"><span>Sa.</span> <b>9</b> <span>Jan.</span></time>
               <span class="termin-was"><strong>Alltagssicherheit bei Hundebegegnungen</strong><span>15:30–16:30&nbsp;Uhr</span><span>Edition Wohngebiet</span></span>
               <span class="termin-stand"><span class="termin-ausgebucht">Ausgebucht</span> Zur Warteliste</span>
             </a></li>
-            <li data-bis="2027-02-13"><a class="termin" href="https://adventuredogs.123hundeschule.de/veranstaltungen/142-baumarktdogs">
+            <li data-bis="2027-02-13T18:00"><a class="termin" href="https://adventuredogs.123hundeschule.de/veranstaltungen/142-baumarktdogs">
               <time class="termin-tag" datetime="2027-02-13"><span>Sa.</span> <b>13</b> <span>Feb.</span></time>
               <span class="termin-was"><strong>Baumarktdogs</strong><span>17:00–18:00&nbsp;Uhr · Toom Krumbach</span><span>Alltag trifft Abenteuer</span></span>
               <span class="termin-stand">Buchen</span>
             </a></li>
-            <li data-bis="2027-03-20"><a class="termin" href="https://adventuredogs.123hundeschule.de/veranstaltungen/160-dogventure">
+            <li data-bis="2027-03-20T16:30"><a class="termin" href="https://adventuredogs.123hundeschule.de/veranstaltungen/160-dogventure">
               <time class="termin-tag" datetime="2027-03-20"><span>Sa.</span> <b>20</b> <span>März</span></time>
               <span class="termin-was"><strong>Dogventure</strong><span>15:30–16:30&nbsp;Uhr · Krumbach</span><span>Gassi Naturparcours mit Köpfchen</span></span>
               <span class="termin-stand"><span class="termin-ausgebucht">Ausgebucht</span> Anfragen</span>
@@ -1230,12 +1233,12 @@
               <span class="termin-was"><strong>Trail &amp; Train</strong><span>1. bis 4.&nbsp;April · Bayern</span></span>
               <span class="termin-stand">Buchen</span>
             </a></li>
-            <li data-bis="2027-04-10"><a class="termin" href="https://adventuredogs.123hundeschule.de/veranstaltungen/169-erste-hilfe-am-hund">
+            <li data-bis="2027-04-10T12:00"><a class="termin" href="https://adventuredogs.123hundeschule.de/veranstaltungen/169-erste-hilfe-am-hund">
               <time class="termin-tag" datetime="2027-04-10"><span>Sa.</span> <b>10</b> <span>April</span></time>
               <span class="termin-was"><strong>Erste Hilfe am Hund</strong><span>10:00–12:00&nbsp;Uhr · Hundeplatz Krumbach</span><span>Im Ernstfall wissen, was zu tun ist!</span></span>
               <span class="termin-stand">Buchen</span>
             </a></li>
-            <li data-bis="2027-05-22"><a class="termin" href="https://adventuredogs.123hundeschule.de/veranstaltungen/164-trainings-und-physioworkshop">
+            <li data-bis="2027-05-22T13:00"><a class="termin" href="https://adventuredogs.123hundeschule.de/veranstaltungen/164-trainings-und-physioworkshop">
               <time class="termin-tag" datetime="2027-05-22"><span>Sa.</span> <b>22</b> <span>Mai</span></time>
               <span class="termin-was"><strong>Trainings- und Physioworkshop</strong><span>10:00–13:00&nbsp;Uhr · Hundeplatz Krumbach</span><span>Move Together</span></span>
               <span class="termin-stand">Buchen</span>
@@ -1265,7 +1268,7 @@
       </a>
     </div>
     <div class="gutschein-karte" aria-hidden="true">
-      <img src="../assets/service-einzeltraining.webp" width="1080" height="1080" alt="" loading="lazy">
+      <img src="../assets/service-einzeltraining.webp" srcset="../assets/service-einzeltraining-640.webp 640w, ../assets/service-einzeltraining.webp 1080w" sizes="(max-width: 720px) 90vw, (max-width: 1100px) 900px, 540px" width="1080" height="1080" alt="" loading="lazy">
       <div>
         <img src="../assets/logo-144.webp" width="144" height="144" alt="" loading="lazy">
         <strong>Gutschein</strong>
@@ -1397,7 +1400,7 @@
   // ?cat=kategorie bleibt fuer alte, bereits geteilte Links erhalten.
   (function() {
     function applyFromUrl() {
-      const cat = decodeURIComponent(window.location.hash.slice(1)) ||
+      const cat = window.location.hash.slice(1) ||
                   new URLSearchParams(window.location.search).get('cat');
       if (!cat || !/^[a-z]+$/.test(cat)) return;
       const btn = document.querySelector('.filter-btn[onclick*="\'' + cat + '\'"]');

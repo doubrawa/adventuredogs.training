@@ -1,4 +1,4 @@
-/* Gemeinsame Bausteine der Seiten: Menü-Umschaltung, Kopfbild am Handy, Fußzeile.
+/* Gemeinsame Bausteine der Seiten: Ersatzschrift, Menü, Kopfbild am Handy, Terminzeilen, Fußzeile.
 
    Alles Übrige steht weiter im <style>-Block der jeweiligen Seite. Hier liegt nur,
    was auf jeder Seite gleich sein muss und bisher achtzehnmal einzeln gepflegt
@@ -11,12 +11,52 @@
    Die Erweiterung Dark Reader macht aus oklch mit Deckkraft eine deckende Fläche,
    dann verschwinden die Kopfbilder hinter ihrem Verlauf. */
 
+/* ── ERSATZSCHRIFT ──
+   Bis die Hausschriften geladen sind, steht der Text in einer Systemschrift. Auf
+   dieselbe Breite gebracht, bricht sie an denselben Stellen um, und am Handy rutscht
+   beim Umschalten nichts. size-adjust ist das an den Kopftexten gemessene Verhältnis
+   zu Arial und Georgia; Roboto und Noto Serif (Android) liegen keine 2 % daneben.
+   ascent- und descent-override halten die Grundlinie. unicode-range deckt nur ab, was
+   die Hausschriften selbst haben: Ein Pfeil etwa käme sonst dauerhaft von hier. */
+@font-face {
+  font-family: 'DM Sans Ersatz'; src: local('Arial'), local('ArialMT'), local('Roboto'), local('Roboto-Regular');
+  size-adjust: 102%; ascent-override: 97%; descent-override: 30%; line-gap-override: 0%;
+  unicode-range: U+0-FF, U+2010-2026;
+}
+@font-face {
+  font-family: 'DM Sans Ersatz'; font-weight: 500 700;
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Roboto Bold'), local('Roboto-Bold');
+  size-adjust: 100%; ascent-override: 99%; descent-override: 31%; line-gap-override: 0%;
+  unicode-range: U+0-FF, U+2010-2026;
+}
+@font-face {
+  font-family: 'Playfair Ersatz'; font-weight: 600 900;
+  src: local('Georgia Bold'), local('Georgia-Bold'), local('Noto Serif Bold'), local('NotoSerif-Bold');
+  size-adjust: 91%; ascent-override: 119%; descent-override: 28%; line-gap-override: 0%;
+  unicode-range: U+0-FF, U+2010-2026;
+}
+@font-face {
+  font-family: 'Playfair Ersatz'; font-style: italic; font-weight: 600 900;
+  src: local('Georgia Bold Italic'), local('Georgia-BoldItalic'), local('Noto Serif Bold Italic'), local('NotoSerif-BoldItalic');
+  size-adjust: 90%; ascent-override: 120%; descent-override: 28%; line-gap-override: 0%;
+  unicode-range: U+0-FF, U+2010-2026;
+}
+body { font-family: 'DM Sans', 'DM Sans Ersatz', sans-serif; }
+/* Auf der Startseite ist die h1 die kleine Zeile, der große Satz steht in .hero-slogan */
+.hero h1:not(.hero-eyebrow), .page-hero h1, .hero-slogan { font-family: 'Playfair Display', 'Playfair Ersatz', serif; }
+
 /* ── MENÜ ──
    Überall ab 960 px abwärts das ausklappbare Menü. Mit sechs Einträgen passt die
    Leiste darunter nicht mehr in eine Zeile. */
 @media (max-width: 960px) {
   .nav-links { display: none; }
   .nav-hamburger { display: flex; }
+}
+/* Am quer gehaltenen Handy ist das Menü höher als der Schirm und scrollt dann in
+   sich. 80 px ist die Leiste darüber. */
+.nav-mobile {
+  max-height: calc(100vh - 80px); max-height: calc(100dvh - 80px);
+  overflow-y: auto; overscroll-behavior: contain;
 }
 
 /* ── KOPFTEXT AUF DEM FOTO ──
@@ -66,6 +106,8 @@
     max-width: none; padding: 24px var(--rand-handy, 7%) 0;
   }
   .hero-eyebrow, .page-hero-eyebrow, .breadcrumb, .hero-slogan, .hero-sub, .hero h1 { text-shadow: none; }
+  /* Lesezeit und Monat passen so auch bei 390 px in eine Zeile, vorher fehlten 2 px */
+  .hero-meta { column-gap: 14px; }
 }
 
 /* Handy im Querformat: Der Titel wuchs sonst nach oben unter das Menü. */
@@ -90,6 +132,14 @@
 /* Ausgebucht heisst nicht Schluss: Im Portal geht es weiter zur Warteliste oder zur Anfrage.
    Deshalb sieht die Zeile aus wie jede andere, nur das Etikett steht dabei. */
 .termin-ausgebucht { display: inline-block; margin-right: 8px; padding: 1px 9px; border-radius: 20px; background: var(--cream2); color: var(--text-lt); font-size: 12px; }
+
+/* ── KASTEN AM ARTIKELENDE ── Die kleine Zeile über der Überschrift. Das .closing-cta
+   davor muss sein, sonst gewinnt die Absatzregel „.closing-cta p“ der Artikel. */
+.closing-cta .closing-cta-label {
+  margin-bottom: 14px;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase;
+  color: oklch(90% 0.06 185);
+}
 
 /* ── FUSSZEILE ── */
 .seitenfuss {

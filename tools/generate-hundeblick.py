@@ -43,11 +43,11 @@ QUALITAET = 70          # weichgezeichnet, also trotzdem klein
 # Foto -> (Bildwinkel in Grad ueber die ganze Bildbreite, Ausgabebreite)
 #
 # Das Kopfbild kommt kleiner heraus als seine Vorlage: Was die Hundesicht an
-# Schaerfe uebrig laesst, passt auch in 1200 px, und es spart die Haelfte. Das
+# Schaerfe uebrig laesst, passt auch in 960 px, und es spart zwei Drittel. Das
 # Seitenverhaeltnis muss gleich bleiben (3 : 2), sonst liegen die beiden
 # Fassungen auf der Seite nicht mehr aufeinander.
 FOTOS = {
-    'hero-hundeaugen': (43.2, 1200),    # 39 mm Kleinbild, quer, davon 86 % der Breite
+    'hero-hundeaugen': (43.2, 960),     # 39 mm Kleinbild, quer, davon 86 % der Breite
     'ballwiese': (23.3, 1440),          # 52 mm Kleinbild, hochkant, davon 90 % der Breite
 }
 

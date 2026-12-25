@@ -97,6 +97,12 @@ class Termin:
     zustand: str = 'frei'   # frei, warteliste, voll
     am_stueck: bool = False # mehrere Tage hintereinander
 
+    @property
+    def bis(self):
+        """Fuer data-bis: das Ende des Termins. Kurse und Reisen haben keine Uhrzeit,
+        sie stehen bis zum Abend des ersten Tages da."""
+        return '%sT%s' % (self.beginn, self.zeit.split('–')[1]) if self.zeit else str(self.beginn)
+
 
 @dataclass
 class Angebot:
@@ -194,13 +200,18 @@ def lies_liste(seite, art):
         link = re.search(muster, stueck)
         if not link:
             raise Unerwartet('/%s: Eintrag ohne Link: %r' % (art, ' '.join(zeilen(stueck))[:80]))
-        text = zeilen(stueck)
-        zustand = ZUSTAENDE.get(text[0], 'frei') if text else 'frei'
-        if zustand != 'frei':
-            text = text[1:]
-        text = [z for z in text if not z.startswith('Teilnehmer:innen')]
+        # Der Titel ist der erste Absatz, Etiketten stehen davor. Ein unbekanntes
+        # ("Abgesagt") bricht ab: Frueher waere es als Titel eines freien Termins
+        # auf der Website gelandet.
+        absatz = re.search(r'<p[\s>]', stueck)
+        text = [z for z in zeilen(stueck[absatz.start():]) if not z.startswith('Teilnehmer:innen')] if absatz else []
         if not text:
             raise Unerwartet('/%s: Eintrag ohne Titel (%s)' % (art, link.group(1)))
+        etiketten = zeilen(stueck[:absatz.start()])
+        for etikett in etiketten:
+            if etikett not in ZUSTAENDE:
+                raise Unerwartet('/%s: "%s" hat ein unbekanntes Etikett: %r' % (art, text[0], etikett[:80]))
+        zustand = ZUSTAENDE[etiketten[-1]] if etiketten else 'frei'
         stellen = [i for i, z in enumerate(text) if lies_termin(z)]
         if art != 'gruppen' and len(stellen) != 1:
             raise Unerwartet('/%s: "%s" hat %d Zeitangaben statt einer.' % (art, text[0], len(stellen)))
@@ -335,7 +346,7 @@ def kartenfuss(a, t, davor_voll, versteckt):
         kopf = 'Ausgebucht'
         knopf = WEITER[t.zustand]
     zusatz = e(a.titel) if a.art == 'veranstaltungen' else dauer(t) if kurs else ''
-    return fuss(' data-bis="%s"' % t.beginn, versteckt,
+    return fuss(' data-bis="%s"' % t.bis, versteckt,
                 '<span>%s</span><strong>%s</strong>%s' % (kopf, wann(t), '<span>%s</span>' % zusatz if zusatz else ''),
                 '<a href="%s" class="btn-book">%s %s</a>' % (e(a.link), knopf, PFEIL))
 
@@ -385,7 +396,7 @@ def eintrag(a, t):
             '              %s\n'
             '              <span class="termin-was"><strong>%s</strong><span>%s</span>%s</span>\n'
             '              %s\n'
-            '            </a></li>') % (t.beginn, e(a.link), blatt(t), e(a.titel), ' · '.join(nebenbei), unter, stand(t))
+            '            </a></li>') % (t.bis, e(a.link), blatt(t), e(a.titel), ' · '.join(nebenbei), unter, stand(t))
 
 
 def gruppe(a):
@@ -396,7 +407,7 @@ def gruppe(a):
     if not a.termine:
         return kopf + '              <p class="termine-leer">Neue Termine folgen.</p>\n            </li>'
     reihe = '\n'.join('                <li data-bis="%s"><a href="%s"><time datetime="%s">%s</time> <span>%s&nbsp;Uhr</span> %s</a></li>'
-                      % (t.beginn, e(a.link), t.beginn, datum(t.beginn), t.zeit.split('–')[0], stand_kurz(t))
+                      % (t.bis, e(a.link), t.beginn, datum(t.beginn), t.zeit.split('–')[0], stand_kurz(t))
                       for t in a.termine)
     return kopf + '              <ul class="gruppe-termine">\n' + reihe + '\n              </ul>\n            </li>'
 
@@ -438,7 +449,7 @@ def naechste(daten):
                 '        <a class="naechster" data-bis="%s"%s href="%s">\n'
                 '          %s\n'
                 '          <span class="termin-was"><span class="naechster-art">%s</span><strong>%s</strong><span>%s</span></span>\n'
-                '        </a>' % (t.beginn, ' hidden' if i else '', e(a.link), blatt(t), name, e(a.titel), nebenbei))
+                '        </a>' % (t.bis, ' hidden' if i else '', e(a.link), blatt(t), name, e(a.titel), nebenbei))
         aus.append('      <div data-naechster>\n' + '\n'.join(karten) + '\n      </div>')
     return '\n'.join(aus)
 
@@ -449,7 +460,7 @@ def gruppentermine(daten, name):
               '          %s\n'
               '          <span class="termin-was"><strong>%s</strong><span>%s</span></span>\n'
               '          %s\n'
-              '        </a></li>' % (t.beginn, e(a.link), blatt(t), dauer(t), e(a.titel), stand(t))
+              '        </a></li>' % (t.bis, e(a.link), blatt(t), dauer(t), e(a.titel), stand(t))
               for a in daten['gruppen'] if re.search(KARTEN[name][1], a.titel, re.I) for t in a.termine[:5]]
     if not reihen:
         return '<p class="termine-leer">Gerade ist nichts geplant. Neue Termine folgen.</p>'
