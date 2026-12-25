@@ -951,18 +951,24 @@
     }
     const lektionen = Kurs.alleLektionen(kurs);
     const summe = { folien: 0, eingesprochen: 0, geaendert: 0 };
+    const fehlen = [];
     /* Eine Lektion nach der anderen: GitHub mag nicht hundert Anfragen auf einmal */
     for (const karte of module.querySelectorAll('.lektion-karte')) {
       const link = karte.querySelector('a.lektion-titel');
       const id = link && new URL(link.href).searchParams.get('id');
       const l = lektionen.find(function (x) { return x.id === id; });
-      const zahl = l ? await zaehleLektion(kurs, l) : null;
+      const zahl = l && await zaehleLektion(kurs, l).catch(function (e) {
+        console.warn('Lektion nicht geladen:', id, e);
+        fehlen.push(l.nummer || l.titel);
+        return null;
+      });
       if (!zahl) continue;
       zeigeZahl(karte, zahl);
       Object.keys(summe).forEach(function (k) { summe[k] += zahl[k]; });
     }
     text.textContent = 'Aufnahmemodus: In diesem Kurs ' + (summe.eingesprochen === 1 ? 'ist 1' : 'sind ' + summe.eingesprochen) + ' von ' + summe.folien + ' Folien eingesprochen. ' +
       (summe.geaendert ? 'Neu einzusprechen, weil sich der Text seither geändert hat: ' + summe.geaendert + '. ' : '') +
+      (fehlen.length ? 'Nicht mitgezählt, weil sie gerade nicht luden: ' + fehlen.join(', ') + '. Lade die Seite dafür neu. ' : '') +
       'Öffne eine Lektion und sprich Folie für Folie ein.';
   }
 

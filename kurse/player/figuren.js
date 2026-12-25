@@ -1080,10 +1080,11 @@ window.Figuren = (function () {
     wurzel.querySelectorAll('[data-pruefung]').forEach(kopplePruefung);
     wurzel.querySelectorAll('[data-film]').forEach(koppleFilm);
   }
-  /* Fehlen auf dieser Folie noch Punkte? Wer die Zeichnung aus dem Bild gerollt hat, sieht sie
-     nicht mehr, dann hält sie auch nichts auf. */
+  /* Kommen auf dieser Folie noch Punkte? Nicht mehr, wenn die Zeichnung angehalten oder aus dem Bild
+     gerollt ist. Wer erst nach dem Ton weiterrollt, liest noch: Dann bleibt die Folie stehen, bis die
+     Zeichnung wieder zu sehen ist und ihre Runde beendet. */
   function zeigtNoch(schritt) {
-    return alle.some(function (s) { return s.offen && s.imBild && schritt.contains(s.figure); });
+    return alle.some(function (s) { return s.offen && s.laeuft && s.imBild && schritt.contains(s.figure); });
   }
   /* Für Prüfaufnahmen: eine Figur anhalten und auf einen Zeitpunkt stellen. Gerechnet
      wird in kleinen Schritten von null an, weil manche Szenen sich einschwingen. */

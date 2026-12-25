@@ -253,7 +253,7 @@
     autoSchalter.addEventListener('change', function () {
       automatisch = autoSchalter.checked;
       einstellungen.schreiben('automatisch', automatisch);
-      if (!automatisch) bleibe();
+      bleibe();   // gilt ab dem nächsten Ton: War er schon zu Ende, springt die Folie nicht nachträglich weg
     });
     function platziereOptionen() {
       const r = knopfOptionen.getBoundingClientRect();

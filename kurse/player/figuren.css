@@ -398,7 +398,7 @@
 /* ── Folie „Übung“: Text links, die Zeichnung füllt die ganze rechte Seite ─ */
 .vorfuehrung {
   flex: 1 1 auto;
-  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 9fr); gap: clamp(24px, 3.6vw, 72px);
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 9fr); gap: var(--luecke);
   margin: calc(-1 * var(--rand-y)) calc(-1 * var(--rand-x)) calc(-1 * var(--rand-y)) 0;
 }
 .vorfuehrung-text { display: flex; flex-direction: column; justify-content: center; gap: clamp(10px, 1.9vh, 26px); padding: 12px 0; }
