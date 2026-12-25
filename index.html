@@ -396,7 +396,7 @@
     line-height: 1.3;
     color: var(--blue);
     max-width: 1040px;
-    text-wrap: pretty;
+    text-wrap: balance;
   }
   .intro-rule { height: 1px; background: var(--blue); opacity: 0.15; margin: 44px 0 38px; }
   .intro-cols {
@@ -424,10 +424,9 @@
   }
   /* Aufrecht, nicht kursiv: der grosse kursive Playfair-Satz gehoert Julias
      Versprechen in #julia ("Dein Leben mit Hund kann schoener werden, als du es
-     dir vorgestellt hast."). Dieser Schlusssatz sagt fast dasselbe und stand in
-     derselben Schrift, demselben Schnitt, derselben Farbe und bis auf 2px in
-     derselben Groesse — zwei kursive Playfair-Bloecke auf einer Seite nehmen dem
-     Versprechen die Wirkung (siehe CLAUDE.md, "Playfair-Kursiv ist reserviert"). */
+     dir vorgestellt hast."). Dieser Schlusssatz stand in derselben Schrift,
+     demselben Schnitt, derselben Farbe und bis auf 2px in derselben Groesse —
+     zwei kursive Playfair-Bloecke auf einer Seite nehmen dem Versprechen die Wirkung (siehe CLAUDE.md, "Playfair-Kursiv ist reserviert"). */
   .intro-close {
     font-family: 'Playfair Display', serif;
     font-weight: 600;
@@ -445,7 +444,10 @@
      Raster und der dritte Absatz landete ausserhalb des Kastens (570px Ueberlauf,
      von overflow-x: hidden abgeschnitten). Darum unten 1499.98px. */
   @media (min-width: 1500px) { .intro-cols p:not(:last-child) { break-after: column; } }
-  @media (max-width: 1499.98px) { .intro-cols { column-count: 2; } }
+  @media (max-width: 1499.98px) {
+    .intro-cols { column-count: 2; }
+    .intro-cols p + p { margin-top: 1.1em; }
+  }
   @media (max-width: 900px) {
     .intro-cols { column-count: 1; }
     .intro-cols p { max-width: 620px; }
@@ -997,14 +999,14 @@
 <!-- KURZ VORWEG -->
 <section class="intro-note">
   <p class="section-label">Kurz vorweg</p>
-  <p class="intro-lead">Wenn ein Hund bei dir einzieht, hast du meistens schon ein ziemlich genaues Bild davon, wie euer gemeinsames Leben einmal aussehen soll.</p>
+  <p class="intro-lead">Manchmal ist das größte Abenteuer mit Hund der Weg vor die Haustüre.</p>
   <div class="intro-rule"></div>
   <div class="intro-cols">
-    <p>Und dann stellst du fest: Hundeerziehung ist manchmal ein ziemliches Abenteuer.</p>
-    <p>Man lernt dazu, arbeitet an sich selbst, verlässt immer wieder die eigene Komfortzone – und wächst gemeinsam.</p>
-    <p>Und genau dadurch entstehen oft die Erlebnisse, die man ohne diesen Hund vielleicht niemals gehabt hätte.</p>
+    <p>Erst kommt der Nachbarshund um die Ecke, dann eine Katze. Nach ein paar Minuten brauchst du selbst eine Pause.</p>
+    <p>Was wäre, wenn du damit nicht alleine wärst? Ich zeige dir, was in deinem Hund vorgeht und was ihm in so einem Moment hilft.</p>
+    <p>Und plötzlich ist dann auf deinem Spaziergang das Café auch nicht mehr weit. Oder die Wanderung, auf die du dich schon so lange freust.</p>
   </div>
-  <p class="intro-close">Denn das Leben mit Hund kann noch viel schöner sein, als du es dir vorgestellt hast.</p>
+  <p class="intro-close">Fangen wir aber erst mal mit der Haustüre an.</p>
 </section>
 
 <!-- SERVICES -->
