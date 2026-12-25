@@ -28,6 +28,8 @@
      <ul data-pruefung><li><button data-zustand="…">…   Antippen zeigt den Zustand
      <div data-film> mit je einem Radioknopf zu den Phasen: Wer den Film anhält, hat gewählt
    Ohne Bedienleiste ist das ganze Bild ein Knopf, der die Bewegung anhält.
+   Der Abspieler blättert erst weiter, wenn die Zeichnung jeden Punkt der Liste einmal
+   gezeigt hat: zeigtNoch(schritt) fragt danach, figur:bereit meldet das Ende der Runde.
 
    Eine Szene ist { rahmen, baue(svg, wahl) } und bei Bedarf phasen (Beginn je
    Schritt, am Ende die Länge) und stand (Sekunden je Zustand). baue liefert
@@ -859,7 +861,7 @@ window.Figuren = (function () {
     schmal.addEventListener('change', rahme);
 
     const s = {
-      figure: figure, svg: svg, szene: szene, zeit: Number(wahl.beginn) || 0, laeuft: true, tempo: Number(wahl.tempo) || 1, imBild: false,
+      figure: figure, svg: svg, szene: szene, zeit: Number(wahl.beginn) || 0, laeuft: true, tempo: Number(wahl.tempo) || 1, imBild: false, offen: false,
       stand: { zustand: wahl.zustand || '', seit: 0, blick: {}, an: {} }, zeichne: null, nach: null, zeigePause: function () {}
     };
     (wahl.blick || '').split(' ').filter(Boolean).forEach(function (b) { s.stand.blick[b] = true; });
@@ -941,6 +943,13 @@ window.Figuren = (function () {
     return leiste;
   }
 
+  /* s.offen: Die Zeichnung hat noch nicht jeden Punkt der Liste gezeigt, der Abspieler wartet
+     mit dem Weiterblättern. Wer selbst antippt, beendet die Runde. */
+  function beendeRunde(s) {
+    if (!s.offen) return;
+    s.offen = false;
+    s.figure.dispatchEvent(new CustomEvent('figur:bereit', { bubbles: true }));
+  }
   /* Trainingsschritte in der Textspalte laufen mit den Phasen der Szene mit;
      Antippen springt zum Schritt. */
   function koppleSchritte(liste) {
@@ -949,8 +958,11 @@ window.Figuren = (function () {
     const phasen = s.szene.phasen;
     const runde = phasen[phasen.length - 1];
     const punkte = Array.from(liste.children);
+    const ende = s.zeit + runde;
+    s.offen = true;
     punkte.forEach(function (li, i) {
       li.querySelector('button').addEventListener('click', function () {
+        s.offen = false;
         s.zeit = Math.floor(s.zeit / runde) * runde + phasen[i] + 0.05;
         schalte(s, true);
       });
@@ -958,6 +970,7 @@ window.Figuren = (function () {
     s.nach = function () {
       const t = rest(s.zeit, runde);
       punkte.forEach(function (li, i) { li.classList.toggle('laeuft', t >= phasen[i] && t < phasen[i + 1]); });
+      if (s.zeit >= ende) beendeRunde(s);
     };
   }
   /* Punkte zum Antippen, etwa im Qualitätscheck: Die Zeichnung zeigt den Zustand.
@@ -975,15 +988,18 @@ window.Figuren = (function () {
       s.stand.seit = 0;
     };
     punkte.forEach(function (b, i) {
-      b.addEventListener('click', function () { selbst = true; schalte(s, true); waehle(i); });
+      b.addEventListener('click', function () { selbst = true; s.offen = false; schalte(s, true); waehle(i); });
     });
+    s.offen = punkte.length > 1;
     waehle(0);
     const tipp = document.createElement('p');
     tipp.className = 'tipp';
     tipp.textContent = 'Tippe einen Punkt an, dann siehst du ihn am Hund.';
     liste.after(tipp);
     s.nach = function () {
-      if (!selbst && punkte.length > 1 && s.stand.seit > (s.szene.stand || 4)) waehle((nr + 1) % punkte.length);
+      if (selbst || punkte.length < 2 || s.stand.seit <= (s.szene.stand || 4)) return;
+      if (nr === punkte.length - 1) beendeRunde(s);
+      waehle((nr + 1) % punkte.length);
     };
   }
 
@@ -1064,6 +1080,11 @@ window.Figuren = (function () {
     wurzel.querySelectorAll('[data-pruefung]').forEach(kopplePruefung);
     wurzel.querySelectorAll('[data-film]').forEach(koppleFilm);
   }
+  /* Fehlen auf dieser Folie noch Punkte? Wer die Zeichnung aus dem Bild gerollt hat, sieht sie
+     nicht mehr, dann hält sie auch nichts auf. */
+  function zeigtNoch(schritt) {
+    return alle.some(function (s) { return s.offen && s.imBild && schritt.contains(s.figure); });
+  }
   /* Für Prüfaufnahmen: eine Figur anhalten und auf einen Zeitpunkt stellen. Gerechnet
      wird in kleinen Schritten von null an, weil manche Szenen sich einschwingen. */
   function stelleAuf(figure, zeit, zustand) {
@@ -1079,7 +1100,7 @@ window.Figuren = (function () {
 
   return {
     szene: function (name, inhalt) { szenen[name] = inhalt; }, szenen: szenen,
-    starte: starte, stelleAuf: stelleAuf, alle: alle,
+    starte: starte, zeigtNoch: zeigtNoch, stelleAuf: stelleAuf, alle: alle,
     /* Baukasten für die Szenen */
     GRAD: GRAD, BODEN: BODEN, MASS: MASS, PFOTEN: PFOTEN, SITZ: SITZ, PLATZ: PLATZ, GANGART: GANGART, NEUTRAL: NEUTRAL, WEITE_MENSCH: WEITE_MENSCH, wenigBewegung: wenigBewegung,
     rund: rund, mische: mische, grenze: grenze, weich: weich, rest: rest, spur: spur, fenster: fenster,

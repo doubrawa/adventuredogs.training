@@ -7,7 +7,8 @@
    Jede <section class="schritt"> ist ein Schritt; der erste ist das
    Deckblatt. data-art bestimmt die Rolle:
      titel      Deckblatt, ohne Steuerleiste
-     hoeren     Bild und Ton; ist der Ton zu Ende, geht es von selbst weiter
+     hoeren     Bild und Ton; ist der Ton zu Ende und jeder Punkt der Liste einmal gezeigt,
+                geht es von selbst weiter – außer jemand hat auf der Folie etwas angetippt
      uebung     Mitmachen; wartet, bis man selbst auf „Weiter“ tippt
      abschluss  letzter Schritt
    data-ton nennt die Aufnahme, <p class="sprechtext"> den Text dazu. Derselbe
@@ -41,6 +42,13 @@
     function insBild(el) {
       if (!el) return;
       requestAnimationFrame(function () { el.scrollIntoView({ block: 'nearest', behavior: wenigBewegung ? 'auto' : 'smooth' }); });
+    }
+    /* Verschwindet der Knopf, der eben gedrückt wurde, bekommt der nächste Inhalt den Fokus.
+       Sonst fangen Tastatur und Vorleseprogramm wieder am Seitenanfang an. */
+    function fokusAuf(el) {
+      if (!el) return;
+      if (!el.matches('a, button, input, textarea')) el.tabIndex = -1;
+      el.focus({ preventScroll: true });
     }
 
     /* ── Vorlagen einsetzen: eine Szene, mehrere Aufbaustufen ──────────────── */
@@ -80,6 +88,8 @@
     let aktuell = -1;
     let wiedergabe = false;      // läuft die Lektion „mit Ton“? Pause schaltet das ab
     let weiterTimer = 0;
+    let tonEnde = 0;             // wann der Ton dieser Folie zu Ende war; 0: noch nicht, oder jemand hat eingegriffen
+    let angetippt = false;       // auf dieser Folie etwas angetippt: Dann bleibt sie stehen
     let suchtGerade = false;
     let tempo = Number(einstellungen.lesen('tempo', 1)) || 1;
     let automatisch = einstellungen.lesen('automatisch', true) !== false;
@@ -127,9 +137,45 @@
       const versuch = ton.play();
       if (versuch && versuch.catch) versuch.catch(function () { setzeSpielt(false); });
     }
-    function ladeTon(schritt) {
+    /* Bei Übungen geht der Text nach dem Ton weg (body.ton-fertig in lernseite.css). Der Knopf
+       „Text“ zeigt immer, ob der Text gerade dasteht. */
+    function setzeTonFertig(fertig) {
+      body.classList.toggle('ton-fertig', fertig);
+      zeigeTextknopf();
+    }
+    function textPausiert() {
+      return body.dataset.modus === 'beides' && body.dataset.art === 'uebung' && body.classList.contains('ton-fertig');
+    }
+    function zeigeTextknopf() {
+      knopfText.setAttribute('aria-pressed', String(body.dataset.modus !== 'anhoeren' && !textPausiert()));
+    }
+
+    /* Von selbst weiter: frühestens 1,2 Sekunden nach dem Ton und erst, wenn die Zeichnung jeden
+       Punkt ihrer Liste einmal gezeigt hat (figuren.js meldet das mit figur:bereit). In einem
+       verdeckten Tab stehen die Zeichnungen still, dort zählt nur der Ton. */
+    function bleibe() {
+      tonEnde = 0;
       clearTimeout(weiterTimer);
-      body.classList.remove('ton-fertig');
+    }
+    function vielleichtWeiter() {
+      const s = schritte[aktuell];
+      if (!tonEnde || angetippt || !automatisch || Kurs.aufnahme || s.dataset.art !== 'hoeren' || aktuell === letzter) return;
+      if (!doc.hidden && window.Figuren && window.Figuren.zeigtNoch(s)) return;
+      clearTimeout(weiterTimer);
+      weiterTimer = setTimeout(function () { zeige(aktuell + 1); }, Math.max(0, 1200 - (performance.now() - tonEnde)));
+    }
+    doc.addEventListener('figur:bereit', vielleichtWeiter);
+    doc.addEventListener('visibilitychange', vielleichtWeiter);
+    /* Wer einen Punkt, einen Knopf oder die Zeichnung antippt, schaut sich etwas an und geht selbst weiter */
+    doc.addEventListener('click', function (ev) {
+      if (!ev.target.closest('button, a, input, label, summary') || ev.target.closest('.schritt') !== schritte[aktuell]) return;
+      angetippt = true;
+      bleibe();
+    });
+
+    function ladeTon(schritt) {
+      bleibe();
+      setzeTonFertig(false);
       ton.pause();
       const quelle = schritt.dataset.ton;
       steuerung.classList.toggle('ohne-ton', !quelle);
@@ -148,18 +194,16 @@
       if (wiedergabe && !Kurs.aufnahme) spiele();
     }
 
-    ton.addEventListener('play', function () { setzeSpielt(true); body.classList.remove('ton-fertig'); });
+    ton.addEventListener('play', function () { setzeSpielt(true); setzeTonFertig(false); });
     ton.addEventListener('pause', function () { setzeSpielt(false); });
     ton.addEventListener('timeupdate', zeigeZeit);
     ton.addEventListener('loadedmetadata', zeigeZeit);
     ton.addEventListener('durationchange', zeigeZeit);
     ton.addEventListener('ended', function () {
       setzeSpielt(false);
-      body.classList.add('ton-fertig');
-      const s = schritte[aktuell];
-      if (automatisch && !Kurs.aufnahme && s && s.dataset.art === 'hoeren' && aktuell < letzter) {
-        weiterTimer = setTimeout(function () { zeige(aktuell + 1); }, 1200);
-      }
+      setzeTonFertig(true);
+      tonEnde = performance.now();
+      vielleichtWeiter();
     });
     ton.addEventListener('error', function () {
       if (!ton.getAttribute('src')) return;
@@ -167,17 +211,17 @@
       zeitGesamt.textContent = '';
     });
 
-    function anhalten() { wiedergabe = false; clearTimeout(weiterTimer); ton.pause(); }
+    function anhalten() { wiedergabe = false; bleibe(); ton.pause(); }
 
     knopfSpielen.addEventListener('click', function () {
-      clearTimeout(weiterTimer);
+      bleibe();
       if (liest()) { waehleModus('beides'); return; }
       if (!ton.getAttribute('src')) return;
       if (ton.paused) { wiedergabe = true; spiele(); } else { wiedergabe = false; ton.pause(); }
     });
     regler.addEventListener('input', function () {
       suchtGerade = true;
-      clearTimeout(weiterTimer);
+      bleibe();
       ton.currentTime = Number(regler.value);
       zeigeZeit();
     });
@@ -209,7 +253,7 @@
     autoSchalter.addEventListener('change', function () {
       automatisch = autoSchalter.checked;
       einstellungen.schreiben('automatisch', automatisch);
-      if (!automatisch) clearTimeout(weiterTimer);
+      if (!automatisch) bleibe();
     });
     function platziereOptionen() {
       const r = knopfOptionen.getBoundingClientRect();
@@ -247,17 +291,17 @@
     function liest() { return body.dataset.modus === 'lesen'; }
     function zeigeModus(name) {
       body.dataset.modus = name;
-      knopfText.setAttribute('aria-pressed', String(name !== 'anhoeren'));
+      zeigeTextknopf();
       doc.querySelectorAll('.modus-wahl input').forEach(function (k) { k.checked = k.value === name; });
       setzeSpielt(!ton.paused);
     }
     function waehleModus(name) {
       const lasVorher = liest();
       einstellungen.schreiben('modus', name);
+      body.classList.remove('ton-fertig');   // sonst bliebe der Text einer Übung nach dem Ton weg
       zeigeModus(name);
       if (liest()) {
         anhalten();
-        body.classList.remove('ton-fertig');   // sonst bliebe der Text einer Übung nach dem Ton weg
       } else if (lasVorher && ton.getAttribute('src')) {
         wiedergabe = true;
         spiele();
@@ -297,7 +341,10 @@
       knoepfe.prepend(baueModusWahl('modus-deckblatt'));
       knoepfe.append(hinweis);
     }
-    knopfText.addEventListener('click', function () { waehleModus(body.dataset.modus === 'beides' ? 'anhoeren' : 'beides'); });
+    knopfText.addEventListener('click', function () {
+      if (textPausiert()) setzeTonFertig(false);   // Übung nach dem Ton: den Text zurückholen, die Wahl für den Kurs bleibt
+      else waehleModus(body.dataset.modus === 'beides' ? 'anhoeren' : 'beides');
+    });
     /* Beim Einsprechen gibt es nichts zu wählen: Den Text zeigt dort die Aufnahmeleiste */
     if (Kurs.aufnahme) {
       zeigeModus('beides');
@@ -321,6 +368,7 @@
       neu.classList.toggle('ohne-auftritt', gleicheSzene);
       neu.classList.add('aktiv');
       aktuell = n;
+      angetippt = false;
       body.dataset.art = neu.dataset.art || 'hoeren';
 
       Array.from(leiste.children).forEach(function (b, i) {
@@ -351,10 +399,7 @@
 
       ladeTon(neu);
       window.scrollTo(0, 0);
-      if (fokusWarDrin) {
-        const kopf = neu.querySelector('h1, h2');
-        if (kopf) { kopf.tabIndex = -1; kopf.focus({ preventScroll: true }); }
-      }
+      if (fokusWarDrin) fokusAuf(neu.querySelector('h1, h2'));
       ansage.textContent = n ? 'Schritt ' + n + ' von ' + letzter + ': ' + (neu.dataset.titel || '') : '';
       doc.dispatchEvent(new CustomEvent('lernseite:schritt', { detail: { nummer: n, schritt: neu } }));
     }
@@ -439,6 +484,7 @@
         merken();
         hinweis.textContent = '';
         darstellen();
+        fokusAuf(fazit || stand);
         insBild(fazit);
       });
       if (nochmal) nochmal.addEventListener('click', function () {
@@ -446,6 +492,7 @@
         merken();
         hinweis.textContent = '';
         darstellen();
+        fokusAuf(punkte[0]);
       });
       darstellen();
     });
@@ -540,8 +587,7 @@
       knopfNaechster.addEventListener('click', function () {
         index += 1;
         darstellen();
-        const ziel = index < faelle.length ? faelle[index].querySelector('.fall-text') : ergebnis.querySelector('.ergebnis-zahl');
-        if (ziel) { ziel.tabIndex = -1; ziel.focus({ preventScroll: true }); }
+        fokusAuf(index < faelle.length ? faelle[index].querySelector('.fall-text') : ergebnis.querySelector('.ergebnis-zahl'));
         insBild(index < faelle.length ? faelle[index] : ergebnis);
       });
       knopfNeu.addEventListener('click', function () {
@@ -549,6 +595,8 @@
         index = 0;
         speicher.schreiben(schluessel, antworten);
         darstellen();
+        fokusAuf(faelle[0].querySelector('.fall-text'));
+        insBild(faelle[0]);
       });
       darstellen();
     });
@@ -556,8 +604,9 @@
     /* ── Gemeinsamer Ablauf von .auswahl und .reihenfolge ──────────────────── */
     /* Teile antippen (an und wieder aus, in der Reihenfolge des Tippens),
        prüfen, neu anfangen. Der Stand { wahl, geprueft } bleibt im Speicher;
-       darstellen(stand, teile) malt ihn je nach Baustein. */
-    function antippBaustein(box, art, teile, darstellen) {
+       darstellen(stand, teile) malt ihn je nach Baustein. gilt(stand) sagt, ob ein
+       gemerkter Stand noch zur Übung passt; ohne gilt passt jeder. */
+    function antippBaustein(box, art, teile, darstellen, gilt) {
       const schritt = box.closest('.schritt');
       const nr = Array.from(schritt.querySelectorAll('.' + art)).indexOf(box);
       const schluessel = art + ':' + kennung(schritt) + ':' + nr;
@@ -574,7 +623,8 @@
         const wahl = z.wahl.filter(function (i, pos) {
           return Number.isInteger(i) && i >= 0 && i < teile.length && z.wahl.indexOf(i) === pos;
         });
-        return { wahl: wahl, geprueft: z.geprueft === true };
+        const stand = { wahl: wahl, geprueft: z.geprueft === true };
+        return !gilt || gilt(stand) ? stand : frisch();
       }
       let zustand = pruefe(speicher.lesen(schluessel, null));
       function merken() {
@@ -592,11 +642,13 @@
       if (bedienung.pruefen) bedienung.pruefen.addEventListener('click', function () {
         zustand.geprueft = true;
         merken();
+        fokusAuf(bedienung.stand || bedienung.fazit);
         insBild(bedienung.fazit || box);
       });
       if (bedienung.neu) bedienung.neu.addEventListener('click', function () {
         zustand = frisch();
         merken();
+        fokusAuf(teile[0]);
       });
       darstellen(zustand, bedienung);
     }
@@ -672,7 +724,9 @@
         const ordnung = z.geprueft
           ? ursprung.slice().sort(function (a, b) { return Number(a.dataset.position) - Number(b.dataset.position); })
           : ursprung;
-        ordnung.forEach(function (g) { liste.appendChild(g.closest('li') || g); });
+        /* Nur umhängen, wenn sich die Folge ändert: Beim Umhängen geht der Fokus verloren */
+        const zeilen = ordnung.map(function (g) { return g.closest('li') || g; });
+        if (zeilen.some(function (z, i) { return liste.children[i] !== z; })) liste.append(...zeilen);
         let anRichtigerStelle = 0;
         ursprung.forEach(function (g, i) {
           const platz = z.wahl.indexOf(i);
@@ -695,6 +749,9 @@
             : z.wahl.length + ' von ' + ursprung.length + ' eingeordnet';
         }
         if (teil.fazit) teil.fazit.hidden = !z.geprueft;
+      }, function (z) {
+        /* Kam seit dem Prüfen ein Glied dazu, beginnt die Übung neu */
+        return !z.geprueft || z.wahl.length === ursprung.length;
       });
     });
 

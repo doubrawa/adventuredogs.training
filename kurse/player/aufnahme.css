@@ -91,7 +91,7 @@ body.aufnahmemodus .untertitel { display: none; }
 }
 .aufnahme-band-text { flex: 1 1 320px; margin: 0; font-size: 15px; }
 .lektion-aufnahmen {
-  grid-column: 2; justify-self: start; margin-top: 6px; padding: 3px 11px; border-radius: 999px;
+  grid-column: 2; justify-self: start; margin-top: 6px; padding: 3px 11px; border-radius: 14px;
   font-size: 13px; font-weight: 600; color: var(--earth-dk); background: var(--nein-flaeche);
 }
 .lektion-aufnahmen.fertig { color: var(--accent-dk); background: var(--ja-flaeche); }

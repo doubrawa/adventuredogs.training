@@ -59,6 +59,26 @@
     Kurs.verlinke(document);
   }
 
+  /* Ohne Zeichnungen bleibt die Lektion benutzbar: Text, Ton und Übungen stehen in ihr selbst.
+     Statt der Bilder kommt dann ein Hinweis auf das Deckblatt. */
+  async function ladeZeichnungen(kurs, artikel) {
+    if (!artikel || !artikel.querySelector('[data-figur]')) return;
+    try {
+      await Kurs.ladeFiguren(kurs);
+    } catch (e) {
+      console.error(e);
+      document.body.classList.add('ohne-zeichnung');
+    }
+  }
+  function zeigeZeichnungen() {
+    if (!document.body.classList.contains('ohne-zeichnung')) {
+      if (window.Figuren) window.Figuren.starte(buehne);
+      return;
+    }
+    const knoepfe = buehne.querySelector('.titel-knoepfe');
+    if (knoepfe) knoepfe.before(element('p', 'zeichnung-fehlt', 'Die Zeichnungen ließen sich gerade nicht laden. Text, Ton und Übungen gehen trotzdem. Lade die Seite später neu, dann sind sie wieder da.'));
+  }
+
   function fehler(titel, text) {
     document.body.dataset.art = 'fehler';
     buehne.textContent = '';
@@ -96,8 +116,7 @@
       const geladen = await Promise.all([
         Kurs.ladeArtikel(kurs, lektion).then(async function (a) {
           weiter();
-          /* Zeichnungen gleich mitladen, damit sie mit ihrer Folie da sind */
-          if (a && a.querySelector('[data-figur]')) await Kurs.ladeFiguren(kurs);
+          await ladeZeichnungen(kurs, a);   // gleich mit, damit sie mit ihrer Folie da sind
           return a;
         }),
         Kurs.dateien(kurs, lektion, null, weiter)
@@ -114,7 +133,7 @@
       einsetzen(artikel, lektion, liste);
       window.Lernseite.starte(document.body.dataset.lektion);
       Kurs.bindeStriche(buehne);   // nach dem Start: Dann stehen auch die Vorlagen schon auf den Folien
-      if (window.Figuren) window.Figuren.starte(buehne);
+      zeigeZeichnungen();
     } catch (e) {
       console.error(e);
       fehler('Die Lektion ließ sich nicht starten', 'Lade die Seite bitte neu. Bleibt es dabei, schreib Julia kurz, welche Lektion es war.');

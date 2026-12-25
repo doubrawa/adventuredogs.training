@@ -9,8 +9,8 @@
    Bedienung (entschieden am 15.12.2026): R startet und stoppt. Danach spielt
    die Aufnahme sofort ab, schon gekürzt und angeglichen (aufnahme-klang.js).
    Enter übernimmt, R nimmt noch einmal auf, die Pfeiltasten wechseln die
-   Folie, die Leertaste spielt nur ab. Während einer Aufnahme bleibt die Folie
-   stehen.
+   Folie, die Leertaste spielt nur ab. Wer mit Tab auf einen anderen Knopf geht,
+   drückt mit Enter diesen. Während einer Aufnahme bleibt die Folie stehen.
 
    Gespeichert wird im privaten Repo doubrawa/adventuredogs.training-aufnahmen
    über die GitHub-API, mit einem Aufnahmeschlüssel je Sprecherin
@@ -158,6 +158,18 @@
     });
   }
   async function holeBlob(sha) { return ausBase64((await api('GET', 'git/blobs/' + sha)).content); }
+  /* Angaben zu einer Aufnahme (<NN>.json). Ein Blob ändert sich nie, darum reicht einmal holen je
+     Sitzung: Die Übersicht braucht die Angaben aller Lektionen. */
+  async function holeInfo(sha) {
+    const merker = 'adk-aufnahme:info:' + sha;
+    try {
+      const da = sessionStorage.getItem(merker);
+      if (da) return JSON.parse(da);
+    } catch (e) { /* gesperrt: dann eben holen */ }
+    const info = JSON.parse(new TextDecoder().decode(await holeBlob(sha)));
+    try { sessionStorage.setItem(merker, JSON.stringify(info)); } catch (e) { /* gesperrt oder voll */ }
+    return info;
+  }
 
   /* Stand im Repo für diesen Kurs: '<lektion>/<NN>' → { ton, info } (Einträge des Baums) */
   let stand = Object.create(null);
@@ -190,7 +202,8 @@
 
   /* Eine Übernahme als ein Commit: Rohaufnahme und .json; eine ältere Fassung
      derselben Folie in einem anderen Format fällt dabei weg. Hat jemand
-     anderes inzwischen gespeichert, beginnt der Commit neu auf dessen Stand. */
+     anderes inzwischen gespeichert, beginnt der Commit neu auf dessen Stand.
+     Ergebnis: { info, tonSha }. */
   async function speichere(probe, lektionsId) {
     const folie = probe.folie;
     const ordner = Kurs.KURS + '/' + lektionsId;
@@ -229,13 +242,21 @@
       }
     }
     stand[lektionsId + '/' + folie.nr] = { ton: { path: ordner + '/' + name, sha: roh.sha }, info: { path: ordner + '/' + folie.nr + '.json' } };
-    return info;
+    return { info: info, tonSha: roh.sha };
   }
 
   /* ── Texte ─────────────────────────────────────────────────────────────── */
   function textVon(el) { return el ? el.textContent.replace(/\s+/g, ' ').trim() : ''; }
   function kanonisch(text) { return String(text || '').normalize('NFC').replace(WEICHES_TRENNZEICHEN, '').replace(/\s+/g, ' ').trim(); }
   function gleicherText(a, b) { return kanonisch(a) === kanonisch(b); }
+  /* Folien mit Ton: Nummer der Aufnahme (07 aus ton/07.mp3) und das Element des Sprechtexts */
+  function tonFolien(schritte, attribut) {
+    return Array.from(schritte).map(function (schritt, index) {
+      const datei = schritt.getAttribute(attribut);
+      const nr = datei && (/(\d+)\.[a-z0-9]+$/i.exec(datei) || [])[1];
+      return nr ? { schritt: schritt, index: index, datei: datei, nr: nr, sprech: schritt.querySelector('.sprechtext') } : null;
+    }).filter(Boolean);
+  }
   function kurzDatum(iso) {
     const d = new Date(iso);
     return isNaN(d) ? '' : d.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' });
@@ -339,6 +360,7 @@
         geraet.schreib('mikrofon', mikrofonWahl.value);
         mikrofonAus();
       }
+      geraet.schreib('mikrofon-name', mikrofonWahl.selectedOptions[0].dataset.name);
       dialog.close();
       const danach = nachDialog;
       nachDialog = null;
@@ -350,20 +372,30 @@
     teileDialog.fehler.hidden = !text;
   }
   async function fuelleMikrofone() {
+    zeigeMikrofone([]);
+    try {
+      zeigeMikrofone((await navigator.mediaDevices.enumerateDevices()).filter(function (g) { return g.kind === 'audioinput' && g.deviceId && g.deviceId !== 'default'; }));
+    } catch (e) { /* ohne Liste bleiben der Standard und das gemerkte Mikrofon */ }
+  }
+  /* Ohne Freigabe nennt der Browser keine Geräte, und ein ausgestecktes fehlt in der Liste. Das
+     gemerkte steht trotzdem da, sonst ginge die Wahl beim Speichern verloren. */
+  function zeigeMikrofone(geraete) {
     const wahl = teileDialog.mikrofonWahl;
-    wahl.textContent = '';
-    const standard = element('option', '', 'Standard des Systems');
-    standard.value = '';
-    wahl.appendChild(standard);
-    let geraete = [];
-    try { geraete = (await navigator.mediaDevices.enumerateDevices()).filter(function (g) { return g.kind === 'audioinput' && g.deviceId && g.deviceId !== 'default'; }); } catch (e) { /* ohne Liste bleibt der Standard */ }
-    geraete.forEach(function (g, i) {
-      const option = element('option', '', g.label || 'Mikrofon ' + (i + 1));
-      option.value = g.deviceId;
+    const gemerkt = geraet.lies('mikrofon');
+    const dazu = function (id, text, name) {
+      const option = element('option', '', text);
+      option.value = id;
+      option.dataset.name = name;
       wahl.appendChild(option);
-    });
-    wahl.value = geraet.lies('mikrofon');
-    if (wahl.value !== geraet.lies('mikrofon')) wahl.value = '';
+    };
+    wahl.textContent = '';
+    dazu('', 'Standard des Systems', '');
+    geraete.forEach(function (g, i) { dazu(g.deviceId, g.label || 'Mikrofon ' + (i + 1), g.label); });
+    if (gemerkt && !geraete.some(function (g) { return g.deviceId === gemerkt; })) {
+      const name = geraet.lies('mikrofon-name');
+      dazu(gemerkt, (name || 'Zuletzt gewähltes Mikrofon') + (geraete.length ? ' (nicht angeschlossen)' : ''), name);
+    }
+    wahl.value = gemerkt;
   }
   /* namen: wer in dieser Lektion spricht (leer: ohne Auswahl, etwa auf der Übersicht) */
   function oeffneDialog(namen, danach) {
@@ -396,6 +428,7 @@
 
   /* ── Mikrofon und Pegel ────────────────────────────────────────────────── */
   let strom = null;
+  let ersatzMikrofon = false;   // das gewählte ist nicht angeschlossen, es nimmt das des Systems auf
   let kontext = null;
   let messer = null;
   let pegelLaeuft = false;
@@ -403,17 +436,19 @@
 
   function stromLebt() { return !!strom && strom.getAudioTracks().some(function (t) { return t.readyState === 'live'; }); }
   async function mikrofon() {
-    if (stromLebt()) return strom;
+    if (stromLebt() && !ersatzMikrofon) return strom;
+    mikrofonAus();
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) throw Object.assign(new Error('ohne Aufnahme'), { name: 'NichtUnterstuetzt' });
     /* Ohne die Hilfen des Browsers: Sie dämpfen Pausen weg und färben die Stimme */
     const wunsch = { echoCancellation: false, noiseSuppression: false, autoGainControl: false, channelCount: 1 };
     const gewaehlt = geraet.lies('mikrofon');
+    ersatzMikrofon = false;
     try {
       strom = await navigator.mediaDevices.getUserMedia({ audio: gewaehlt ? Object.assign({ deviceId: { exact: gewaehlt } }, wunsch) : wunsch });
     } catch (e) {
       if (!gewaehlt || (e.name !== 'OverconstrainedError' && e.name !== 'NotFoundError')) throw e;
-      geraet.schreib('mikrofon', '');   // das gewählte Mikrofon gibt es nicht mehr
       strom = await navigator.mediaDevices.getUserMedia({ audio: wunsch });
+      ersatzMikrofon = true;   // die Wahl bleibt: Beim nächsten Mal steckt es vielleicht wieder
     }
     const Kontext = window.AudioContext || window.webkitAudioContext;
     if (!kontext) kontext = new Kontext();
@@ -567,7 +602,7 @@
     if (s === 'platzhalter') leiste.stand.textContent = 'Platzhalterstimme';
     else if (s === 'eigen') leiste.stand.textContent = 'Eigene Aufnahme · ' + kurzDatum(folie.info.aufgenommen) + (folie.info.sprecher ? ' · ' + folie.info.sprecher : '');
     else leiste.stand.textContent = 'Text seit der Aufnahme geändert · neu einsprechen';
-    if (folie.laedt) leiste.stand.textContent += ' · lädt …';
+    if (folie.laedt && folie.laedt === folie.tonSha) leiste.stand.textContent += ' · lädt …';
     leiste.fremd.hidden = !ich || ich === folie.stimme;
     leiste.fremd.textContent = 'Diese Folie spricht ' + folie.stimme;
     leiste.text.textContent = folie.text;
@@ -625,7 +660,8 @@
     zustand = 'nimmt-auf';
     beginn = performance.now();
     uhr = setInterval(zeigeZeit, 250);
-    meldung('Aufnahme läuft. R stoppt.');
+    if (ersatzMikrofon) meldung('Dein gewähltes Mikrofon ist nicht angeschlossen, es läuft das Standardmikrofon. R stoppt.', 'warnung');
+    else meldung('Aufnahme läuft. R stoppt.');
     zeichne();
   }
 
@@ -696,13 +732,10 @@
     vorschau.pause();
     zeichne();
     try {
-      const info = await speichere(p, seite.lektionsId);
-      const folie = p.folie;
-      if (folie.tonAdresse && folie.tonAdresse !== p.adresse) URL.revokeObjectURL(folie.tonAdresse);
-      folie.info = info;
-      folie.tonAdresse = p.adresse;   // spielt ab jetzt im Aufnahmemodus statt der Platzhalterstimme
-      folie.schritt.dataset.ton = p.adresse;
-      seite.st.tonNeu(folie.schritt);
+      const gespeichert = await speichere(p, seite.lektionsId);
+      p.folie.info = gespeichert.info;
+      p.folie.tonSha = gespeichert.tonSha;
+      spieleAufnahme(p.folie, gespeichert.tonSha, p.adresse);   // ab jetzt im Aufnahmemodus statt der Platzhalterstimme
       probe = null;
       zustand = 'bereit';
       meldung('Gespeichert. Im Kurs ist die Aufnahme nach dem nächsten Veröffentlichen zu hören.');
@@ -746,7 +779,7 @@
       const platz = stand[seite.lektionsId + '/' + folie.nr];
       if (!eingesprochen(platz)) return;
       try {
-        folie.info = JSON.parse(new TextDecoder().decode(await holeBlob(platz.info.sha)));
+        folie.info = await holeInfo(platz.info.sha);
         folie.tonSha = platz.ton.sha;
       } catch (e) {
         console.warn('Angaben zur Aufnahme nicht lesbar:', platz.info.path, e);
@@ -755,22 +788,31 @@
     zeichne();
     holeTon(aktuelleFolie());
   }
+  /* tonSha: die Aufnahme, die zur Folie gehört; spielt: die, die sie gerade abspielt; laedt: die,
+     die unterwegs ist. Kommt eine an, die inzwischen ersetzt ist, fällt sie weg. */
+  function spieleAufnahme(folie, sha, adresse) {
+    if (folie.tonAdresse) URL.revokeObjectURL(folie.tonAdresse);
+    folie.spielt = sha;
+    folie.tonAdresse = adresse;
+    folie.schritt.dataset.ton = adresse;
+    seite.st.tonNeu(folie.schritt);
+  }
   function holeTon(folie) {
-    if (!folie || !folie.info || !folie.tonSha || folie.tonAdresse || folie.laedt) return;
-    folie.laedt = true;
+    if (!folie || !folie.info || !folie.tonSha || folie.spielt === folie.tonSha || folie.laedt === folie.tonSha) return;
+    const sha = folie.tonSha;
+    const schnitt = folie.info;
+    folie.laedt = sha;
     zeichne();
     (async function () {
       try {
         const Klang = window.AufnahmeKlang;
-        const puffer = await Klang.dekodiere(await holeBlob(folie.tonSha));
-        const wav = Klang.alsWav(Klang.schneide(Klang.mono(puffer), puffer.sampleRate, folie.info), puffer.sampleRate);
-        folie.tonAdresse = URL.createObjectURL(new Blob([wav], { type: 'audio/wav' }));
-        folie.schritt.dataset.ton = folie.tonAdresse;
-        seite.st.tonNeu(folie.schritt);
+        const puffer = await Klang.dekodiere(await holeBlob(sha));
+        const wav = Klang.alsWav(Klang.schneide(Klang.mono(puffer), puffer.sampleRate, schnitt), puffer.sampleRate);
+        if (folie.tonSha === sha) spieleAufnahme(folie, sha, URL.createObjectURL(new Blob([wav], { type: 'audio/wav' })));
       } catch (e) {
         console.warn('Aufnahme nicht abspielbar:', folie.datei, e);
       } finally {
-        folie.laedt = false;
+        if (folie.laedt === sha) folie.laedt = null;
         zeichne();
       }
     })();
@@ -782,7 +824,11 @@
     ladeInfos();
   }
 
+  /* Mit Tab zu einem Knopf gegangen: Dann gelten Enter und Leertaste diesem Knopf. Nach einem Klick
+     mit der Maus gilt weiter, was unten steht: Enter übernimmt. */
+  let mitTab = false;
   function tastatur(ev) {
+    if (ev.key === 'Tab') mitTab = true;
     if (!seite || (dialog && dialog.open)) return;
     if (ev.altKey || ev.ctrlKey || ev.metaKey) return;
     const ziel = ev.target;
@@ -800,14 +846,15 @@
       if (!ev.repeat) nimmAuf();
       return;
     }
-    if (taste === 'Enter' && zustand === 'probe') {
+    const aufKnopf = !!(ziel && ziel.closest && ziel.closest('button, a, summary'));
+    if (taste === 'Enter' && zustand === 'probe' && !(aufKnopf && mitTab)) {
       ev.preventDefault();
       ev.stopPropagation();
       uebernehme();
       return;
     }
     /* Mit einer Probe spielt die Leertaste die Probe, nicht die Folie */
-    if (taste === ' ' && zustand === 'probe' && !(ziel && ziel.closest && ziel.closest('button, a, summary'))) {
+    if (taste === ' ' && zustand === 'probe' && !aufKnopf) {
       ev.preventDefault();
       ev.stopPropagation();
       if (vorschau.paused) vorschau.play().catch(function () {}); else vorschau.pause();
@@ -818,21 +865,17 @@
     await vorbereiten();
     const st = window.Lernseite && window.Lernseite.steuerung;
     if (!st || seite) return;
-    const folien = [];
-    st.schritte.forEach(function (schritt, index) {
-      const datei = schritt.getAttribute('data-ton-datei');
-      const nr = datei && (/(\d+)\.[a-z0-9]+$/i.exec(datei) || [])[1];
-      if (!nr) return;
-      const sprech = schritt.querySelector('.sprechtext');
-      folien.push({
-        schritt: schritt, index: index, datei: datei, nr: nr, titel: schritt.dataset.titel || '',
-        stimme: (sprech && sprech.dataset.sprecher) || STIMME_OHNE_NAMEN, text: textVon(sprech),
-        info: null, tonSha: null, tonAdresse: null, laedt: false
-      });
+    const folien = tonFolien(st.schritte, 'data-ton-datei').map(function (f) {
+      return {
+        schritt: f.schritt, index: f.index, datei: f.datei, nr: f.nr, titel: f.schritt.dataset.titel || '',
+        stimme: (f.sprech && f.sprech.dataset.sprecher) || STIMME_OHNE_NAMEN, text: textVon(f.sprech),
+        info: null, tonSha: null, spielt: null, laedt: null, tonAdresse: null
+      };
     });
     seite = { lektionsId: lektionsId, st: st, folien: folien };
     baueLeiste();
     window.addEventListener('keydown', tastatur, true);
+    window.addEventListener('pointerdown', function () { mitTab = false; }, true);
     document.addEventListener('lernseite:schritt', function () {
       if (zustand === 'nimmt-auf') { stoppe(true); meldung('Aufnahme abgebrochen: Die Folie hat gewechselt.', 'warnung'); }
       else if (zustand === 'wertet-aus') verwerfen = true;
@@ -855,6 +898,31 @@
   }
 
   /* ── Kursübersicht: je Lektion, wie viel schon eingesprochen ist ───────── */
+  /* Hat sich der Text seit der Aufnahme geändert, ist die Folie nicht fertig: So sagt es die
+     Lektion, und so zählt es die Übersicht. null, wenn es die Lektion noch nicht gibt. */
+  async function zaehleLektion(kurs, l) {
+    const artikel = await Kurs.ladeArtikel(kurs, l);
+    if (!artikel) return null;
+    const folien = tonFolien(artikel.querySelectorAll('.schritt'), 'data-ton');
+    const zahl = { folien: folien.length, eingesprochen: 0, geaendert: 0 };
+    await Promise.all(folien.map(async function (f) {
+      const platz = stand[l.id + '/' + f.nr];
+      if (!eingesprochen(platz)) return;
+      zahl.eingesprochen += 1;
+      try {
+        if (!gleicherText((await holeInfo(platz.info.sha)).text, textVon(f.sprech))) zahl.geaendert += 1;
+      } catch (e) {
+        console.warn('Angaben zur Aufnahme nicht lesbar:', platz.info.path, e);
+      }
+    }));
+    return zahl;
+  }
+  function zeigeZahl(karte, zahl) {
+    karte.querySelectorAll('.lektion-aufnahmen').forEach(function (alt) { alt.remove(); });
+    const fertig = zahl.eingesprochen - zahl.geaendert === zahl.folien;
+    karte.appendChild(element('span', 'lektion-aufnahmen' + (fertig ? ' fertig' : ''), zahl.eingesprochen + ' von ' + zahl.folien + ' Folien eingesprochen'));
+    if (zahl.geaendert) karte.appendChild(element('span', 'lektion-aufnahmen', zahl.geaendert + ' davon neu einsprechen: Text geändert'));
+  }
   async function uebersicht(kurs) {
     await vorbereiten();
     const module = document.getElementById('module');
@@ -882,21 +950,20 @@
       return;
     }
     const lektionen = Kurs.alleLektionen(kurs);
-    let gesamt = 0;
-    module.querySelectorAll('.lektion-karte').forEach(function (karte) {
+    const summe = { folien: 0, eingesprochen: 0, geaendert: 0 };
+    /* Eine Lektion nach der anderen: GitHub mag nicht hundert Anfragen auf einmal */
+    for (const karte of module.querySelectorAll('.lektion-karte')) {
       const link = karte.querySelector('a.lektion-titel');
-      if (!link) return;
-      const id = new URL(link.href).searchParams.get('id');
+      const id = link && new URL(link.href).searchParams.get('id');
       const l = lektionen.find(function (x) { return x.id === id; });
-      const fertig = Object.keys(stand).filter(function (k) { return k.indexOf(id + '/') === 0 && eingesprochen(stand[k]); }).length;
-      const anzahl = l && l.medien ? Object.keys(l.medien).filter(function (n) { return /^ton\//.test(n); }).length : 0;
-      gesamt += fertig;
-      let marke = karte.querySelector('.lektion-aufnahmen');
-      if (!marke) { marke = element('span', 'lektion-aufnahmen'); karte.appendChild(marke); }
-      marke.textContent = anzahl ? fertig + ' von ' + anzahl + ' Folien eingesprochen' : fertig + (fertig === 1 ? ' Folie' : ' Folien') + ' eingesprochen';
-      marke.classList.toggle('fertig', anzahl > 0 && fertig >= anzahl);
-    });
-    text.textContent = 'Aufnahmemodus: In diesem Kurs ' + (gesamt === 1 ? 'ist 1 Folie' : 'sind ' + gesamt + ' Folien') + ' eingesprochen. Öffne eine Lektion und sprich Folie für Folie ein.';
+      const zahl = l ? await zaehleLektion(kurs, l) : null;
+      if (!zahl) continue;
+      zeigeZahl(karte, zahl);
+      Object.keys(summe).forEach(function (k) { summe[k] += zahl[k]; });
+    }
+    text.textContent = 'Aufnahmemodus: In diesem Kurs ' + (summe.eingesprochen === 1 ? 'ist 1' : 'sind ' + summe.eingesprochen) + ' von ' + summe.folien + ' Folien eingesprochen. ' +
+      (summe.geaendert ? 'Neu einzusprechen, weil sich der Text seither geändert hat: ' + summe.geaendert + '. ' : '') +
+      'Öffne eine Lektion und sprich Folie für Folie ein.';
   }
 
   window.Aufnahme = { lektion: lektion, uebersicht: uebersicht };

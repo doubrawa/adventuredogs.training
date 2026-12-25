@@ -34,11 +34,12 @@
   --earth-dk:      color-mix(in oklch, var(--earth) 72%, var(--text));
 
   /* Echte Ampelfarben, nur für die Trainingsampel (Adventure Fit): die einzige
-     bewusste Ausnahme von der Website-Palette, entschieden am 15.12.2026. Die
-     Helligkeit liegt bei Grün und Rot wie bei --accent-btn, damit weiße Schrift
-     auf den Chips genauso lesbar bleibt. Das Rot markiert außerdem die laufende
-     Aufnahme im Aufnahmemodus (aufnahme.css), den nur Julia und Lena sehen. */
-  --ampel-gruen: oklch(56% 0.14 150);
+     bewusste Ausnahme von der Website-Palette, entschieden am 15.12.2026. Grün und
+     Rot sind gerade so dunkel, dass weiße Schrift darauf lesbar bleibt (Kontrast
+     4,6 und 5,3; nötig sind 4,5). Grün deshalb nicht heller machen. Das Rot
+     markiert außerdem die laufende Aufnahme im Aufnahmemodus (aufnahme.css), den
+     nur Julia und Lena sehen. */
+  --ampel-gruen: oklch(55% 0.14 150);
   --ampel-gelb:  oklch(80% 0.15 85);
   --ampel-rot:   oklch(55% 0.18 27);
 
@@ -862,6 +863,15 @@ body[data-art="laden"] .dock, body[data-art="fehler"] .dock { display: none; }
   max-width: 52ch; text-align: center; color: var(--text-lt);
 }
 .laden progress { width: min(320px, 70vw); accent-color: var(--accent-btn); }
+/* Ohne JavaScript lädt nichts: Dann steht nur der Hinweis aus dem noscript da */
+@media (scripting: none) { .laden { display: none; } }
+/* Die Zeichnungen fehlen (lektion.js): Ihr Platz fällt weg, die Worte bleiben */
+.ohne-zeichnung [data-figur] { display: none; }
+.ohne-zeichnung .vorfuehrung, .ohne-zeichnung .tafel.mit-bild { display: block; margin: 0; }
+.zeichnung-fehlt {
+  margin: 0; max-width: 56ch; padding: 12px 16px; border-radius: var(--r-lg);
+  background: var(--nein-flaeche); color: var(--earth-dk); font-size: 15px; font-weight: 500;
+}
 .fehler h1 { margin: 0; font-family: 'Playfair Display', Georgia, serif; font-size: 30px; color: var(--blue); }
 .fehler p { margin: 0; }
 
