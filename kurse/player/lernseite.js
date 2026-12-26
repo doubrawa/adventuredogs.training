@@ -415,6 +415,7 @@
     doc.addEventListener('keydown', function (ev) {
       if (ev.defaultPrevented || ev.altKey || ev.ctrlKey || ev.metaKey) return;
       if (ev.target.closest('input, textarea, select, [contenteditable]')) return;
+      if (doc.querySelector('dialog[open]')) return;   // liegt ein Fenster über der Folie, blättert dahinter nichts um
       if (ev.key === 'ArrowRight') { ev.preventDefault(); zeige(aktuell + 1); }
       else if (ev.key === 'ArrowLeft') { ev.preventDefault(); zeige(aktuell - 1); }
       else if ((ev.key === ' ' || ev.key === 'k') && !liest() && !ev.target.closest('button, a, summary')) {   // beim Lesen blättert die Leertaste
@@ -870,6 +871,13 @@
       aktuell: function () { return aktuell; },
       zeige: zeige,
       anhalten: anhalten,
+      /* Für ein Video mit eigenem Ton (video.js): Aufnahme anhalten; die Rückgabe setzt sie fort */
+      unterbrich: function () {
+        const lief = !ton.paused;
+        bleibe();
+        ton.pause();
+        return function () { if (lief) spiele(); };
+      },
       tonNeu: function (schritt) { if (schritte[aktuell] === schritt) ladeTon(schritt); }
     };
 

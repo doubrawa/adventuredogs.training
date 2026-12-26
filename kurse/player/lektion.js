@@ -79,6 +79,19 @@
     if (knoepfe) knoepfe.before(element('p', 'zeichnung-fehlt', 'Die Zeichnungen ließen sich gerade nicht laden. Text, Ton und Übungen gehen trotzdem. Lade die Seite später neu, dann sind sie wieder da.'));
   }
 
+  /* Knöpfe für Videos stehen in .videos. Das Fenster dazu lädt mit der Lektion, das Video selbst
+     erst beim Öffnen. Kommt das Fenster nicht, gibt es auch keine Knöpfe: Die Folie bleibt mit
+     Text, Ton und Zeichnung vollständig. */
+  async function ladeVideofenster(artikel) {
+    if (!artikel || !artikel.querySelector('[data-video]')) return;
+    try {
+      await Kurs.ladeVideofenster();
+    } catch (e) {
+      console.error(e);
+      artikel.querySelectorAll('.videos').forEach(function (v) { v.remove(); });
+    }
+  }
+
   function fehler(titel, text) {
     document.body.dataset.art = 'fehler';
     buehne.textContent = '';
@@ -116,7 +129,7 @@
       const geladen = await Promise.all([
         Kurs.ladeArtikel(kurs, lektion).then(async function (a) {
           weiter();
-          await ladeZeichnungen(kurs, a);   // gleich mit, damit sie mit ihrer Folie da sind
+          await Promise.all([ladeZeichnungen(kurs, a), ladeVideofenster(a)]);   // gleich mit, damit sie mit ihrer Folie da sind
           return a;
         }),
         Kurs.dateien(kurs, lektion, null, weiter)
@@ -134,6 +147,7 @@
       window.Lernseite.starte(document.body.dataset.lektion);
       Kurs.bindeStriche(buehne);   // nach dem Start: Dann stehen auch die Vorlagen schon auf den Folien
       zeigeZeichnungen();
+      if (window.Videofenster) window.Videofenster.starte(buehne, Kurs.videoLader(kurs, lektion), window.Lernseite.steuerung);
     } catch (e) {
       console.error(e);
       fehler('Die Lektion ließ sich nicht starten', 'Lade die Seite bitte neu. Bleibt es dabei, schreib Julia kurz, welche Lektion es war.');

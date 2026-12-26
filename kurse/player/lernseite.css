@@ -1322,6 +1322,10 @@ body[data-modus="lesen"] .optionen :is(.optionen-titel, .tempo-wahl, .schalter) 
   .st-spielen { justify-self: center; }
   .st-weiter { padding: 10px 16px 10px 20px; }
   .st-text { width: 44px; padding: 0; }
+  @media (max-width: 380px) {   /* schmale Handys: sonst liegt der große Knopf auf seinen Nachbarn */
+    .steuerung { column-gap: 7px; }
+    .st-weiter { gap: 6px; padding-inline: 14px 10px; }
+  }
   .st-text span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   /* Höchstens vier Zeilen Untertitel am Handy, der Rest scrollt in der Leiste:
      Lange Sprechtexte machten die Leiste sonst so hoch, dass Inhalt darunter lag. */

@@ -197,6 +197,23 @@
     if (!r.ok) throw new Error('HTTP ' + r.status + ' bei ' + url);
     return r.arrayBuffer();
   }
+  /* Große Datei holen; anteil(0 … 1) meldet zwischendurch, wie viel schon da ist */
+  async function holeMitAnteil(url, anteil) {
+    const r = await fetch(url);
+    if (!r.ok) throw new Error('HTTP ' + r.status + ' bei ' + url);
+    const gesamt = Number(r.headers.get('content-length'));
+    if (!anteil || !gesamt || !r.body) return r.arrayBuffer();
+    const leser = r.body.getReader();
+    const stuecke = [];
+    let da = 0;
+    for (;;) {
+      const stueck = await leser.read();
+      if (stueck.done) return new Blob(stuecke).arrayBuffer();
+      stuecke.push(stueck.value);
+      da += stueck.value.length;
+      anteil(Math.min(1, da / gesamt));
+    }
+  }
 
   /* Mit einem eingegebenen Code anmelden. Wirft Fehler mit .grund:
      form (kein gültiger Code), unbekannt (kein Fach), falsch (Fach passt nicht),
@@ -336,6 +353,32 @@
       if (adresse) el.setAttribute(attr, adresse);
       else console.warn('Datei gehört nicht zur Lektion:', wert);
     });
+  }
+
+  /* ── Videos ────────────────────────────────────────────────────────────── */
+  /* Videos stehen nicht in src, sondern in data-video am Knopf, der sie öffnet: Sie sind
+     größer als der Rest der Lektion zusammen und laden deshalb erst, wenn jemand sie sehen
+     will. videoLader liefert dafür hole(rel, anteil) → Blob-URL. Was einmal geladen ist,
+     bleibt liegen, bis die Seite verlassen wird; nach einem Fehler geht es von vorn los. */
+  function videoLader(kurs, lektion) {
+    const geladen = Object.create(null);
+    async function lade(rel, anteil) {
+      if (klartext) {
+        const offen = await holeMitAnteil(new URL(rel, lektionsOrdner(lektion)), anteil);
+        return URL.createObjectURL(new Blob([offen], { type: 'video/mp4' }));
+      }
+      const eintrag = (lektion.videos || {})[rel];
+      if (!eintrag) throw new Error('Video gehört nicht zur Lektion: ' + rel);
+      const daten = await entschluessele(kurs.schluessel, await holeMitAnteil(new URL('daten/' + eintrag.blob, basis), anteil));
+      return URL.createObjectURL(new Blob([daten], { type: eintrag.typ }));
+    }
+    return function (rel, anteil) {
+      if (!geladen[rel]) {
+        geladen[rel] = lade(rel, anteil);
+        geladen[rel].catch(function () { delete geladen[rel]; });
+      }
+      return geladen[rel];
+    };
   }
 
   /* ── Druckblatt füllen ─────────────────────────────────────────────────── */
@@ -486,6 +529,15 @@
     return aufnahmeLaden;
   }
 
+  /* Fenster für die Videos einer Lektion (einmal), liefert window.Videofenster */
+  let videofensterLaden = null;
+  function ladeVideofenster() {
+    if (!videofensterLaden) {
+      videofensterLaden = Promise.all([ladeStil('video.css'), ladeEigenes('video.js')]).then(function () { return window.Videofenster; });
+    }
+    return videofensterLaden;
+  }
+
   /* Zeichnungen (einmal), liefert window.Figuren. Hund, Mensch, Bühne und Kulissen gehören
      zum Abspieler: figuren.js, szenenbau.js, figuren.css. Was der Kurs damit zeigt, ist
      Kursinhalt: szenen.js im Kursordner, online verschlüsselt wie Ton und Text. */
@@ -513,6 +565,8 @@
     ABSPIELER: ABSPIELER.href,
     ladeAufnahme: ladeAufnahme,
     ladeFiguren: ladeFiguren,
+    ladeVideofenster: ladeVideofenster,
+    videoLader: videoLader,
     PRAEFIX: PRAEFIX,
     verfuegbar: verfuegbar,
     normalisiere: normalisiere,
