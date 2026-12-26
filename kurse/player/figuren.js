@@ -258,8 +258,9 @@ window.Figuren = (function () {
             muskeln.hinterhand.setAttribute('d', glied(J[0], J[1], 10, K[0], K[1], 7));
           }
         }
-        const px = b[0] + 1.6 * cos(k) + 2.8 * sin(k);
-        const py = y0 + 1.6 * sin(k) - 2.8 * cos(k);
+        /* Die Pfote liegt so tief und so weit hinten, dass das runde Beinende (Radius 4 um ex/ey) nicht darunter hervorschaut */
+        const px = b[0] + 0.9 * cos(k) + 1.8 * sin(k);
+        const py = y0 + 0.9 * sin(k) - 1.8 * cos(k);
         teil.pfote.setAttribute('transform', 'translate(' + rund(px) + ' ' + rund(py) + ') rotate(' + rund(b[2]) + ')');
         /* Der Ring leuchtet, solange die Pfote trägt: So sieht man die Reihenfolge der Tritte */
         setze(ringe[name], { cx: rund(px), cy: rund(py + 0.4), 'stroke-opacity': rund(b[3]) });

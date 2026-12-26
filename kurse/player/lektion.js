@@ -59,10 +59,15 @@
     Kurs.verlinke(document);
   }
 
+  /* Auch in Vorlagen: Ihr Inhalt kommt erst beim Start auf die Folien */
+  function enthaelt(wurzel, auswahl) {
+    return !!wurzel.querySelector(auswahl) || Array.from(wurzel.querySelectorAll('template')).some(function (t) { return enthaelt(t.content, auswahl); });
+  }
+
   /* Ohne Zeichnungen bleibt die Lektion benutzbar: Text, Ton und Übungen stehen in ihr selbst.
      Statt der Bilder kommt dann ein Hinweis auf das Deckblatt. */
   async function ladeZeichnungen(kurs, artikel) {
-    if (!artikel || !artikel.querySelector('[data-figur]')) return;
+    if (!artikel || !enthaelt(artikel, '[data-figur]')) return;
     try {
       await Kurs.ladeFiguren(kurs);
     } catch (e) {
@@ -80,15 +85,15 @@
   }
 
   /* Knöpfe für Videos stehen in .videos. Das Fenster dazu lädt mit der Lektion, das Video selbst
-     erst beim Öffnen. Kommt das Fenster nicht, gibt es auch keine Knöpfe: Die Folie bleibt mit
-     Text, Ton und Zeichnung vollständig. */
+     erst beim Öffnen. Kommt das Fenster nicht, blendet lernseite.css auch die Knöpfe aus: Die Folie
+     bleibt mit Text, Ton und Zeichnung vollständig. */
   async function ladeVideofenster(artikel) {
-    if (!artikel || !artikel.querySelector('[data-video]')) return;
+    if (!artikel || !enthaelt(artikel, '[data-video]')) return;
     try {
       await Kurs.ladeVideofenster();
     } catch (e) {
       console.error(e);
-      artikel.querySelectorAll('.videos').forEach(function (v) { v.remove(); });
+      document.body.classList.add('ohne-videos');
     }
   }
 

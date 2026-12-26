@@ -829,7 +829,7 @@
   let mitTab = false;
   function tastatur(ev) {
     if (ev.key === 'Tab') mitTab = true;
-    if (!seite || (dialog && dialog.open)) return;
+    if (!seite || document.querySelector('dialog[open]')) return;   // eigenes Fenster oder das eines Videos
     if (ev.altKey || ev.ctrlKey || ev.metaKey) return;
     const ziel = ev.target;
     if (ziel && ziel.closest && ziel.closest('input, textarea, select, [contenteditable]')) return;

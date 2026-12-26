@@ -362,6 +362,7 @@
      bleibt liegen, bis die Seite verlassen wird; nach einem Fehler geht es von vorn los. */
   function videoLader(kurs, lektion) {
     const geladen = Object.create(null);
+    const melder = Object.create(null);   // Öffnet jemand das Fenster neu, während das Video noch lädt, zählt die letzte Meldung
     async function lade(rel, anteil) {
       if (klartext) {
         const offen = await holeMitAnteil(new URL(rel, lektionsOrdner(lektion)), anteil);
@@ -373,8 +374,9 @@
       return URL.createObjectURL(new Blob([daten], { type: eintrag.typ }));
     }
     return function (rel, anteil) {
+      melder[rel] = anteil;
       if (!geladen[rel]) {
-        geladen[rel] = lade(rel, anteil);
+        geladen[rel] = lade(rel, function (wieViel) { if (melder[rel]) melder[rel](wieViel); });
         geladen[rel].catch(function () { delete geladen[rel]; });
       }
       return geladen[rel];

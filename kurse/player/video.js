@@ -177,9 +177,8 @@
     });
     zu.addEventListener('click', function () { fenster.close(); });
     fenster.addEventListener('click', function (ev) { if (ev.target === fenster) fenster.close(); });   // neben das Fenster getippt
-    /* Tasten gehören hier dem Video, nicht der Seite dahinter (dort startete R im Aufnahmemodus eine Aufnahme) */
+    /* Die Seite dahinter hört solange nicht auf Tasten: lernseite.js und aufnahme.js achten auf dialog[open] */
     fenster.addEventListener('keydown', function (ev) {
-      ev.stopPropagation();
       if (fenster.dataset.stand !== 'bereit' || ev.target === regler) return;
       if (ev.key === 'ArrowRight') springe(1);
       else if (ev.key === 'ArrowLeft') springe(-1);
