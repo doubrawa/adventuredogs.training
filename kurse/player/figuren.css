@@ -535,6 +535,8 @@
 .bild-stufen.zwei:has(p + p) [data-figur] { max-height: 38vh; }
 .bild-stufen.zwei:has(p + p + a) [data-figur] { max-height: 27vh; }
 .uebung-kopf:has(.anleitung) + .bild-stufen [data-figur] { max-height: 28vh; }
+/* Niedrige Laptops: Platz für die Zeilen darunter, auch wenn unten vier Zeilen Sprechtext stehen */
+@media (min-width: 761px) and (min-aspect-ratio: 1/1) and (max-height: 800px) { .bild-stufen:has(+ .fuss-zeilen) [data-figur] { max-height: 36vh; } }
 .bild-stufen .knopf { align-self: flex-start; }
 .bild-stufen p { margin: 0; font-size: clamp(16px, calc(var(--s) * 1.35), 24px); line-height: 1.4; text-wrap: pretty; }
 .bild-stufen .stufe { display: flex; align-items: baseline; gap: 12px; font-size: clamp(18px, calc(var(--s) * 1.65), 28px); font-weight: 600; line-height: 1.25; color: var(--blue); }
