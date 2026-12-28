@@ -86,6 +86,7 @@ KUER_TAGS = [('JSON-LD', r'application/ld\+json')]
 # derselbe wie vorher: Warnung rund 10 %, Fehler rund 30 % ueber dem Bestand.
 SEITE_FEHLER_KB = 2200
 SEITE_WARNUNG_KB = 1850
+VIDEO_MAX_KB = 1000
 
 # Einzelbild. Die Breite ist hart - dieselbe Grenze, die resize-assets.ps1 zieht.
 # Ein Kriterium fuer Bytes je Megapixel steht hier bewusst NICHT: darueber
@@ -358,6 +359,7 @@ def bildverwendung():
         text = open(os.path.join(WURZEL, rel.replace('/', os.sep)),
                     encoding='utf-8', errors='ignore').read()
         for muster in (r'<img[^>]*?src="[^"]*assets/([^"]+)"',
+                       r'<video[^>]*?poster="[^"]*assets/([^"]+)"',
                        r'url\(\s*[\'"]?[^)\'"]*assets/([^)\'"]+)',
                        r'<link[^>]*?rel="preload"[^>]*?href="[^"]*assets/([^"]+)"'):
             gerendert.update(m.group(1) for m in re.finditer(muster, text, re.I))
@@ -452,6 +454,23 @@ def pruefe_bilder():
         melde_warnung('Bilder', '%s wird von keiner Seite referenziert' % name)
 
 
+def pruefe_videos():
+    """Videos zaehlen nicht zum Seitengewicht: Sie laden erst, wenn sie im Bild sind.
+    Das gilt aber nur mit preload="none", und auch dann zahlt es der Besucher am Handy."""
+    for rel in html_dateien():
+        text = open(os.path.join(WURZEL, rel.replace('/', os.sep)), encoding='utf-8', errors='ignore').read()
+        for marke in re.findall(r'<video[^>]*>', text, re.I):
+            quelle = re.search(r'src="[^"]*assets/([^"]+)"', marke)
+            if not quelle:
+                continue
+            if 'preload="none"' not in marke:
+                melde_fehler('Videos', '%s: %s laedt ohne preload="none" schon beim Aufruf' % (rel, quelle.group(1)))
+            pfad = os.path.join(WURZEL, 'assets', quelle.group(1))
+            if os.path.exists(pfad) and os.path.getsize(pfad) / 1024 > VIDEO_MAX_KB:
+                melde_warnung('Videos', '%s wiegt %d KB (Schwelle %d)'
+                              % (quelle.group(1), os.path.getsize(pfad) / 1024, VIDEO_MAX_KB))
+
+
 # --------------------------------------------------------------- 6. Seitengewicht
 def pruefe_gewicht(pages):
     schriften = 0
@@ -493,6 +512,7 @@ def main():
     pruefe_kursdaten()
     pruefe_kleine_fassungen()
     pruefe_bilder()
+    pruefe_videos()
     gewichte = pruefe_gewicht(pages)
 
     print('  %d Seiten, %d interne Verweise, %d Bilder in assets/'

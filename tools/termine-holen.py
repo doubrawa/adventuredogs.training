@@ -50,6 +50,7 @@ KARTEN = {
     'welpen':        ('gruppen', r'welpe', None, 'die Welpengruppe'),
     'basis':         ('kurse', r'basis', r'fortgeschritten', 'den nächsten Basiskurs'),
     'jagd':          ('kurse', r'jagd|jagen', None, 'den nächsten Kurs zur Jagdkontrolle'),
+    'mehrhunde':     ('gruppen', r'mehrhunde', None, 'die Mehrhundehalterstunde'),
     'sozialkontakt': ('gruppen', r'sozialkontakt', None, 'die Sozialkontaktstunde'),
     'socialwalk':    ('gruppen', r'social walk', None, 'den nächsten Social Walk'),
     'training':      ('erziehung', r'', None, 'die nächste Trainingsveranstaltung'),

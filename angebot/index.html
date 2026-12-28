@@ -32,7 +32,7 @@
     {
       "@type": "ItemList",
       "name": "Trainingsangebot der Hundeschule Adventure Dogs",
-      "numberOfItems": 10,
+      "numberOfItems": 11,
       "itemListOrder": "https://schema.org/ItemListUnordered",
       "itemListElement": [
         {
@@ -79,6 +79,19 @@
           "position": 4,
           "item": {
             "@type": "Service",
+            "serviceType": "Mehrhundehaltung",
+            "name": "Mehrhundehaltung",
+            "description": "Training mit mehreren Hunden: klar kommunizieren, einzelne Hunde gezielt ansprechen und allen Orientierung geben.",
+            "provider": {
+              "@id": "https://adventuredogs.training/#business"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "item": {
+            "@type": "Service",
             "serviceType": "Sozialkontakt",
             "name": "Sozialkontakt – sicher & kontrolliert",
             "description": "Kontakt zu Artgenossen in kleinen, sorgfältig zusammengestellten Gruppen mit Freilauf, professionell begleitet.",
@@ -89,7 +102,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 5,
+          "position": 6,
           "item": {
             "@type": "Service",
             "serviceType": "Social Walk",
@@ -102,7 +115,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 6,
+          "position": 7,
           "item": {
             "@type": "Service",
             "serviceType": "Trainingsveranstaltung",
@@ -115,7 +128,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 7,
+          "position": 8,
           "item": {
             "@type": "Service",
             "serviceType": "Quality Time Event",
@@ -128,7 +141,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 8,
+          "position": 9,
           "item": {
             "@type": "Service",
             "serviceType": "Trickdog",
@@ -141,7 +154,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 9,
+          "position": 10,
           "item": {
             "@type": "Service",
             "serviceType": "Einzeltraining",
@@ -154,7 +167,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 10,
+          "position": 11,
           "item": {
             "@type": "Service",
             "serviceType": "Intensivcoaching",
@@ -367,6 +380,22 @@
   .offer-img img {
     width: 100%; height: auto; display: block;
   }
+  .offer-img video { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+  /* Der Film ist flacher als die Fotos: Was in der Reihe uebrig bleibt, steht ueber
+     dem Termin statt zwischen Text und Liste. */
+  .offer-film + .offer-body p { flex: 0 0 auto; }
+  .film-knopf {
+    position: absolute; right: 12px; bottom: 12px; width: 40px; height: 40px;
+    display: grid; place-items: center; padding: 0;
+    background: rgb(4 55 83 / 0.78); color: var(--white);
+    border: 0; border-radius: 50%; cursor: pointer; transition: background 0.15s;
+  }
+  .film-knopf[hidden] { display: none; }
+  .film-knopf:hover { background: var(--blue); }
+  .film-knopf:focus-visible { outline: 2px solid var(--white); outline-offset: 2px; }
+  .film-knopf svg { width: 18px; height: 18px; }
+  .film-knopf .pause, .film-knopf.laeuft .start { display: none; }
+  .film-knopf.laeuft .pause { display: block; }
   .offer-img-overlay {
     position: absolute; inset: 0;
     background: linear-gradient(to bottom, transparent 50%, rgb(0 0 0 / 0.3) 100%);
@@ -842,6 +871,14 @@
             <p class="offer-termin"><span>Nächster Termin</span><strong>Sa., 9.&nbsp;Januar, 14:00&nbsp;Uhr</strong></p>
             <a href="https://adventuredogs.123hundeschule.de/gruppen/53-welpengruppe" class="btn-book">Termin buchen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
           </div>
+          <div class="offer-footer" data-bis="2027-01-17T16:15" hidden>
+            <p class="offer-termin"><span>Nächster Termin</span><strong>So., 17.&nbsp;Januar, 15:30&nbsp;Uhr</strong></p>
+            <a href="https://adventuredogs.123hundeschule.de/gruppen/53-welpengruppe" class="btn-book">Termin buchen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+          </div>
+          <div class="offer-footer" data-bis="2027-01-24T15:15" hidden>
+            <p class="offer-termin"><span>Nächster Termin</span><strong>So., 24.&nbsp;Januar, 14:30&nbsp;Uhr</strong></p>
+            <a href="https://adventuredogs.123hundeschule.de/gruppen/53-welpengruppe" class="btn-book">Termin buchen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+          </div>
           <div class="offer-footer" hidden>
             <p class="offer-termin"><span>Gerade kein Termin geplant</span><a href="../kontakt/?interesse=die%20Welpengruppe#schreiben">Lieber per Formular</a></p>
             <a href="https://wa.me/491632652070?text=Hallo%20Julia%2C%20ich%20interessiere%20mich%20f%C3%BCr%20die%20Welpengruppe.%20Sag%20mir%20gern%20Bescheid%2C%20wenn%20es%20einen%20Termin%20gibt." class="btn-book" target="_blank" rel="noopener">Sag mir Bescheid <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
@@ -898,6 +935,40 @@
           </div>
         </div>
         <!-- /TERMINE:jagd -->
+      </div>
+    </div>
+
+    <div class="offer-card" data-cat="erziehung">
+      <div class="offer-img offer-film"><video src="../assets/offer-mehrhundehaltung.mp4" poster="../assets/offer-mehrhundehaltung.webp" width="800" height="450" muted loop playsinline preload="none" aria-label="Spaziergang mit zwei Hunden aus der Sicht des Menschen: links und rechts läuft je ein Hund an der Leine"></video>
+        <div class="offer-img-overlay"></div>
+        <div class="offer-tags"><span class="offer-tag">Erziehung</span></div>
+        <button type="button" class="film-knopf" aria-label="Video abspielen" hidden>
+          <svg class="start" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+          <svg class="pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+        </button>
+      </div>
+      <div class="offer-body">
+        <p class="offer-lead">Mehr Hunde. Mehr Haltung. Ein Team.</p>
+        <h2>Mehrhundehaltung</h2>
+        <p>Wer läuft wo? Und wie sprichst du einen einzelnen Hund gezielt an? In dieser Stunde trainierst du mit deinen Hunden gemeinsam. Sie müssen nicht perfekt funktionieren: Du lernst, klar und verständlich zu kommunizieren und ihnen Orientierung zu geben – für weniger Chaos und einen entspannten Alltag.</p>
+        <ul>
+          <li>Geordnet aus dem Auto aussteigen</li>
+          <li>Gemeinsam und ruhig starten</li>
+          <li>Der passende Platz für jeden Hund</li>
+          <li>Typische Alltagssituationen üben</li>
+        </ul>
+        <!-- TERMINE:mehrhunde -->
+        <div data-naechster>
+          <div class="offer-footer" data-bis="2027-01-20T17:00">
+            <p class="offer-termin"><span>Nächster Termin</span><strong>Mi., 20.&nbsp;Januar, 16:00&nbsp;Uhr</strong></p>
+            <a href="https://adventuredogs.123hundeschule.de/gruppen/175-mehrhundehalterstunde" class="btn-book">Termin buchen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+          </div>
+          <div class="offer-footer" hidden>
+            <p class="offer-termin"><span>Gerade kein Termin geplant</span><a href="../kontakt/?interesse=die%20Mehrhundehalterstunde#schreiben">Lieber per Formular</a></p>
+            <a href="https://wa.me/491632652070?text=Hallo%20Julia%2C%20ich%20interessiere%20mich%20f%C3%BCr%20die%20Mehrhundehalterstunde.%20Sag%20mir%20gern%20Bescheid%2C%20wenn%20es%20einen%20Termin%20gibt." class="btn-book" target="_blank" rel="noopener">Sag mir Bescheid <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+          </div>
+        </div>
+        <!-- /TERMINE:mehrhunde -->
       </div>
     </div>
 
@@ -1143,6 +1214,7 @@
               <a class="gruppe-kopf" href="https://adventuredogs.123hundeschule.de/gruppen/113-powerhunde"><span class="termin-was"><strong>Powerhunde</strong><span>Für Hunde mit individuellem Bedarf</span></span><span class="termin-stand">Zur Gruppe</span></a>
               <ul class="gruppe-termine">
                 <li data-bis="2026-12-29T16:30"><a href="https://adventuredogs.123hundeschule.de/gruppen/113-powerhunde"><time datetime="2026-12-29">Di., 29.&nbsp;Dezember</time> <span>15:30&nbsp;Uhr</span> <span class="termin-stand">Buchen</span></a></li>
+                <li data-bis="2027-01-19T16:30"><a href="https://adventuredogs.123hundeschule.de/gruppen/113-powerhunde"><time datetime="2027-01-19">Di., 19.&nbsp;Januar</time> <span>15:30&nbsp;Uhr</span> <span class="termin-stand">Buchen</span></a></li>
               </ul>
             </li>
             <li class="gruppe">
@@ -1150,6 +1222,10 @@
               <ul class="gruppe-termine">
                 <li data-bis="2026-12-30T16:45"><a href="https://adventuredogs.123hundeschule.de/gruppen/53-welpengruppe"><time datetime="2026-12-30">Mi., 30.&nbsp;Dezember</time> <span>16:00&nbsp;Uhr</span> <span class="termin-stand">Buchen</span></a></li>
                 <li data-bis="2027-01-09T14:45"><a href="https://adventuredogs.123hundeschule.de/gruppen/53-welpengruppe"><time datetime="2027-01-09">Sa., 9.&nbsp;Januar</time> <span>14:00&nbsp;Uhr</span> <span class="termin-stand">Buchen</span></a></li>
+                <li data-bis="2027-01-17T16:15"><a href="https://adventuredogs.123hundeschule.de/gruppen/53-welpengruppe"><time datetime="2027-01-17">So., 17.&nbsp;Januar</time> <span>15:30&nbsp;Uhr</span> <span class="termin-stand">Buchen</span></a></li>
+                <li data-bis="2027-01-24T15:15"><a href="https://adventuredogs.123hundeschule.de/gruppen/53-welpengruppe"><time datetime="2027-01-24">So., 24.&nbsp;Januar</time> <span>14:30&nbsp;Uhr</span> <span class="termin-stand">Buchen</span></a></li>
+                <li data-bis="2027-01-31T15:15"><a href="https://adventuredogs.123hundeschule.de/gruppen/53-welpengruppe"><time datetime="2027-01-31">So., 31.&nbsp;Januar</time> <span>14:30&nbsp;Uhr</span> <span class="termin-stand">Buchen</span></a></li>
+                <li data-bis="2027-02-07T15:15"><a href="https://adventuredogs.123hundeschule.de/gruppen/53-welpengruppe"><time datetime="2027-02-07">So., 7.&nbsp;Februar</time> <span>14:30&nbsp;Uhr</span> <span class="termin-stand">Buchen</span></a></li>
               </ul>
             </li>
             <li class="gruppe">
@@ -1182,6 +1258,12 @@
                 <li data-bis="2027-02-12T17:00"><a href="https://adventuredogs.123hundeschule.de/gruppen/91-fortgeschrittene-dranbleiber"><time datetime="2027-02-12">Fr., 12.&nbsp;Februar</time> <span>16:00&nbsp;Uhr</span> <span class="termin-stand">Warteliste</span></a></li>
                 <li data-bis="2027-02-24T18:00"><a href="https://adventuredogs.123hundeschule.de/gruppen/91-fortgeschrittene-dranbleiber"><time datetime="2027-02-24">Mi., 24.&nbsp;Februar</time> <span>17:00&nbsp;Uhr</span> <span class="termin-stand">Warteliste</span></a></li>
                 <li data-bis="2027-03-19T18:00"><a href="https://adventuredogs.123hundeschule.de/gruppen/91-fortgeschrittene-dranbleiber"><time datetime="2027-03-19">Fr., 19.&nbsp;März</time> <span>17:00&nbsp;Uhr</span> <span class="termin-stand">Warteliste</span></a></li>
+              </ul>
+            </li>
+            <li class="gruppe">
+              <a class="gruppe-kopf" href="https://adventuredogs.123hundeschule.de/gruppen/175-mehrhundehalterstunde"><span class="termin-was"><strong>Mehrhundehalterstunde</strong><span>Mehr Hunde. Mehr Haltung. Ein Team</span></span><span class="termin-stand">Zur Gruppe</span></a>
+              <ul class="gruppe-termine">
+                <li data-bis="2027-01-20T17:00"><a href="https://adventuredogs.123hundeschule.de/gruppen/175-mehrhundehalterstunde"><time datetime="2027-01-20">Mi., 20.&nbsp;Januar</time> <span>16:00&nbsp;Uhr</span> <span class="termin-stand">Buchen</span></a></li>
               </ul>
             </li>
             <li class="gruppe">
@@ -1369,6 +1451,32 @@
       }
     });
   }
+</script>
+
+<script>
+  // Film auf der Karte "Mehrhundehaltung": laedt und laeuft erst, wenn er im Bild ist.
+  (function () {
+    const video = document.querySelector('.offer-film video');
+    const knopf = document.querySelector('.film-knopf');
+    let angehalten = false;   // vom Besucher; dann startet er beim Scrollen nicht wieder
+    // Im Stromsparmodus lehnt das iPhone ab. Dann bleibt das Standbild mit dem Knopf.
+    const starte = () => video.play().catch(() => {});
+    const zeige = () => {
+      knopf.classList.toggle('laeuft', !video.paused);
+      knopf.setAttribute('aria-label', video.paused ? 'Video abspielen' : 'Video anhalten');
+    };
+    video.addEventListener('play', zeige);
+    video.addEventListener('pause', zeige);
+    knopf.addEventListener('click', () => {
+      angehalten = !video.paused;
+      if (angehalten) video.pause(); else starte();
+    });
+    new IntersectionObserver(eintraege => {
+      if (!eintraege.at(-1).isIntersecting) video.pause();
+      else if (!angehalten) starte();
+    }, { threshold: 0.25 }).observe(video);
+    knopf.hidden = false;
+  })();
 </script>
 
 <script>
