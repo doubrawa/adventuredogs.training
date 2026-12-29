@@ -8,7 +8,6 @@ Einwilligungsfenster. Jetzt liest dieses Skript die oeffentlichen Seiten des
 Portals und schreibt die Termine als gewoehnliches HTML:
 
   angebot/index.html  der naechste Termin auf jeder Karte und die ganze Liste
-  index.html          "Als Naechstes" mit drei Terminen
   welpenkurs/index.html  die naechsten Termine der Welpengruppe
 
 Geschrieben wird NUR zwischen den Marken <!-- TERMINE:name --> und
@@ -58,14 +57,10 @@ KARTEN = {
     'trickdog':      ('kurse', r'trick', None, 'den nächsten Trickdog-Kurs'),
 }
 
-# Reisen stehen nur in der Liste, nie auf einer Karte oder der Startseite: Dort
-# sollen Leute buchen, die Julia schon kennt (Entscheidung vom 22.12.2026).
+# Reisen stehen nur in der Liste, nie auf einer Karte: Reisen sollen
+# nur Leute buchen, die Julia schon kennt (Entscheidung vom 22.12.2026).
 # Erkannt werden sie auch ohne diese Namen, naemlich an mehreren Tagen am Stueck.
 REISEN = r'trail & train|adventure days'
-
-# Setzen einen frueheren Kurs oder ein Gespraech voraus. In der Liste ja, unter
-# "Als Naechstes" auf der Startseite nein.
-NICHT_FUER_NEUE = r'fortgeschritten|dranbleiber|powerhund'
 
 # Schreibweisen des Portals, die auf der Website anders stehen.
 NAMEN = {'Basis Kurs': 'Basiskurs'}
@@ -430,31 +425,6 @@ def liste(daten, heute):
             % (heute, heute.day, MONATE[heute.month - 1], heute.year))
 
 
-def naechste(daten):
-    """Startseite: je der naechste freie Kurs, die naechste Gruppe, die naechste Veranstaltung."""
-    schlitze = []
-    for art, name in (('kurse', 'Kurs'), ('gruppen', 'Gruppenstunde'), ('veranstaltungen', 'Veranstaltung')):
-        paare = sorted(((t, a) for a in daten[art] if not a.reise and not re.search(NICHT_FUER_NEUE, a.titel, re.I)
-                        for t in a.termine if t.zustand == 'frei'), key=lambda p: (p[0].beginn, p[0].zeit))[:4]
-        if paare:
-            schlitze.append((paare[0][0].beginn, name, paare))
-    # Ist gerade alles ausgebucht, bleibt die Stelle leer. Das CSS der Startseite
-    # blendet den Abschnitt dann aus.
-    schlitze.sort(key=lambda s: s[0])
-    aus = []
-    for _, name, paare in schlitze:
-        karten = []
-        for i, (t, a) in enumerate(paare):
-            nebenbei = dauer(t) + (' · ' + e(a.ort) if a.ort else '')
-            karten.append(
-                '        <a class="naechster" data-bis="%s"%s href="%s">\n'
-                '          %s\n'
-                '          <span class="termin-was"><span class="naechster-art">%s</span><strong>%s</strong><span>%s</span></span>\n'
-                '        </a>' % (t.bis, ' hidden' if i else '', e(a.link), blatt(t), name, e(a.titel), nebenbei))
-        aus.append('      <div data-naechster>\n' + '\n'.join(karten) + '\n      </div>')
-    return '\n'.join(aus)
-
-
 def gruppentermine(daten, name):
     """Die naechsten Termine einer Gruppe fuer ihre eigene Seite."""
     reihen = ['        <li data-bis="%s"><a class="termin" href="%s">\n'
@@ -503,13 +473,11 @@ def main():
     try:
         daten = hole(Quelle(arg.aus, arg.sichern), heute)
         angebot, crlf_a = lies_datei('angebot/index.html')
-        start, crlf_s = lies_datei('index.html')
         welpen, crlf_w = lies_datei('welpenkurs/index.html')
         neu_a = angebot
         for name in KARTEN:
             neu_a = ersetze(neu_a, name, karte(daten, name), '        ')
         neu_a = ersetze(neu_a, 'liste', liste(daten, heute), '      ')
-        neu_s = ersetze(start, 'naechste', naechste(daten), '      ')
         neu_w = ersetze(welpen, 'welpenkurs', gruppentermine(daten, 'welpen'), '      ')
     except Unerwartet as fehler:
         print('ABBRUCH, nichts geschrieben: %s' % fehler)
@@ -525,7 +493,7 @@ def main():
                 for t in a.termine) or 'kein Termin'))
     if arg.zeigen:
         return 0
-    for pfad, alt, neu, crlf in (('angebot/index.html', angebot, neu_a, crlf_a), ('index.html', start, neu_s, crlf_s),
+    for pfad, alt, neu, crlf in (('angebot/index.html', angebot, neu_a, crlf_a),
                                  ('welpenkurs/index.html', welpen, neu_w, crlf_w)):
         if neu != alt:
             schreib_datei(pfad, neu, crlf)

@@ -84,10 +84,12 @@ THUMBS = [
     ('jagen',              'hero-jagen.webp'),
 ]
 
-# Kartenbilder auf der Startseite, /angebot/ und /welpenkurs/, ohne Endung.
+# Kartenbilder auf der Startseite, /angebot/ und /welpenkurs/, dazu das Foto
+# neben den Kundenstimmen, ohne Endung.
 KARTEN = ['offer-welpenkurs', 'offer-basis', 'offer-jagdkontrolle', 'offer-social-walk',
           'offer-training-events', 'offer-quality-time', 'offer-trickdog', 'offer-intensivcoaching',
-          'service-sozialkontakt', 'service-einzeltraining', 'service-events']
+          'service-sozialkontakt', 'service-einzeltraining', 'service-events',
+          'kundenstimmen']
 
 gebaut = uebersprungen = fehlend = 0
 

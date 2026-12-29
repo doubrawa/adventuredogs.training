@@ -53,7 +53,7 @@ Vergleichen und keine Skripte, die einen Export ins Repo überführen.
 │   ├── *.webp               alles, was im Browser gerendert wird — volle Auflösung
 │   ├── hero-*.jpg           dieselben Heroes als JPEG, 1200 px — nur für og:image
 │   ├── *-handy.webp         Ausschnitte der Heroes für Handy und Tablet hochkant, dazu einzelne Fotos
-│   ├── *-640.webp           kleine Fassungen der Angebotskarten für den Rechner
+│   ├── *-640.webp           kleine Fassungen der Angebotskarten und des Fotos bei den Kundenstimmen
 │   ├── gemeinsam.css        was auf jeder Seite gleich ist: Menü-Umschaltung, Kopfbild am Handy, Terminzeilen, Fußzeile
 │   ├── gemeinsam.js         dazu das Verhalten: Menü, vergangene Termine ausblenden
 │   ├── logo-144.webp        Nav-Logo (46 px bei bis zu 3× Pixeldichte)
@@ -237,8 +237,8 @@ laufen lassen, danach `generate-handy-heroes.py`.
 
 ### `termine-holen.py`
 Liest die Termine aus dem Buchungsportal (123hundeschule) und schreibt sie als
-gewöhnliches HTML in `angebot/index.html` (nächster Termin je Karte, ganze Liste),
-`index.html` („Als Nächstes“) und `welpenkurs/index.html` (Termine der Welpengruppe).
+gewöhnliches HTML in `angebot/index.html` (nächster Termin je Karte, ganze Liste)
+und `welpenkurs/index.html` (Termine der Welpengruppe).
 Geändert wird **nur**, was zwischen `<!-- TERMINE:name -->` und `<!-- /TERMINE:name -->`
 steht. Von Hand Geändertes überlebt dort den nächsten Lauf nicht.
 

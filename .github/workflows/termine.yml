@@ -1,5 +1,5 @@
 # Holt alle drei Tage die Termine aus dem Buchungsportal und schreibt sie in
-# angebot/, welpenkurs/ und die Startseite. Geaendert wird nur, was dort zwischen
+# angebot/ und welpenkurs/. Geaendert wird nur, was dort zwischen
 # den TERMINE-Marken steht, dazu das Datum dieser Seiten in sitemap.xml. Sieht das
 # Portal anders aus als erwartet, bricht
 # tools/termine-holen.py ab, der Lauf wird rot, und GitHub schickt eine Mail.
@@ -46,8 +46,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          # Nur diese drei Seiten und die Sitemap duerfen sich geaendert haben.
-          andere=$(git status --porcelain | grep -v -E '^ M (((angebot|welpenkurs)/)?index\.html|sitemap\.xml)$' || true)
+          # Nur diese zwei Seiten und die Sitemap duerfen sich geaendert haben.
+          andere=$(git status --porcelain | grep -v -E '^ M ((angebot|welpenkurs)/index\.html|sitemap\.xml)$' || true)
           if [ -n "$andere" ]; then echo "Unerwartete Aenderungen:"; echo "$andere"; exit 1; fi
           if git diff --quiet; then echo "Nichts Neues."; exit 0; fi
           git config user.name  'github-actions[bot]'
