@@ -663,9 +663,8 @@
   /* ── TESTIMONIALS ──
      Ein Raster aus drei gleichen Spalten: oben Foto und Google-Note neben der
      langen Stimme, darunter die drei kurzen. Unter 1280 px zwei Spalten, die
-     Google-Note füllt dort das vierte Feld. .testimonials-grid ist nur am Handy
-     (bis 680 px) ein eigener Kasten: die Reihe zum Wischen. Die lange Stimme
-     steht nicht in der Reihe, sonst zöge sie alle Karten auf ihre Höhe. */
+     Google-Note füllt dort das vierte Feld. Am Handy (bis 680 px) steht alles
+     untereinander. */
   .testimonials { background: var(--cream); }
   .testimonials-header { margin-bottom: 48px; }
   .testimonials-header .section-title { margin-bottom: 0; }
@@ -683,7 +682,6 @@
   .google-note > svg { width: 20px; height: 20px; flex: none; }
   .stars { display: flex; gap: 3px; margin-left: -3px; }
   .stars svg { width: 22px; height: 22px; fill: oklch(85% 0.16 72); }
-  .testimonials-grid { display: contents; }
   .testimonial-card {
     background: var(--white);
     border-radius: var(--r-lg);
@@ -718,15 +716,8 @@
   @media (max-width: 680px) {
     .testimonials-teile { grid-template-columns: minmax(0, 1fr); gap: 16px; }
     .google-note { order: 0; }
-    .testimonials-grid {
-      display: grid;
-      /* 5.556 % der Inhaltsbreite sind die 5 % Seitenrand: Die Reihe läuft bis
-         an den Bildrand, die erste Karte beginnt trotzdem auf der Fluchtlinie. */
-      grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 84%; gap: 14px;
-      margin: 0 -5.556%; padding: 4px 5.556% 20px; scroll-padding-left: 5.556%;
-      overflow-x: auto; scroll-snap-type: x mandatory;
-    }
-    .testimonial-card { scroll-snap-align: start; padding: 26px 24px 24px; }
+    .testimonial-card { padding: 26px 24px 24px; }
+    .testimonial-lang h3 { font-size: 24px; }
   }
 
   /* ── CTA BANNER ── */
@@ -1186,7 +1177,7 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
     </a>
     <div class="testimonial-card testimonial-lang">
-      <h3>Gut aufgehoben</h3>
+      <h3>Super praxisnahe Tipps</h3>
       <blockquote>
         <p>Eine absolute Herzensempfehlung! Wir sind mehr als glücklich mit dieser Hundeschule und fühlen uns dort vom ersten Tag an rundum gut aufgehoben.</p>
         <p>Die Hundetrainerin ist unglaublich sympathisch, herzlich und kompetent. Was uns besonders begeistert, ist die tolle Unterstützung: Sie nimmt sich viel Zeit, gibt super praxisnahe Tipps für den Alltag und geht ganz individuell auf die Bedürfnisse und den Charakter jedes einzelnen Hundes ein. Man merkt sofort, dass sie sich perfekt auf jedes Mensch-Hund-Team einstellt und genau weiß, wo man ansetzen muss.</p>
@@ -1194,26 +1185,20 @@
       </blockquote>
       <div class="testimonial-author">Marion D. · mit Enya</div>
     </div>
-    <div class="testimonials-grid">
-
-      <div class="testimonial-card">
-        <h3>Die Leichtigkeit ist zurück</h3>
-        <blockquote>Sie schafft es immer wieder, einem die Leichtigkeit zurückzugeben. Ihr Umgang mit Hunden ist einfach toll – ganz egal, ob jung, alt, unsicher oder wild. Training auf Augenhöhe – respektvoll, achtsam und mit viel Herz.</blockquote>
-        <div class="testimonial-author">Anna R. · mit Loki</div>
-      </div>
-
-      <div class="testimonial-card">
-        <h3>Ruhe nach dem Hausbesuch</h3>
-        <blockquote>Julia war die Rettung in der Not! Nach dem Hausbesuch war ich erleichtert. Sie hat so eine Ruhe reingebracht. Die Kurse waren super! Julia versteht ihre Arbeit zu 100%!</blockquote>
-        <div class="testimonial-author">Steffi K. · mit Bella</div>
-      </div>
-
-      <div class="testimonial-card">
-        <h3>Lehrreich und kurzweilig</h3>
-        <blockquote>Jede Trainingsstunde ist nicht nur lehrreich, sondern auch kurzweilig und macht richtig Spaß – für uns und unsere Hündin! Julia geht individuell auf uns ein. Hier steckt echte Leidenschaft dahinter.</blockquote>
-        <div class="testimonial-author">Sebastian &amp; Jenny H. · mit Missy</div>
-      </div>
-
+    <div class="testimonial-card">
+      <h3>Die Leichtigkeit ist zurück</h3>
+      <blockquote>Sie schafft es immer wieder, einem die Leichtigkeit zurückzugeben. Ihr Umgang mit Hunden ist einfach toll – ganz egal, ob jung, alt, unsicher oder wild. Training auf Augenhöhe – respektvoll, achtsam und mit viel Herz.</blockquote>
+      <div class="testimonial-author">Anna R. · mit Loki</div>
+    </div>
+    <div class="testimonial-card">
+      <h3>Ruhe nach dem Hausbesuch</h3>
+      <blockquote>Julia war die Rettung in der Not! Nach dem Hausbesuch war ich erleichtert. Sie hat so eine Ruhe reingebracht. Die Kurse waren super! Julia versteht ihre Arbeit zu 100%!</blockquote>
+      <div class="testimonial-author">Steffi K. · mit Bella</div>
+    </div>
+    <div class="testimonial-card">
+      <h3>Lehrreich und kurzweilig</h3>
+      <blockquote>Jede Trainingsstunde ist nicht nur lehrreich, sondern auch kurzweilig und macht richtig Spaß – für uns und unsere Hündin! Julia geht individuell auf uns ein. Hier steckt echte Leidenschaft dahinter.</blockquote>
+      <div class="testimonial-author">Sebastian &amp; Jenny H. · mit Missy</div>
     </div>
   </div>
 </section>
