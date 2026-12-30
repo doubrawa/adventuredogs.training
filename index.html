@@ -661,18 +661,16 @@
   }
 
   /* ── TESTIMONIALS ──
-     Links Foto und Google-Note, rechts die Karten. Das Foto füllt die Höhe, die
-     die Karten vorgeben: Sein Ausschnitt reicht deshalb von hochkant (Laptop)
-     bis zum Streifen (ab etwa 2000 px), object-position hält die Gesichter im
-     Bild. Zwei Spalten erst ab 1280 px: Darunter wäre das Bildfeld so schmal
-     und hoch, dass Julia angeschnitten ist. Bis 680 px liegen die Karten als Reihe zum Wischen, sonst wäre der
-     Block am Handy fast doppelt so hoch. */
+     Ein Raster aus drei gleichen Spalten: oben Foto und Google-Note neben der
+     langen Stimme, darunter die drei kurzen. Unter 1280 px zwei Spalten, die
+     Google-Note füllt dort das vierte Feld. .testimonials-grid ist nur am Handy
+     (bis 680 px) ein eigener Kasten: die Reihe zum Wischen. Die lange Stimme
+     steht nicht in der Reihe, sonst zöge sie alle Karten auf ihre Höhe. */
   .testimonials { background: var(--cream); }
   .testimonials-header { margin-bottom: 48px; }
   .testimonials-header .section-title { margin-bottom: 0; }
-  .testimonials-teile { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.05fr); gap: 24px; }
-  .testimonials-links { display: flex; flex-direction: column; gap: 24px; }
-  .testimonials-foto { position: relative; flex: 1; min-height: 300px; border-radius: var(--r-lg); overflow: hidden; }
+  .testimonials-teile { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: 1fr auto auto; gap: 24px; }
+  .testimonials-foto { position: relative; min-height: clamp(300px, 20vw, 440px); border-radius: var(--r-lg); overflow: hidden; }
   .testimonials-foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 3% 12%; }
   .google-note {
     display: flex; align-items: center; gap: 14px; padding: 24px 20px;
@@ -685,7 +683,7 @@
   .google-note > svg { width: 20px; height: 20px; flex: none; }
   .stars { display: flex; gap: 3px; margin-left: -3px; }
   .stars svg { width: 22px; height: 22px; fill: oklch(85% 0.16 72); }
-  .testimonials-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  .testimonials-grid { display: contents; }
   .testimonial-card {
     background: var(--white);
     border-radius: var(--r-lg);
@@ -699,18 +697,29 @@
   .testimonial-card blockquote { flex: 1; font-size: 16px; line-height: 1.7; }
   .testimonial-card blockquote::before { content: '\201E'; }
   .testimonial-card blockquote::after  { content: '\201C'; }
-  .testimonial-mehr { align-self: flex-start; padding: 4px 0; font-size: 15px; font-weight: 600; color: var(--accent-dk); text-underline-offset: 3px; }
-  .testimonial-mehr:hover { color: var(--blue); }
   .testimonial-author { font-size: 14px; font-weight: 600; color: var(--accent-dk); border-top: 1px solid var(--cream2); padding-top: 14px; }
+  .testimonial-lang { grid-column: 2 / -1; grid-row: 1 / span 2; padding: clamp(30px, 2.6vw, 52px); gap: clamp(16px, 1.4vw, 26px); }
+  .testimonial-lang h3 { font-size: clamp(28px, 2.3vw, 42px); }
+  .testimonial-lang blockquote { font-size: clamp(16px, 1vw, 22px); columns: 15em 2; column-gap: clamp(32px, 3vw, 64px); }
+  .testimonial-lang blockquote::before, .testimonial-lang blockquote::after { content: none; }
+  .testimonial-lang p:first-child::before { content: '\201E'; }
+  .testimonial-lang p:last-child::after { content: '\201C'; }
+  .testimonial-lang p + p { margin-top: 0.8em; }
+  .testimonial-lang p { orphans: 2; widows: 2; }
+  @media (min-width: 2400px) { .testimonial-lang blockquote { columns: 3; } }
   @media (max-width: 1279px) {
-    .testimonials-teile { grid-template-columns: minmax(0, 1fr); }
-    .testimonials-foto { min-height: clamp(260px, 52vw, 620px); }
+    .testimonials-teile { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; }
+    .testimonials-foto { grid-column: 1 / -1; min-height: clamp(260px, 52vw, 620px); }
+    .testimonial-lang { grid-column: 1 / -1; grid-row: auto; }
+    .google-note { order: 1; }
     .google-note { gap: 18px; padding: 24px; }
     .google-note-zahl { font-size: 60px; }
   }
   @media (max-width: 680px) {
-    .testimonials-teile, .testimonials-links { gap: 16px; }
+    .testimonials-teile { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+    .google-note { order: 0; }
     .testimonials-grid {
+      display: grid;
       /* 5.556 % der Inhaltsbreite sind die 5 % Seitenrand: Die Reihe läuft bis
          an den Bildrand, die erste Karte beginnt trotzdem auf der Fluchtlinie. */
       grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 84%; gap: 14px;
@@ -1158,25 +1167,32 @@
     <h2 class="section-title">Das sagen meine Kunden</h2>
   </div>
   <div class="testimonials-teile">
-    <div class="testimonials-links">
-      <div class="testimonials-foto">
-        <img src="assets/kundenstimmen.webp" srcset="assets/kundenstimmen-640.webp 640w, assets/kundenstimmen.webp 1280w" sizes="(max-width: 720px) 90vw, (max-width: 1279px) 86vw, max(620px, 28vw)" width="1280" height="1130" loading="lazy"
-             alt="Trainingsgruppe im Herbst: vorn ein lachendes Paar mit seinem grau-weißen Hund, dahinter Julia Doubrawa und eine Frau mit Hund">
-      </div>
-      <a class="google-note" href="https://maps.app.goo.gl/esSVYBByDAj2E8KY8" target="_blank" rel="noopener">
-        <span class="google-note-zahl">5,0</span>
-        <span class="google-note-text">
-          <span class="stars" role="img" aria-label="von 5 Sternen">
-            <svg viewBox="0 0 24 24"><path d="M12 3c.3 0 .57.17.7.44l2.1 4.25 4.69.68c.3.04.55.25.64.54.1.29.02.61-.19.82l-3.4 3.31.8 4.68c.05.3-.07.6-.32.78a.8.8 0 0 1-.84.06L12 15.4l-4.18 2.2a.8.8 0 0 1-.84-.06.79.79 0 0 1-.32-.78l.8-4.68-3.4-3.31a.79.79 0 0 1-.19-.82c.09-.29.34-.5.64-.54l4.69-.68 2.1-4.25A.79.79 0 0 1 12 3z"/></svg>
-            <svg viewBox="0 0 24 24"><path d="M12 3c.3 0 .57.17.7.44l2.1 4.25 4.69.68c.3.04.55.25.64.54.1.29.02.61-.19.82l-3.4 3.31.8 4.68c.05.3-.07.6-.32.78a.8.8 0 0 1-.84.06L12 15.4l-4.18 2.2a.8.8 0 0 1-.84-.06.79.79 0 0 1-.32-.78l.8-4.68-3.4-3.31a.79.79 0 0 1-.19-.82c.09-.29.34-.5.64-.54l4.69-.68 2.1-4.25A.79.79 0 0 1 12 3z"/></svg>
-            <svg viewBox="0 0 24 24"><path d="M12 3c.3 0 .57.17.7.44l2.1 4.25 4.69.68c.3.04.55.25.64.54.1.29.02.61-.19.82l-3.4 3.31.8 4.68c.05.3-.07.6-.32.78a.8.8 0 0 1-.84.06L12 15.4l-4.18 2.2a.8.8 0 0 1-.84-.06.79.79 0 0 1-.32-.78l.8-4.68-3.4-3.31a.79.79 0 0 1-.19-.82c.09-.29.34-.5.64-.54l4.69-.68 2.1-4.25A.79.79 0 0 1 12 3z"/></svg>
-            <svg viewBox="0 0 24 24"><path d="M12 3c.3 0 .57.17.7.44l2.1 4.25 4.69.68c.3.04.55.25.64.54.1.29.02.61-.19.82l-3.4 3.31.8 4.68c.05.3-.07.6-.32.78a.8.8 0 0 1-.84.06L12 15.4l-4.18 2.2a.8.8 0 0 1-.84-.06.79.79 0 0 1-.32-.78l.8-4.68-3.4-3.31a.79.79 0 0 1-.19-.82c.09-.29.34-.5.64-.54l4.69-.68 2.1-4.25A.79.79 0 0 1 12 3z"/></svg>
-            <svg viewBox="0 0 24 24"><path d="M12 3c.3 0 .57.17.7.44l2.1 4.25 4.69.68c.3.04.55.25.64.54.1.29.02.61-.19.82l-3.4 3.31.8 4.68c.05.3-.07.6-.32.78a.8.8 0 0 1-.84.06L12 15.4l-4.18 2.2a.8.8 0 0 1-.84-.06.79.79 0 0 1-.32-.78l.8-4.68-3.4-3.31a.79.79 0 0 1-.19-.82c.09-.29.34-.5.64-.54l4.69-.68 2.1-4.25A.79.79 0 0 1 12 3z"/></svg>
-          </span>
-          Über 80 Bewertungen bei Google
+    <div class="testimonials-foto">
+      <img src="assets/kundenstimmen.webp" srcset="assets/kundenstimmen-640.webp 640w, assets/kundenstimmen.webp 1280w" sizes="(max-width: 720px) 90vw, (max-width: 1279px) 86vw, 30vw" width="1280" height="1130" loading="lazy"
+           alt="Trainingsgruppe im Herbst: vorn ein lachendes Paar mit seinem grau-weißen Hund, dahinter Julia Doubrawa und eine Frau mit Hund">
+    </div>
+    <a class="google-note" href="https://maps.app.goo.gl/esSVYBByDAj2E8KY8" target="_blank" rel="noopener">
+      <span class="google-note-zahl">5,0</span>
+      <span class="google-note-text">
+        <span class="stars" role="img" aria-label="von 5 Sternen">
+          <svg viewBox="0 0 24 24"><path d="M12 3c.3 0 .57.17.7.44l2.1 4.25 4.69.68c.3.04.55.25.64.54.1.29.02.61-.19.82l-3.4 3.31.8 4.68c.05.3-.07.6-.32.78a.8.8 0 0 1-.84.06L12 15.4l-4.18 2.2a.8.8 0 0 1-.84-.06.79.79 0 0 1-.32-.78l.8-4.68-3.4-3.31a.79.79 0 0 1-.19-.82c.09-.29.34-.5.64-.54l4.69-.68 2.1-4.25A.79.79 0 0 1 12 3z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 3c.3 0 .57.17.7.44l2.1 4.25 4.69.68c.3.04.55.25.64.54.1.29.02.61-.19.82l-3.4 3.31.8 4.68c.05.3-.07.6-.32.78a.8.8 0 0 1-.84.06L12 15.4l-4.18 2.2a.8.8 0 0 1-.84-.06.79.79 0 0 1-.32-.78l.8-4.68-3.4-3.31a.79.79 0 0 1-.19-.82c.09-.29.34-.5.64-.54l4.69-.68 2.1-4.25A.79.79 0 0 1 12 3z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 3c.3 0 .57.17.7.44l2.1 4.25 4.69.68c.3.04.55.25.64.54.1.29.02.61-.19.82l-3.4 3.31.8 4.68c.05.3-.07.6-.32.78a.8.8 0 0 1-.84.06L12 15.4l-4.18 2.2a.8.8 0 0 1-.84-.06.79.79 0 0 1-.32-.78l.8-4.68-3.4-3.31a.79.79 0 0 1-.19-.82c.09-.29.34-.5.64-.54l4.69-.68 2.1-4.25A.79.79 0 0 1 12 3z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 3c.3 0 .57.17.7.44l2.1 4.25 4.69.68c.3.04.55.25.64.54.1.29.02.61-.19.82l-3.4 3.31.8 4.68c.05.3-.07.6-.32.78a.8.8 0 0 1-.84.06L12 15.4l-4.18 2.2a.8.8 0 0 1-.84-.06.79.79 0 0 1-.32-.78l.8-4.68-3.4-3.31a.79.79 0 0 1-.19-.82c.09-.29.34-.5.64-.54l4.69-.68 2.1-4.25A.79.79 0 0 1 12 3z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 3c.3 0 .57.17.7.44l2.1 4.25 4.69.68c.3.04.55.25.64.54.1.29.02.61-.19.82l-3.4 3.31.8 4.68c.05.3-.07.6-.32.78a.8.8 0 0 1-.84.06L12 15.4l-4.18 2.2a.8.8 0 0 1-.84-.06.79.79 0 0 1-.32-.78l.8-4.68-3.4-3.31a.79.79 0 0 1-.19-.82c.09-.29.34-.5.64-.54l4.69-.68 2.1-4.25A.79.79 0 0 1 12 3z"/></svg>
         </span>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-      </a>
+        Über 80 Bewertungen bei Google
+      </span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+    <div class="testimonial-card testimonial-lang">
+      <h3>Gut aufgehoben</h3>
+      <blockquote>
+        <p>Eine absolute Herzensempfehlung! Wir sind mehr als glücklich mit dieser Hundeschule und fühlen uns dort vom ersten Tag an rundum gut aufgehoben.</p>
+        <p>Die Hundetrainerin ist unglaublich sympathisch, herzlich und kompetent. Was uns besonders begeistert, ist die tolle Unterstützung: Sie nimmt sich viel Zeit, gibt super praxisnahe Tipps für den Alltag und geht ganz individuell auf die Bedürfnisse und den Charakter jedes einzelnen Hundes ein. Man merkt sofort, dass sie sich perfekt auf jedes Mensch-Hund-Team einstellt und genau weiß, wo man ansetzen muss.</p>
+        <p>Durch diese gezielte und liebevolle Begleitung hat unser Hund in kürzester Zeit enorme Fortschritte gemacht, die wir so schnell gar nicht erwartet hätten. Es stimmt hier einfach alles, 5 Sterne und ein riesiges Dankeschön!</p>
+      </blockquote>
+      <div class="testimonial-author">Marion D. · mit Enya</div>
     </div>
     <div class="testimonials-grid">
 
@@ -1184,13 +1200,6 @@
         <h3>Die Leichtigkeit ist zurück</h3>
         <blockquote>Sie schafft es immer wieder, einem die Leichtigkeit zurückzugeben. Ihr Umgang mit Hunden ist einfach toll – ganz egal, ob jung, alt, unsicher oder wild. Training auf Augenhöhe – respektvoll, achtsam und mit viel Herz.</blockquote>
         <div class="testimonial-author">Anna R. · mit Loki</div>
-      </div>
-
-      <div class="testimonial-card">
-        <h3>Gut aufgehoben</h3>
-        <blockquote>Eine absolute Herzensempfehlung! Wir&nbsp;… fühlen uns dort vom ersten Tag an rundum gut aufgehoben.</blockquote>
-        <a class="testimonial-mehr" href="https://maps.app.goo.gl/ZDxm3zrikfXeNkfk8" target="_blank" rel="noopener">Ganze Bewertung lesen</a>
-        <div class="testimonial-author">Marion D. · mit Enya</div>
       </div>
 
       <div class="testimonial-card">
